@@ -1,27 +1,26 @@
-﻿=== Booking Ultra Pro Appointments Booking Calendar Plugin===
+﻿=== Booking Ultra Pro - Best Appointment Booking Plugin ===
 Contributors: expresstech
-Tags: appointments, availability, availability calendar, booking, booking calendar, booking form, booking system, bookings, calendar, online booking calendar, reservation plugin, schedule, scheduling, paypal, stripe, reservations, reservation, group bookings, flexible pricing, google calendar, room bookings, time slots, shopping cart, multiple services
+Tags: appointments, availability, calendar, booking, scheduling
 Requires at least: 3.0.1
 Tested up to: 5.8.2
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Powerful Booking Plugin with amazing dashboard to manage all of your appointments & bookings online.
+Powerful Booking Plugin for WordPress with intuitive dashboard to manage all of your appointments & bookings online.
 
 == Description ==
 
-<a href='https://bookingultrapro.com/'>Booking Ultra Pro</a> offers a great suite of features that will help you manage your online appointments 24/7 whether you are a large educational institution scheduling thousands of students or a massage therapists with a part-time practice.
+Booking Ultra Pro offers a great suite of features that will help you manage your online appointments 24/7 whether you are a large educational institution scheduling thousands of students or a massage therapists with a part-time practice.
 
-Booking Ultra Pro is a WordPress appointment scheduling plugin that allows your customers to book appointments for your services directly from your website giving your customers a seamless booking experience. The unique <a href='https://bookingultrapro.com/demo/appointment-demo/'>4 steps booking process</a> will help you to attract new customers and generate repeat business from existing ones. All customer details are stored so you can run promotions and market directly to them.
+Booking Ultra Pro is a <a href='https://bookingultrapro.com/'>WordPress appointment booking plugin</a> that allows your customers to book appointments for your services directly from your website giving your customers a seamless booking experience. The unique <a href='https://bookingultrapro.com/demo/appointment-demo/'>4 steps booking process</a> will help you to attract new customers and generate repeat business from existing ones. All customer details are stored so you can run promotions and market directly to them.
 
 Check out the <a href='https://bookingultrapro.com/demo/appointment-demo/'>Standard Appointments Form</a> for more information! 
-
 Check out the <a href='https://bookingultrapro.com/demo/staff-list/'>Staff List Page</a>. 
 Check out the <a href='https://bookingultrapro.com/demo/booking-form-with-minimal-layout/'>Minimal Booking Form Layout</a>.
 Check out the <a href='https://bookingultrapro.com/demo/booking-form-with-shopping-cart/'>Shopping Cart</a>.
 
-<a href='https://bookingultrapro.com/'>This Appointments Plugin </a> for WordPress is an inspired scheduling plugin that puts the power of booking into your clients’ hands while giving yourself and your team individual accounts to manage your own services, calendars, rates, and much more. Whether your business is already booming or you’re trying to grow, this WordPress plugin can help you. With a variety of packages offered to fit your business’s needs, Booking Ultra Pro eliminates the hassle of personally scheduling clients and increases customer satisfaction by offering 24/7 online appointment booking right at their fingertips.
+<a href='https://bookingultrapro.com/'>WordPress Appointment Plugin</a> is an inspired scheduling plugin that puts the power of booking into your clients’ hands while giving yourself and your team individual accounts to manage your own services, calendars, rates, and much more. Whether your business is already booming or you’re trying to grow, this WordPress plugin can help you. With a variety of packages offered to fit your business’s needs, Booking Ultra Pro eliminates the hassle of personally scheduling clients and increases customer satisfaction by offering 24/7 online appointment booking right at their fingertips.
 
 This plugin helps you to manage appointments by giving your staff members their own profile and access without giving them access to your WordPress Dashboard. This simplifies the appointment process and presents a good first impression to your clients. From the Staff Backend and Profile feature, your staff is able to manage breaks, holidays, schedules, their services, appointments, rates, public profile, and even the ability to connect to Google calendar. The best part? Booking Ultra Pro is easy to use and CUSTOMIZABLE, giving your employees supervised freedom. Customize your text and color, booking form layouts, hide or add staff, manage multiple locations, and your shopping cart!
 
