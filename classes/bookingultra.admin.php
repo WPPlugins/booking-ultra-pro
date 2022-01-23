@@ -44,6 +44,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 		add_action( 'wp_ajax_reset_email_template', array( &$this, 'reset_email_template' ));
 		
 		add_action( 'wp_ajax_bup_vv_c_de_a', array( &$this, 'bup_vv_c_de_a' ));
+		add_action( 'wp_ajax_bup_deactivate_license', array( &$this, 'bup_deactivate_license' ));
 	}
 	
 	function admin_init() 
@@ -305,7 +306,8 @@ class BookingUltraAdmin extends BookingUltraCommon
 			'msg_user_delete'  => __( 'Are you totally sure that you wan to delete this user?', 'booking-ultra-pro' ),
 			'message_wait_staff_box'     => __("Please wait ...","booking-ultra-pro"),
 			'msg_wait'  => __( '<img src="'.BOOKINGUP_URL.'templates/img/loaderB16.gif" width="16" height="16" /> &nbsp; Please wait ... ', 'booking-ultra-pro' ) ,
-			'bb_date_picker_format'     => $date_picker_format
+			'bb_date_picker_format'     => $date_picker_format,
+			'label_add_new_staff'     => __("Add a new staff member","booking-ultra-pro"),
            
             
         ) );
@@ -1492,10 +1494,10 @@ class BookingUltraAdmin extends BookingUltraCommon
                     
 					if($bookingultrapro->uultra_if_windows_server())
 					{
-						echo ' <p>'.__('<strong>PLEASE NOTE: </strong>Enter values separated by commas, example: 1,2,3. The choices will be available for front end user to choose from.').' </p>';					
+						echo ' <p>'. sprintf( __('%s PLEASE NOTE: %s Enter values separated by commas, example: 1,2,3. The choices will be available for front end user to choose from.','booking-ultra-pro'),'<strong>','</strong>' ).' </p>';					
 					}else{
 						
-						echo ' <p>'.__('<strong>PLEASE NOTE:</strong> Enter one choice per line please. The choices will be available for front end user to choose from.').' </p>';
+						echo ' <p>'. sprintf( __('%s PLEASE NOTE :%s Enter one choice per line please. The choices will be available for front end user to choose from.','booking-ultra-pro'), '<strong>','</strong>' ) .' </p>';
 					
 					
 					}
@@ -2030,6 +2032,54 @@ class BookingUltraAdmin extends BookingUltraCommon
 		die();
 	}
 
+	public function bup_deactivate_license() {
+		global $bookingultrapro, $wpdb;
+		
+		
+		$license	 = get_option( 'bup_c_key' );
+		$url		 = "https://bookingultrapro.com/client/";
+		global $edd_plugin_data;
+
+			
+			if ( ! empty( $license ) ) {
+				// Prepares data to deactivate changed license
+				$api_params			 = array(
+					'edd_action' => 'deactivate_license',
+					'license'	 => $license,
+					'item_name'	 => urlencode( 'Booking Ultra Pro' ), // the name of our product in EDD
+					'url'		 => get_site_url()
+				);
+				// Call the custom API.
+				$deactivate_response = wp_remote_post( $url, array( 'timeout' => 15, 'sslverify' => false, 'body' => $api_params ) );
+				if ( is_wp_error( $deactivate_response ) || 200 !== wp_remote_retrieve_response_code( $deactivate_response ) ) {
+
+					if ( is_wp_error( $deactivate_response ) ) {
+						$message = $deactivate_response->get_error_message();
+					} else {
+						$message = __( 'An error occurred, please try again.', 'booking-ultra-pro' );
+					}
+					$html = '<div class="bup-ultra-error">' . $message . '</div>';
+				}
+				else {
+					$license_data = json_decode( wp_remote_retrieve_body( $deactivate_response ) );
+
+					if ( false === $license_data->success ) {
+						delete_option( 'bup_c_key' );
+						delete_option( 'bup_c_expiration');
+						$message = __( 'Your copy has been deactivated', 'booking-ultra-pro' );
+						$html = '<div class="bup-ultra-success">' . $message . '</div>';
+					}
+					else {
+						delete_option( 'bup_c_key' );
+						delete_option( 'bup_c_expiration');
+						$html		 = '<div class="bup-ultra-success">' . __( "Your copy has been deactivated", 'booking-ultra-pro' ) . '</div>';
+					}
+			}
+		echo $html;
+		wp_die();
+		}
+	}
+
 	function include_tab_content() {
 		
 		global $bookingultrapro, $wpdb, $bupcomplement ;
@@ -2088,7 +2138,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 	
 	<p class="submit">
 		
-		<a href="?page=bookingultra&tab=licence" class="button-secondary" > '.__('Validate your Copy','booking-ultra-pro').'</a>
+		<a href="?page=bookingultra-licence" class="button-secondary" > '.__('Validate your Copy','booking-ultra-pro').'</a>
 	</p>
 </div>';
 			

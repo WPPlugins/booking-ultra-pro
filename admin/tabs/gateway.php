@@ -254,7 +254,7 @@ $this->create_plugin_setting(
   <h3><?php _e('PayPal','booking-ultra-pro'); ?></h3>
   
   <p><?php _e('Here you can configure PayPal if you wish to accept paid registrations','booking-ultra-pro'); ?></p>
-    <p><?php _e("Please note: You have to set a right currency <a href='https://developer.paypal.com/docs/classic/api/currency_codes/' target='_blank'> check supported currencies here </a> ",'booking-ultra-pro'); ?></p>
+    <p><?php echo sprintf( __("Please note: You have to set a right currency %s check supported currencies here %s ",'booking-ultra-pro'),"<a href='https://developer.paypal.com/docs/classic/api/currency_codes/' target='_blank'>",'</a>' ) ; ?></p>
   
   
   <table class="form-table">
@@ -431,8 +431,8 @@ $this->create_plugin_setting(
     );
 	
 	$data_status = array(
-		 				'0' => 'Pending',
-                        '1' =>'Approved'
+		 				'0' => __('Pending','booking-ultra-pro'),
+                        '1' => __('Approved','booking-ultra-pro')
                        
                     );
 $this->create_plugin_setting(

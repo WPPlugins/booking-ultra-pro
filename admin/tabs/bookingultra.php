@@ -37,7 +37,7 @@ $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointment
 
     <div class="welcome-panel-content">
 
-        <div><h1><strong>Dashboard</strong></h1></div>
+        <div><h1><strong><?php _e( 'Dashboard', 'booking-ultra-pro' ); ?></strong></h1></div>
         <div class="buprodash-main-sales-summary " id="bup-main-cont-home-111" >
         
        
@@ -200,7 +200,10 @@ $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointment
                     if(isset($bupultimate)){ 
                         $filter_id = $bookingultrapro->appointment->get_booking_meta($appointment->booking_id, 'filter_id');                    
                     $filter_n = $bookingultrapro->appointment->get_booking_location($filter_id);
-                    $filter_name=$filter_n->filter_name;
+                        if($filter_n) {
+                            $filter_name=$filter_n->filter_name;    
+                        }
+                    
                     }
                     
                 }
@@ -254,7 +257,7 @@ $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointment
          <div class="meta-box-sortables ui-sortable message-box">
             <?php if(!isset($bupcomplement)){?>
 
-<div id="message" class="updated below-h2"><p><?php _e(' ⭐ Do you need more features or manage multiple locations, google calendar integration, SMS reminders, change legends & colors? Check out ','booking-ultra-pro')?> <a style="text-decoration: none" href="https://bookingultrapro.com/compare-packages.html" target="_blank">Booking Ultra Paid Version</a></p></div>
+<div id="message" class="updated below-h2"><p> ⭐ <?php _e('Do you need more features or manage multiple locations, google calendar integration, SMS reminders, change legends & colors? Check out ','booking-ultra-pro')?> <a style="text-decoration: none" href="https://bookingultrapro.com/compare-packages.html" target="_blank">Booking Ultra Paid Version</a></p></div>
 <?php }?>
             </div>
         </div>

@@ -2218,6 +2218,9 @@ body.admin-color-fresh #adminmenu #toplevel_page_bookingultra a[href="admin.php?
 	font-weight: bold;
 }
 
+.bookingultra-admin-contain .bup-categories h1 {
+	font-size: 19px;
+}
 /*
 ul.ui-autocomplete {
 	background: none repeat scroll 0 0 #DADADA;

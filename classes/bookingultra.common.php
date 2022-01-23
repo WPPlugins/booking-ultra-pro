@@ -8,7 +8,7 @@ class BookingUltraCommon
 	{
 	    if($this->wp_all_pages === false)
 	    {
-	        $this->wp_all_pages[0] = "Select Page";
+	        $this->wp_all_pages[0] = __( "Select Page", 'booking-ultra-pro');
 	        foreach(get_pages() as $key=>$value)
 	        {
 	            $this->wp_all_pages[$value->ID] = $value->post_title;

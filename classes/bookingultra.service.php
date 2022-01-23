@@ -3652,7 +3652,7 @@ class BookingUltraService
 		
 		$html .='<h1>'.__('Categories','booking-ultra-pro').' ('.count($rows).')</h1>';
 		
-		$html .='<span class="bup-add-service"><a href="#" id="bup-add-category-btn" title="'.__('Add New Category','booking-ultra-pro').'" class = "page-title-action" ><i class="fa fa-plus" aria-hidden="true"></i> Add New</a></span>';
+		$html .='<span class="bup-add-service"><a href="#" id="bup-add-category-btn" title="'.__('Add New Category','booking-ultra-pro').'" class = "page-title-action" ><i class="fa fa-plus" aria-hidden="true"></i> '.__('Add New Category','booking-ultra-pro').'</a></span>';
 		
 				
 		$html .='<ul >';
@@ -3675,7 +3675,7 @@ class BookingUltraService
 			
 			}
 			
-			$html .= '<p><a href="#" class="ubp-load-services-by-cate" data-id=""><i class="fa fa-refresh"></i>&nbsp;'.__('reload all','booking-ultra-pro').'</a></p>';
+			$html .= '<p><a href="#" class="ubp-load-services-by-cate" data-id=""><i class="fa fa-refresh"></i>&nbsp;'.__('Reload all','booking-ultra-pro').'</a></p>';
 			
 			
 		}else{
@@ -3703,7 +3703,7 @@ class BookingUltraService
 		$html .='<div class="bup-service-header-bar">';
 		$html .='<h1>'.__('Services','booking-ultra-pro').' ('.count($rows).')</h1>';
 		
-		$html .='<span class="bup-add-service-m"><a href="#" id="bup-add-service-btn" title="'.__('Add New Service','booking-ultra-pro').'" class = "page-title-action" ><i class="fa fa-plus" aria-hidden="true"></i> Add New</a></span>';
+		$html .='<span class="bup-add-service-m"><a href="#" id="bup-add-service-btn" title="'.__('Add New Service','booking-ultra-pro').'" class = "page-title-action" ><i class="fa fa-plus" aria-hidden="true"></i> '.__('Add New Service','booking-ultra-pro').'</a></span>';
 		$html .='</div>';
 		
 			

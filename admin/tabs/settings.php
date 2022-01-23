@@ -130,10 +130,10 @@ $days_min = array(
 
 <p><?php _e('These settings are included in the premium version of Booking Ultra Pro. If you find the plugin useful for your business please consider buying a licence for the full version.','booking-ultra-pro'); ?>. Click <a href="https://bookingultrapro.com/compare-packages.html">here</a> to upgrade </p>
 
-<strong>The following settings are included in Premium Version</strong>
-<p>- Google Calendar. </p>
-<p>- Minimum time requirement prior to booking. </p>
-<p>- Display either Staff Name or Cient name on Admin Calendar. </p>
+<strong><?php _e( 'The following settings are included in Premium Version', 'booking-ultra-pro') ?></strong>
+<p>- <?php _e( 'Google Calendar.', 'booking-ultra-pro') ?></p>
+<p>- <?php _e( 'Minimum time requirement prior to booking.', 'booking-ultra-pro') ?> </p>
+<p>- <?php _e( 'Display either Staff Name or Cient name on Admin Calendar.', 'booking-ultra-pro') ?></p>
 
 
 
@@ -924,7 +924,7 @@ $this->create_plugin_setting(
 
 <?php }else{?>
 
-<p><?php _e('This function is disabled in the free version of Booking Ultra Pro. If you find the plugin useful for your business please consider buying a licence for the full version.','booking-ultra-pro'); ?>. Click <a href="https://bookingultrapro.com/compare-packages.html">here</a> to upgrade </p>
+<p><?php _e('This function is disabled in the free version of Booking Ultra Pro. If you find the plugin useful for your business please consider buying a licence for the full version.','booking-ultra-pro'); ?>. <?php echo sprintf( __( '%s Click Here %s to upgrade' , 'booking-ultra-pro'),'<a href="https://bookingultrapro.com/compare-packages.html">','</a>' ) ?> </p>
 <?php }?> 
 
 

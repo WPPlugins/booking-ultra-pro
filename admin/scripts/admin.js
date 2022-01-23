@@ -384,6 +384,39 @@ jQuery(document).ready(function($) {
 				
 		return false;
 	});
+
+	jQuery(document).on("click", "#bupadmin-btn-deactivate-copy", function(e) {	
+	
+	
+		 e.preventDefault();		 
+		 
+		 
+		 jQuery("#loading-animation").slideDown();
+		
+		jQuery.ajax({
+						type: 'POST',
+						url: ajaxurl,
+						data: {"action": "bup_deactivate_license"},
+						
+						success: function(data){
+							console.log(data);
+							jQuery("#loading-animation").slideUp();							
+						
+								jQuery("#bup-validation-results").html(data);
+								jQuery("#bup-validation-results").slideDown();		
+								
+								setTimeout("hidde_noti('bup-validation-results')", 6000)
+								
+								window.location.reload();
+							
+							}
+					});
+			
+		 	
+		
+				
+		return false;
+	});
 		
 	
 		/* 	FIELDS CUSTOMIZER -  ClosedEdit Field Form */

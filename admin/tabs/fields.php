@@ -19,7 +19,7 @@ $meta_custom_value = "";
 $qtip_classes = 'qtip-light ';
 ?>
 <h1>
-	<?php _e('Fields Customizer','booking-ultra-pro'); ?>
+	<?php _e('Custom Fields Customize','booking-ultra-pro'); ?>
 </h1>
 <p>
 	<?php _e('Organize profile fields, add custom fields to profiles, control privacy of each field, and more using the following customizer. You can drag and drop the fields to change the order in which they are displayed on profiles and the registration form.','booking-ultra-pro'); ?>

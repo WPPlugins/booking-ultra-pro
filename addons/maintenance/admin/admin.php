@@ -165,7 +165,7 @@ class BookingUltraMaintenance {
 		add_submenu_page( 'bookingultra', __('Maintenance','booking-ultra-pro'), $menu_label, 'manage_options', 'bup-maintenance', array(&$this, 'admin_page') );
 		
 		if(!is_plugin_active('booking-ultra-pro-complement/index.php')) {
-			add_submenu_page( $this->slug, __('Upgrade ➜','booking-ultra-pro'), __('Upgrade ➜','booking-ultra-pro'), 'manage_options', 'bookingultra-upgrade', array(&$this, 'handle_external_redirects') );
+			add_submenu_page( $this->slug, __('Upgrade','booking-ultra-pro').' ➜', __('Upgrade','booking-ultra-pro').'  ➜', 'manage_options', 'bookingultra-upgrade', array(&$this, 'handle_external_redirects') );
 		}
 		
 	}

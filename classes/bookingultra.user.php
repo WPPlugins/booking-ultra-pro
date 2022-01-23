@@ -130,7 +130,7 @@ class BookingUltraUser
 				
 		}else{
 			
-			$html .= __( "If you need to add more than one staff member, please consider upgrading your plugin. The lite version allows you to have only one Staff Member. ", 'bookingup' ).'<a href="https://bookingultrapro.com/compare-packages.html" target="_blank">Click here</a> to upgrade your plugin.';
+			$html .= __( "If you need to add more than one staff member, please consider upgrading your plugin. The lite version allows you to have only one Staff Member. ", 'booking-ultra-pro' ). sprintf( __( '%s Click Here %s', 'booking-ultra-pro' ),'<a href="https://bookingultrapro.com/compare-packages.html" target="_blank">','</a>' ).__( 'to upgrade your plugin.','booking-ultra-pro');
 			
 		}
 			
@@ -1833,7 +1833,7 @@ class BookingUltraUser
 		extract($args);		
 		$memberlist_verified = 1;		
 		$blog_id = get_current_blog_id();
-
+		$per_page = 10;
 		$paged = (!empty($_GET['paged'])) ? $_GET['paged'] : 1;	
 		
 		if($per_page!=''){
@@ -1997,7 +1997,7 @@ class BookingUltraUser
 			
 		$html .='<div class="bup-staff-list-act">';
 		$html .='<h1>'.__('Staff','booking-ultra-pro').'('.$total.')</h1>';
-		$html .='<span class="bup-add-staff"><a href="#" id="ubp-add-staff-btn" title="'.__('Add New Staff Member','booking-ultra-pro').'" class = "page-title-action" ><i class="fa fa-plus" aria-hidden="true"></i> Add New</a></span>';
+		$html .='<span class="bup-add-staff"><a href="#" id="ubp-add-staff-btn" title="'.__('Add New Staff Member','booking-ultra-pro').'" class = "page-title-action" ><i class="fa fa-plus" aria-hidden="true"></i>'.__('Add New','booking-ultra-pro').'</a></span>';
 		$html .='</div>';
 		
 		if (!empty($users['users']))

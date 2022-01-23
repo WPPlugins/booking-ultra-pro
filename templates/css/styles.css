@@ -2090,7 +2090,7 @@ MEDIA QUERIES
 	.bup-front-cont .bup-selected-staff-booking-info{ font-size:14px;}
 	.bup-front-cont h3 { font-size:16px;}
 	
-	.bup-front-cont .bup-filter-header { width:97%; padding-right:0px; padding-right:0px }
+	.bup-front-cont .bup-filter-header { width:100%; padding-right:0px; padding-right:0px }
 	
 	
 	
@@ -2103,7 +2103,7 @@ MEDIA QUERIES
 @media only screen and (max-width: 460px) {
 	
 	
-	ul.bup-time-slots-available-list li{ width:98%;}
+	ul.bup-time-slots-available-list li{ width:100%;}
 	.bup-front-cont .bup-book-steps-cont .bup-steps { width:21%;}
 	.bup-front-cont .bup-book-steps-cont .bup-steps-cart { width:14%;}
 	.bup-front-cont .bup-book-steps-cont { text-align:center;}
@@ -2111,7 +2111,7 @@ MEDIA QUERIES
 	.bup-front-cont .bup-field-type { float:none; display:block; width:100%}
 	.bup-front-cont .bup-field-value { float:none; display:block; width:100%}
 	.bup-front-cont .bup-time-slots-divisor-reduced { width:99%;}
-	.bup-front-cont .bup-filter-header { width:96%; padding-right:0px; padding-right:0px }
+	.bup-front-cont .bup-filter-header { width:100%; padding-right:0px; padding-right:0px }
 	
 	
 	

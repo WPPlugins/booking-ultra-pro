@@ -63,7 +63,7 @@ if(isset($_GET["bup-staff-calendar"]))
        
         
         
-        <span class="bup-add-appo"><a href="#" id="bup-create-new-app" title="<?php _e('Add New Appointment ','booking-ultra-pro'); ?>" class="page-title-action"><i class="fa fa-plus" aria-hidden="true"></i> Add New</a></span>
+        <span class="bup-add-appo"><a href="#" id="bup-create-new-app" title="<?php _e('Add New Appointment ','booking-ultra-pro'); ?>" class="page-title-action"><i class="fa fa-plus" aria-hidden="true"></i> <?php _e('Add New','booking-ultra-pro')?></a></span>
         
        
        
@@ -250,8 +250,10 @@ if(isset($_GET["bup-staff-calendar"]))
 					
 					if(isset($bupultimate)){ 
 						$filter_id = $bookingultrapro->appointment->get_booking_meta($appointment->booking_id, 'filter_id');					
-					$filter_n = $bookingultrapro->appointment->get_booking_location($filter_id);
-					$filter_name=$filter_n->filter_name;
+						$filter_n = $bookingultrapro->appointment->get_booking_location($filter_id);
+						if($filter_n) {
+							$filter_name=$filter_n->filter_name;	
+						}					
 					}
 					
 					
@@ -262,7 +264,7 @@ if(isset($_GET["bup-staff-calendar"]))
 				$phone = $bookingultrapro->appointment->get_booking_meta($appointment->booking_id, 'full_number');
 				
 				$comments = $bookingultrapro->appointment->get_booking_meta($appointment->booking_id, 'special_notes');
-				
+				$client_full_name = $bookingultrapro->appointment->get_booking_meta($appointment->booking_id, 'display_name'). " ". $bookingultrapro->appointment->get_booking_meta($appointment->booking_id, 'last_name');
 				
 					
 			?>
@@ -279,8 +281,8 @@ if(isset($_GET["bup-staff-calendar"]))
                       <td><?php echo $filter_name; ?> </td>
                        <?php	} ?>
                       
-                    <td><?php echo $client->display_name; ?> (<?php echo $client->user_email; ?>)</td>
-                    <td><?php echo $staff_phone; ?></td>
+                    <td><?php echo $client_full_name; ?> (<?php echo $client->user_email; ?>)</td>
+                    <td><?php echo $phone; ?></td>
                     <td><?php echo $staff_display_name; ?></td>
                     <td><?php echo $appointment->service_title; ?> </td>
                     <td><?php echo  $booking_time; ?></td>                  

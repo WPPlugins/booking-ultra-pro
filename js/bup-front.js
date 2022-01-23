@@ -203,7 +203,7 @@ if(typeof $ == 'undefined'){
 						{
 							bup_update_booking_steps(2);						
 						}
-											
+										
 						jQuery("#bup-steps-cont-res").html(res.content);											
 						}
 				});				

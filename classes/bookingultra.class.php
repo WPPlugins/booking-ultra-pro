@@ -932,11 +932,16 @@ class BookingUltraPro
 			
 		}elseif($label=='step2_texts'){
 			
-			$def_label =  __('Below you can find a list of available time slots for <strong>[BUP_SERVICE]</strong> by <strong>[BUP_PROVIDER]</strong>.','booking-ultra-pro');
+			//$def_label =  __('Below you can find a list of available time slots for <strong>[BUP_SERVICE]</strong> by <strong>[BUP_PROVIDER]</strong>.','booking-ultra-pro');
+
+			$def_label = sprintf( __('Below you can find a list of available time slots for %s by %s.','booking-ultra-pro'), '<strong>[BUP_SERVICE]</strong>','<strong>[BUP_PROVIDER]</strong>' );
 			
 		}elseif($label=='step3_texts'){
 			
-			$def_label =  __("You're booking <strong>[BUP_SERVICE]</strong> by <strong>[BUP_PROVIDER]</strong> at <strong>[BUP_AT]</strong> on <strong>[BUP_DAY]</strong>",'booking-ultra-pro');
+			//$def_label =  __("You're booking <strong>[BUP_SERVICE]</strong> by <strong>[BUP_PROVIDER]</strong> at <strong>[BUP_AT]</strong> on <strong>[BUP_DAY]</strong>",'booking-ultra-pro');
+
+			$def_label =  sprintf( __("You're booking %s by %s at %s on %s",'booking-ultra-pro'),'<strong>[BUP_SERVICE]</strong>','<strong>[BUP_PROVIDER]</strong>', '<strong>[BUP_AT]</strong>','<strong>[BUP_DAY]</strong>');
+
 			
 		}elseif($label=='step3_cart_texts'){
 			
@@ -1097,7 +1102,7 @@ class BookingUltraPro
 		wp_register_script('form-validate', BOOKINGUP_URL.'js/jquery.validationEngine.js',array('jquery'));
 		wp_enqueue_script('form-validate');
 		
-		$message_wait_submit ='<img src="'.BOOKINGUP_URL.'admin/images/loaderB16.gif" width="16" height="16" /></span>&nbsp; '.__("Please wait ...","bookingup").'';	
+		$message_wait_submit ='<img src="'.BOOKINGUP_URL.'admin/images/loaderB16.gif" width="16" height="16" /></span>&nbsp; '.__("Please wait ...","booking-ultra-pro").'';	
 		
 		
 		$date_picker_format = $this->get_date_picker_format();	
@@ -1115,13 +1120,13 @@ class BookingUltraPro
 		wp_localize_script( 'bup-front_js', 'bup_pro_front', array(
             'wait_submit'     => $message_wait_submit,
 			'country_detection'     => $country_detection,
-			'button_legend_step2'     =>  __('Search Again',"bookingup"),
-			'button_legend_step3'     => __("<< Back","bookingup"),
-			'button_legend_step3_cart'     => __("Book More","bookingup"),
-			'message_wait_staff_box'     => __("Please wait ...","bookingup"),
+			'button_legend_step2'     =>  __('Search Again',"booking-ultra-pro"),
+			'button_legend_step3'     => sprintf (__("%s Back","booking-ultra-pro"),'<<' ),
+			'button_legend_step3_cart'     => __("Book More","booking-ultra-pro"),
+			'message_wait_staff_box'     => __("Please wait ...","booking-ultra-pro"),
 			'bb_date_picker_format'     => $date_picker_format,
 			'country_util_url'     => $var_util_countries,
-			'message_wait_availability'     => '<p><img src="'.BOOKINGUP_URL.'admin/images/loaderB16.gif" width="16" height="16" /></span>&nbsp; '.__("Please wait ...","bookingup").'</p>'
+			'message_wait_availability'     => '<p><img src="'.BOOKINGUP_URL.'admin/images/loaderB16.gif" width="16" height="16" /></span>&nbsp; '.__("Please wait ...","booking-ultra-pro").'</p>'
             
             
         ) );

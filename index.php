@@ -3,8 +3,8 @@
 Plugin Name: Booking Ultra Pro CORE
 Plugin URI: http://bookingultrapro.com
 Description: Booking Plugin for every service provider: dentists, medical services, hair & beauty salons, repair services, event planners, rental agencies, educational services, government agencies, school counsellors and more. This plugin allows you to manage your appointments easily.
-Tested up to: 5.8.2
-Version: 1.1.2
+Tested up to: 5.8.3
+Version: 1.1.3
 Author: Booking Ultra Pro
 Domain Path: /languages
 Text Domain: booking-ultra-pro
@@ -104,7 +104,7 @@ function bup_admin_notice_for_appointment_page() {
     
         <div class="notice notice-success">
         	<div class="bup-notice-holder">
-        		<p><i class="fa fa-info-circle" aria-hidden="true"></i> We have added a new page "Appointment" to your site to show the appointment form <a href="<?php echo esc_url($page_link); ?>" target="_blank">View Page</a></p><a href="<?php echo bup_get_current_admin_url( array("bup-dismiss-notice" => '1') ); ?>"><span class="dashicons dashicons-dismiss"></span></a>	
+        		<p><i class="fa fa-info-circle" aria-hidden="true"></i> <?php _e( 'We have added a new page "Appointment" to your site to show the appointment form', 'booking-ultra-pro'); ?>  <a href="<?php echo esc_url($page_link); ?>" target="_blank"> <?php _e( 'View Page', 'booking-ultra-pro') ?></a></p><a href="<?php echo bup_get_current_admin_url( array("bup-dismiss-notice" => '1') ); ?>"><span class="dashicons dashicons-dismiss"></span></a>	
         	</div>
     	</div>
     
