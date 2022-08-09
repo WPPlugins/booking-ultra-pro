@@ -175,7 +175,7 @@ class BookingUltraMaintenance {
 			return;
 		}
 		if ( 'bookingultra-upgrade' === $_GET['page'] ) {			 
-			wp_redirect( 'https://bookingultrapro.com/compare-packages.php?utm_source=free_plugin_sidebar' );
+			wp_redirect( 'https://bookingultrapro.com/compare-packages/' );
 			wp_die();
 		}
 	}

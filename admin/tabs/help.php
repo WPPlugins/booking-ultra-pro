@@ -172,7 +172,7 @@ global $bookingultrapro, $bupcomplement;
        
        
        
-       <p><a href="https://bookingultrapro.com/contact.php" target="_blank"><?php _e('Contact Us','booking-ultra-pro'); ?></a></p>
+       <p><a href="https://bookingultrapro.com/contact/" target="_blank"><?php _e('Contact Us','booking-ultra-pro'); ?></a></p>
         
                                   
     

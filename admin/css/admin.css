@@ -2221,6 +2221,13 @@ body.admin-color-fresh #adminmenu #toplevel_page_bookingultra a[href="admin.php?
 .bookingultra-admin-contain .bup-categories h1 {
 	font-size: 19px;
 }
+/* adminpanel graphics css glitch for wp 5.9*/
+.bookingultra-admin-contain .welcome-panel {
+	background: #fff;
+}
+.bookingultra-admin-contain .welcome-panel::before {
+	background: none;
+}
 /*
 ul.ui-autocomplete {
 	background: none repeat scroll 0 0 #DADADA;

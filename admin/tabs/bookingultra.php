@@ -257,7 +257,7 @@ $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointment
          <div class="meta-box-sortables ui-sortable message-box">
             <?php if(!isset($bupcomplement)){?>
 
-<div id="message" class="updated below-h2"><p> ⭐ <?php _e('Do you need more features or manage multiple locations, google calendar integration, SMS reminders, change legends & colors? Check out ','booking-ultra-pro')?> <a style="text-decoration: none" href="https://bookingultrapro.com/compare-packages.html" target="_blank">Booking Ultra Paid Version</a></p></div>
+<div id="message" class="updated below-h2"><p> ⭐ <?php _e('Do you need more features or manage multiple locations, google calendar integration, SMS reminders, change legends & colors? Check out ','booking-ultra-pro')?> <a style="text-decoration: none" href="https://bookingultrapro.com/compare-packages/" target="_blank">Booking Ultra Paid Version</a></p></div>
 <?php }?>
             </div>
         </div>

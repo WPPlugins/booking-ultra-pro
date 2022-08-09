@@ -118,22 +118,29 @@ $days_min = array(
 	__("This will detect the client's timezone. Which is useful if you offer services on different locations with different hours.",'booking-ultra-pro'),
   __("This will detect the client's timezone. Which is useful if you offer services on different locations with different hours.",'booking-ultra-pro')
        );
-	   
+	
+       $this->create_plugin_setting(
+        'input',
+        'limit_daysforbooking',
+        __('Limit Days for Booking :','booking-ultra-pro'),array(),
+        __('Enter No. of Days you would like to limit for Booking.','booking-ultra-pro'),
+        __('Enter No. of Days you would like to limit for Booking.','booking-ultra-pro')
+);
 	  
    
 		
-	
 ?>
 </table>
 
 <?php }else{?>
 
-<p><?php _e('These settings are included in the premium version of Booking Ultra Pro. If you find the plugin useful for your business please consider buying a licence for the full version.','booking-ultra-pro'); ?>. Click <a href="https://bookingultrapro.com/compare-packages.html">here</a> to upgrade </p>
+<p><?php _e('These settings are included in the premium version of Booking Ultra Pro. If you find the plugin useful for your business please consider buying a licence for the full version.','booking-ultra-pro'); ?>. Click <a href="https://bookingultrapro.com/compare-packages/">here</a> to upgrade </p>
 
 <strong><?php _e( 'The following settings are included in Premium Version', 'booking-ultra-pro') ?></strong>
 <p>- <?php _e( 'Google Calendar.', 'booking-ultra-pro') ?></p>
 <p>- <?php _e( 'Minimum time requirement prior to booking.', 'booking-ultra-pro') ?> </p>
-<p>- <?php _e( 'Display either Staff Name or Cient name on Admin Calendar.', 'booking-ultra-pro') ?></p>
+<p>- <?php _e( 'Display either Staff Name or Client name on Admin Calendar.', 'booking-ultra-pro') ?></p>
+<p>- <?php _e( 'Limit Days Feature Availablity for Booking.', 'booking-ultra-pro') ?></p>
 
 
 
@@ -671,7 +678,7 @@ $this->create_plugin_setting(
 
 <?php }else{?>
 
-<p><?php _e('This function is disabled in the free version of Booking Ultra Pro. If you find the plugin useful for your business please consider buying a licence for the full version.','booking-ultra-pro'); ?>. Click <a href="https://bookingultrapro.com/compare-packages.html">here</a> to upgrade </p>
+<p><?php _e('This function is disabled in the free version of Booking Ultra Pro. If you find the plugin useful for your business please consider buying a licence for the full version.','booking-ultra-pro'); ?>. Click <a href="https://bookingultrapro.com/compare-packages/">here</a> to upgrade </p>
 <?php }?> 
 
 
@@ -711,7 +718,7 @@ $this->create_plugin_setting(
 
 
 <div class="bup-sect bup-welcome-panel ">
-<h3><?php _e('Aweber Settings','booking-ultra-pro'); ?></h3>
+<h3><?php _e('Newsletter Settings','booking-ultra-pro'); ?></h3>
   
   <p><?php _e('Here you can activate your preferred newsletter tool.','booking-ultra-pro'); ?></p>
 
@@ -726,6 +733,7 @@ $this->create_plugin_setting(
 		'no' => __('No','booking-ultra-pro'), 
 		'aweber' => __('AWeber','booking-ultra-pro'),
 		'mailchimp' => __('MailChimp','booking-ultra-pro'),
+		'sendinblue' => __('Sendinblue','booking-ultra-pro'),
 		),
 		
 	__('Just set "NO" to deactivate the newsletter tool.','booking-ultra-pro'),
@@ -759,16 +767,16 @@ $this->create_plugin_setting(
         'input',
         'aweber_consumer_key',
         __('Consumer Key','booking-ultra-pro'),array(),
-        __('Fill out this field your list ID.','booking-ultra-pro'),
-        __('Fill out this field your list ID.','booking-ultra-pro')
+        __('Fill out this field with your aweber consumer key.','booking-ultra-pro'),
+        __('Fill out this field with your aweber consumer key.','booking-ultra-pro')
 );
 
 $this->create_plugin_setting(
         'input',
         'aweber_consumer_secret',
         __('Consumer Secret','booking-ultra-pro'),array(),
-        __('Fill out this field your list ID.','booking-ultra-pro'),
-        __('Fill out this field your list ID.','booking-ultra-pro')
+        __('Fill out this field with your aweber consumer secret.','booking-ultra-pro'),
+        __('Fill out this field with your aweber consumer secret.','booking-ultra-pro')
 );
 
 
@@ -776,11 +784,11 @@ $this->create_plugin_setting(
 
 $this->create_plugin_setting(
                 'checkbox',
-                'aweber_auto_text',
+                'aweber_auto_checked',
                 __('Auto Checked Aweber','booking-ultra-pro'),
                 '1',
-                __('If checked, the user will not need to click on the mailchip checkbox. It will appear checked already.','booking-ultra-pro'),
-                __('If checked, the user will not need to click on the mailchip checkbox. It will appear checked already.','booking-ultra-pro')
+                __('If checked, the user will not need to click on the awerber checkbox. It will appear checked already.','booking-ultra-pro'),
+                __('If checked, the user will not need to click on the aweber checkbox. It will appear checked already.','booking-ultra-pro')
         );
 $this->create_plugin_setting(
         'input',
@@ -794,8 +802,8 @@ $this->create_plugin_setting(
         'input',
         'aweber_header_text',
         __('Aweber Header Text','booking-ultra-pro'),array(),
-        __('Please input the text that will appear as header when mailchip is active.','booking-ultra-pro'),
-        __('Please input the text that will appear as header when mailchip is active.','booking-ultra-pro')
+        __('Please input the text that will appear as header when aweber is active.','booking-ultra-pro'),
+        __('Please input the text that will appear as header when aweber is active.','booking-ultra-pro')
 );
 	
 ?>
@@ -872,11 +880,73 @@ $this->create_plugin_setting(
 
 
 </div>
+<!-- Sendinblue Settings-->
+<div class="bup-sect bup-welcome-panel ">
+<h3><?php _e('Sendinblue Settings','booking-ultra-pro'); ?></h3>
+  
+  <p><?php _e('.','booking-ultra-pro'); ?></p>
+  
+  
+<table class="form-table">
+<?php 
+   
+		
+$this->create_plugin_setting(
+        'input',
+        'sendinblue_api',
+        __('Sendinblue API Key','booking-ultra-pro'),array(),
+        __('Fill out this field with your Sendinblue API key here to allow integration with Sendinblue subscription.','booking-ultra-pro'),
+        __('Fill out this field with your Sendinblue API key here to allow integration with Sendinblue subscription.','booking-ultra-pro')
+);
+
+$this->create_plugin_setting(
+        'input',
+        'sendinblue_list_id',
+        __('Sendinblue List ID','booking-ultra-pro'),array(),
+        __('Fill out this field your list ID.( If you want to add email in multiple list then separate list with comma(,), e,g 3,2 )','booking-ultra-pro'),
+        __('Fill out this field your list ID.','booking-ultra-pro')
+);
+
+
+
+$this->create_plugin_setting(
+                'checkbox',
+                'sendinblue_auto_checked',
+                __('Auto Checked Sendinblue','booking-ultra-pro'),
+                '1',
+                __('If checked, the user will not need to click on the sendinblue checkbox. It will appear checked already.','booking-ultra-pro'),
+                __('If checked, the user will not need to click on the sendinblue checkbox. It will appear checked already.','booking-ultra-pro')
+        );
+$this->create_plugin_setting(
+        'input',
+        'sendinblue_text',
+        __('Sendinblue Text','booking-ultra-pro'),array(),
+        __('Please input the text that will appear when asking users to get periodical updates.','booking-ultra-pro'),
+        __('Please input the text that will appear when asking users to get periodical updates.','booking-ultra-pro')
+);
+
+	$this->create_plugin_setting(
+        'input',
+        'sendinblue_header_text',
+        __('Sendinblue Header Text','booking-ultra-pro'),array(),
+        __('Please input the text that will appear as header when sendinblue is active.','booking-ultra-pro'),
+        __('Please input the text that will appear as header when sendinblue is active.','booking-ultra-pro')
+);
+	
+?>
+</table>
+
+<p class="submit">
+	<input type="submit" name="submit" id="submit" class="button button-primary" value="<?php _e('Save Changes','booking-ultra-pro'); ?>"  />
+</p>
+
+
+</div>
 
 
 <?php }else{?>
 
-<p><?php _e('This function is disabled in the free version of Booking Ultra Pro. If you find the plugin useful for your business please consider buying a licence for the full version.','booking-ultra-pro'); ?>. Click <a href="https://bookingultrapro.com/compare-packages.html">here</a> to upgrade </p>
+<p><?php _e('This function is disabled in the free version of Booking Ultra Pro. If you find the plugin useful for your business please consider buying a licence for the full version.','booking-ultra-pro'); ?>. Click <a href="https://bookingultrapro.com/compare-packages/">here</a> to upgrade </p>
 <?php }?>  
 
 </div>
@@ -924,7 +994,7 @@ $this->create_plugin_setting(
 
 <?php }else{?>
 
-<p><?php _e('This function is disabled in the free version of Booking Ultra Pro. If you find the plugin useful for your business please consider buying a licence for the full version.','booking-ultra-pro'); ?>. <?php echo sprintf( __( '%s Click Here %s to upgrade' , 'booking-ultra-pro'),'<a href="https://bookingultrapro.com/compare-packages.html">','</a>' ) ?> </p>
+<p><?php _e('This function is disabled in the free version of Booking Ultra Pro. If you find the plugin useful for your business please consider buying a licence for the full version.','booking-ultra-pro'); ?>. <?php echo sprintf( __( '%s Click Here %s to upgrade' , 'booking-ultra-pro'),'<a href="https://bookingultrapro.com/compare-packages/">','</a>' ) ?> </p>
 <?php }?> 
 
 

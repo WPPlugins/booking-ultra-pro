@@ -50,7 +50,7 @@ $domain = $_SERVER['SERVER_NAME'];
        <?php }else{?>
      
        <h3><?php _e('Validating your Plugin','booking-ultra-pro'); ?></h3>
-     <p><?php _e("In order to validate the plugin you will need to purchase a licence on BookingUltraPro.com",'booking-ultra-pro'); ?>. <a href="https://bookingultrapro.com/index.php#pricing-comparasion" target="_blank"><?php _e('Click here to purchase a serial number','booking-ultra-pro'); ?></a></p>
+     <p><?php _e("In order to validate the plugin you will need to purchase a licence on BookingUltraPro.com",'booking-ultra-pro'); ?>. <a href="https://bookingultrapro.com/#pricing-section" target="_blank"><?php _e('Click here to purchase a serial number','booking-ultra-pro'); ?></a></p>
 
      <p> <?php _e('INPUT YOUR SERIAL KEY','booking-ultra-pro'); ?></p>
              <p><input type="text" name="p_serial" id="p_serial" style="width:200px" /></p>

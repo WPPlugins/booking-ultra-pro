@@ -1049,7 +1049,7 @@ class BookingUltraPro
 	/* register styles */
 	public function add_front_end_styles()
 	{
-		global $wp_locale;
+		global $wp_locale,$bupcomplement;
 	
 		
 		wp_enqueue_script('jquery-ui-dialog');
@@ -1216,7 +1216,21 @@ class BookingUltraPro
 				
 				
 				wp_localize_script('bup-front_js', 'BUPDatePicker', $date_picker_array);
-		
+				
+				/*custom days-limit-code*/
+
+				$settings = get_option('bup_options');
+				foreach($settings as $key => $value){
+					if($key == 'limit_daysforbooking'){
+						$days_limits = $value;
+					}
+				}
+				$flag = 0;
+				if(isset($bupcomplement)){$flag = 1;}
+				$days_array = array('dayslimit_key' => $days_limits, 'version' => $flag);
+				wp_localize_script('bup-front_js', 'BUPdayslimitarray', $days_array);
+
+		        /*custom days-limit-code-end*/
 		
 	}
 	
@@ -2170,6 +2184,56 @@ class BookingUltraPro
 			 $display .= '<input type="checkbox"  title="'.$aweber_header_text.'" name="bup-aweber-confirmation"  id="bup-aweber-confirmation" value="1"  '.$aweber_auto.' > <label for="bup-aweber-confirmation"><span></span>'.$aweber_text.'</label>' ;
 			
 			
+									
+			 $display .= '</div>';
+			
+		
+		}
+		/*If sendinblue*/		
+		if($this->get_option('newsletter_active')=='sendinblue' && $this->get_option('sendinblue_api')!="" && isset($bupcomplement))
+		{
+			
+			//new sendinblue field			
+			$sendinblue_text = stripslashes($this->get_option('sendinblue_text'));
+			$sendinblue_header_text = stripslashes($this->get_option('sendinblue_header_text'));
+			
+			if($sendinblue_header_text==''){
+				
+				$sendinblue_header_text = __('Receive Daily Updates ', 'booking-ultra-pro');				
+			}
+
+			if($sendinblue_text==''){
+				
+				$sendinblue_text = __('Yes, I want to receive daily updates. ', 'booking-ultra-pro');
+			}			
+			
+			
+			//
+			
+			$sendinblue_autchecked = $this->get_option('sendinblue_auto_checked');
+			
+			$sendinblue_auto = '';
+			if($sendinblue_autchecked==1){
+				
+				$sendinblue_auto = 'checked="checked"';				
+			}
+			
+			 $display .= '<div class="bup-profile-separator">'.$sendinblue_header_text.'</div>';
+			 
+			 $display .= '<div class="bup-profile-field " style="text-align:left">';
+			
+						
+			// $display .= '<label class="bup-field-type" for="'.$meta.'">';			
+			//$display .= '<span>&nbsp;</span></label>';
+			
+			//$display .= '<div class="bup-field-value">';
+			 $display .= '<input type="checkbox"  title="'.$sendinblue_header_text.'" name="bup-sendinblue-confirmation"  id="bup-sendinblue-confirmation" value="1"  '.$sendinblue_auto.' > <label for="bup-sendinblue-confirmation"><span></span>'.$sendinblue_text.'</label>' ;
+			
+			//$display .= '</div>';
+			
+			// $display .= '</label>';
+			
+			 $display .= '<div class="bup-field-value "></div>';
 									
 			 $display .= '</div>';
 			

@@ -150,7 +150,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 	function add_styles()
 	{
 		
-		 global $wp_locale, $bookingultrapro, $pagenow;
+		 global $wp_locale, $bookingultrapro, $pagenow, $bupcomplement;
 		 
 		if('customize.php' != $pagenow )
         {
@@ -333,6 +333,22 @@ class BookingUltraAdmin extends BookingUltraCommon
 				
 				
 				wp_localize_script('bup_admin', 'BUPDatePicker', $date_picker_array);
+
+				/*custom days-limit-code-for-admin*/
+
+				$settings = get_option('bup_options');
+				foreach($settings as $key => $value){
+					if($key == 'limit_daysforbooking'){
+						$days_limits = $value;
+					}
+				}
+				$flag = 0;
+				if(isset($bupcomplement)){ $flag = 1;}
+
+				$days_array = array('dayslimit_key' => $days_limits, 'version' => $flag);
+				wp_localize_script('bup_admin', 'BUPdayslimitarray', $days_array);
+
+		        /*custom days-limit-code-for-admin-end*/
 				
 		
 	}
@@ -1860,10 +1876,10 @@ class BookingUltraAdmin extends BookingUltraCommon
 	{
 		$special_with_check = array();
 		
-		if($tab=="settings")
+		if($tab=="bookingultra-settings")
 		{				
 		
-		 $special_with_check = array('uultra_loggedin_activated', 'private_message_system','redirect_backend_profile','redirect_backend_registration', 'redirect_registration_when_social','redirect_backend_login', 'social_media_fb_active', 'social_media_linked_active', 'social_media_yahoo', 'social_media_google', 'twitter_connect', 'instagram_connect', 'gateway_free_success_active', 'mailchimp_active', 'mailchimp_auto_checked',  'aweber_active', 'aweber_auto_checked');
+		 $special_with_check = array('uultra_loggedin_activated', 'private_message_system','redirect_backend_profile','redirect_backend_registration', 'redirect_registration_when_social','redirect_backend_login', 'social_media_fb_active', 'social_media_linked_active', 'social_media_yahoo', 'social_media_google', 'twitter_connect', 'instagram_connect', 'gateway_free_success_active', 'mailchimp_active', 'mailchimp_auto_checked',  'aweber_active', 'aweber_auto_checked','aweber_auto_text','sendinblue_auto_checked');
 		 
 		}elseif($tab=="bookingultra-gateway"){
 			
@@ -1925,7 +1941,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 		$final_key	 = '';
 		$expiration	 = '';
 		$old_key	 = get_option( 'bup_c_key' );
-		$url		 = "https://bookingultrapro.com/client/";
+		$url		 = "https://bookingultrapro.com/";
 		if ( $old_key != $p ) {
 			$api_params			 = array(
 				'edd_action' => 'activate_license',

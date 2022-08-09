@@ -1310,7 +1310,7 @@ class BookingUltraService
 	public function ubp_check_adm_availability()
 	{
 		
-		global  $bookingultrapro;
+		global  $bookingultrapro,$bupcomplement;
 		
 		$business_hours = get_option('bup_business_hours');
 		$time_format = $this->get_time_format();
@@ -1335,9 +1335,17 @@ class BookingUltraService
 		$html = '';
 		
 		//get days for this service		
-		$date_from=  $date_f->format('Y-m-d');		
+		$current_date =  date("Y-m-d", strtotime("now")); 
+		$total_days = $this->get_days_limit();
+		$date_from=  $date_f->format('Y-m-d');	
 		$to_sum= $this->get_days_to_display();  
-		$end_date=  date("Y-m-d", strtotime("$date_from + $to_sum day"));			
+
+		if( isset($bupcomplement) && !empty($total_days)){
+			$end_date=  date("Y-m-d", strtotime("$current_date + $total_days day"));
+		}
+		else{
+			$end_date=  date("Y-m-d", strtotime("$date_from + $to_sum day"));			
+		}		
 				
 		//get random user		
 		$staff_id = $this->get_prefered_staff($b_staff, $b_category);				
@@ -1576,6 +1584,14 @@ class BookingUltraService
 	
 	}
 	
+	public function get_days_limit(){
+		global  $bookingultrapro;
+		
+		$days = $bookingultrapro->get_option('limit_daysforbooking');
+
+		return $days;
+	}
+
 	public function get_days_to_display()
 	{
 		global  $bookingultrapro;
@@ -1634,7 +1650,7 @@ class BookingUltraService
 	public function ubp_book_step_2()
 	{
 		
-		global  $bookingultrapro;
+		global  $bookingultrapro,$bupcomplement;
 		
 		$business_hours = get_option('bup_business_hours');
 		$time_format = $this->get_time_format();
@@ -1663,10 +1679,17 @@ class BookingUltraService
 		$html = '';
 		
 		//get days for this service		
+		$current_date =  date("Y-m-d", strtotime("now")); 
+		$total_days = $this->get_days_limit();
 		$date_from=  $date_f->format('Y-m-d');	
 		$to_sum= $this->get_days_to_display();  
-		$end_date=  date("Y-m-d", strtotime("$date_from + $to_sum day"));			
-		
+
+		if( isset($bupcomplement) && !empty($total_days)){
+			$end_date=  date("Y-m-d", strtotime("$current_date + $total_days day"));
+		}
+		else{
+			$end_date=  date("Y-m-d", strtotime("$date_from + $to_sum day"));			
+		}
 		
 		//location and staff are empty
 		if($b_location=='' && $b_staff =='')		
@@ -3194,7 +3217,7 @@ class BookingUltraService
 				
 				$html .= '<div class="bup-field-separator"><label for="textfield">'.__('Allow Group Bookings?','booking-ultra-pro').':</label><span><i class="fa fa-info-circle "></i></span>'.__(' Available on Premium Versions','booking-ultra-pro').'
 
-				<a style="text-decoration: none" href="https://bookingultrapro.com/compare-packages.html" target="_blank">Checkout Plans</a></div>';
+				<a style="text-decoration: none" href="https://bookingultrapro.com/compare-packages/" target="_blank">Checkout Plans</a></div>';
 				
 			
 			}	

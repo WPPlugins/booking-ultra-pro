@@ -57,20 +57,39 @@ if(typeof $ == 'undefined'){
 	   // Adding jQuery Datepicker
 		jQuery(function() {
 			
-			jQuery( ".bupro-datepicker" ).datepicker({ 
-				showOtherMonths: true, 
-				dateFormat: bup_pro_front.bb_date_picker_format, 
-				closeText: BUPDatePicker.closeText,
-				currentText: BUPDatePicker.currentText,
-				monthNames: BUPDatePicker.monthNames,
-				monthNamesShort: BUPDatePicker.monthNamesShort,
-				dayNames: BUPDatePicker.dayNames,
-				dayNamesShort: BUPDatePicker.dayNamesShort,
-				dayNamesMin: BUPDatePicker.dayNamesMin,
-				firstDay: BUPDatePicker.firstDay,
-				isRTL: BUPDatePicker.isRTL,
-				 minDate: 0
-			 });
+			if(BUPdayslimitarray.version == 1 && BUPdayslimitarray.dayslimit_key != ''){
+				jQuery( ".bupro-datepicker" ).datepicker({ 
+					showOtherMonths: true, 
+					dateFormat: bup_pro_front.bb_date_picker_format, 
+					closeText: BUPDatePicker.closeText,
+					currentText: BUPDatePicker.currentText,
+					monthNames: BUPDatePicker.monthNames,
+					monthNamesShort: BUPDatePicker.monthNamesShort,
+					dayNames: BUPDatePicker.dayNames,
+					dayNamesShort: BUPDatePicker.dayNamesShort,
+					dayNamesMin: BUPDatePicker.dayNamesMin,
+					firstDay: BUPDatePicker.firstDay,
+					isRTL: BUPDatePicker.isRTL,
+					minDate: 0,
+					maxDate: (BUPdayslimitarray.dayslimit_key)-1
+				});
+			}
+			else{
+				jQuery( ".bupro-datepicker" ).datepicker({ 
+					showOtherMonths: true, 
+					dateFormat: bup_pro_front.bb_date_picker_format, 
+					closeText: BUPDatePicker.closeText,
+					currentText: BUPDatePicker.currentText,
+					monthNames: BUPDatePicker.monthNames,
+					monthNamesShort: BUPDatePicker.monthNamesShort,
+					dayNames: BUPDatePicker.dayNames,
+					dayNamesShort: BUPDatePicker.dayNamesShort,
+					dayNamesMin: BUPDatePicker.dayNamesMin,
+					firstDay: BUPDatePicker.firstDay,
+					isRTL: BUPDatePicker.isRTL,
+					 minDate: 0
+				 });
+			}
 		
 			jQuery("#ui-datepicker-div").wrap('<div class="ui-datepicker-wrapper" />');
 		});

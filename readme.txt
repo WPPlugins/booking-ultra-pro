@@ -2,8 +2,8 @@
 Contributors: expresstech
 Tags: appointments, availability, availability calendar, booking, booking calendar, booking form, booking system, bookings, calendar, online booking calendar, reservation plugin, schedule, scheduling, paypal, stripe, reservations, reservation, group bookings, flexible pricing, google calendar, room bookings, time slots, shopping cart, multiple services
 Requires at least: 4.0
-Tested up to: 5.8.3
-Stable tag: 1.1.3
+Tested up to: 6.0.1
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ Powerful Booking Plugin with amazing dashboard to manage all of your appointment
 
 <a href='https://bookingultrapro.com/'>Booking Ultra Pro</a> offers a great suite of features that will help you manage your online appointments 24/7 whether you are a large educational institution scheduling thousands of students or a massage therapists with a part-time practice.
 
-Booking Ultra Pro is a WordPress appointment scheduling plugin that allows your customers to book appointments for your services directly from your website giving your customers a seamless booking experience. The unique <a href='https://bookingultrapro.com/demo/appointment-demo/'>4 steps booking process</a> will help you to attract new customers and generate repeat business from existing ones. All customer details are stored so you can run promotions and market directly to them.
+Booking Ultra Pro is a WordPress appointment scheduling plugin that allows your customers to book appointments for your services directly from your website giving your customers a seamless booking experience. The unique <a href='https://demo.bookingultrapro.com/'>4 steps booking process</a> will help you to attract new customers and generate repeat business from existing ones. All customer details are stored so you can run promotions and market directly to them.
 
 Check out the <a href='https://demo.bookingultrapro.com/'>Standard Appointments Form</a> for more information! 
 
@@ -33,7 +33,7 @@ Aside from a time and money saving service, Booking Ultra Pro offers you full su
 
 Plus, the Booking Ultra Pro plugin can be used for any and every type of services. Are you in big business? Maybe a lawyer or stock broker, Booking Ultra Pro is for you! Oh, you’re a doctor? That’s wonderful, and Booking Ultra Pro is for you! You own a Beauty Salon and want to make booking easier for your clients? BOOKING ULTRA PRO IS FOR YOU! Our packages give everyone just what they need.
 
-Check out the <a href='https://bookingultrapro.com/demo/appointment-demo/'>demo site</a> for more information! 
+Check out the <a href='https://demo.bookingultrapro.com/'>demo site</a> for more information! 
 
 <h4>Documentation</h4>
 Read the <a href='http://doc.bookingultrapro.com/getting-started-guide/'>getting started</a> documentation after you install the plugin to get started.
@@ -67,11 +67,11 @@ Instantly send customers customizable receipts and booking invoices.
 
 <h4>Reasons to upgrade?</h4>
 <ul>
-<li><a href='https://bookingultrapro.com/booking-ultra-screenshots-staff-backend.html'> Staff & Client Account With Front-End Profile</a></li>
+<li><a href='https://bookingultrapro.com/booking-ultra-screenshots-staff-backend.php.html'> Staff & Client Account With Front-End Profile</a></li>
 <li><strong>Google Calendar</strong> Integration</li>
-<li><strong>Powerful</strong> <a href='https://bookingultrapro.com/demo/booking-form-with-minimal-layout/'> Booking Form Customizer</a></li>
+<li><strong>Powerful</strong> <a href='https://demo.bookingultrapro.com/booking-form-with-minimal-layout/'> Booking Form Customizer</a></li>
 
-<li><a href='https://bookingultrapro.com/demo/booking-form-with-shopping-cart/'> Shopping Cart</a></li>
+<li><a href='https://demo.bookingultrapro.com/booking-form-with-shopping-cart/'> Shopping Cart</a></li>
 <li><strong>Stripe</strong> Integration</li>
 <li>Advanced Admin Booking Panel</li>
 <li><strong>Unlimited</strong> Providers / Staff Members</li>
@@ -167,6 +167,10 @@ Initial release.
 
  
 == Changelog ==
+= 1.1.4 (08-09-2022) =
+* Improvement - Sendinblue Integration
+* Improvement - Improve Documentation
+* Fix - Resove Error [bup_staff_list]
 
 = 1.0.93 (09-20-2021) =
 * Improvement - We have implemented some tweaks on teh coding. 

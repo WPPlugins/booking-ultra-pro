@@ -418,7 +418,7 @@ ul.bup-time-slots-available-list{position:relative; height:auto !important; marg
 	height:110px;
 	height:auto;
 	display:inline-block;
-	width:19%;
+	width:20%;
 	vertical-align:top;
 	border: 1px solid  #F3F3F3;
 	margin:5px 2px 5px 2px;
@@ -522,7 +522,7 @@ ul.bup-time-slots-available-list .bup-button{
  color:#fff;
  font-size:12px;
  line-height:32px;
- padding:0 12px;
+ padding:2px 6px;
  height:auto;
  text-transform:uppercase;
  text-decoration:none;

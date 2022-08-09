@@ -908,6 +908,14 @@ class BookingUltraUserRegister {
 						 update_user_meta ($user_id, 'bup_aweber', 1);				 						
 						
 					 }
+
+					 //$list_id = get_option( "buproaw_aweber_list");				 
+					 if(isset($_POST["bup-sendinblue-confirmation"]) && $_POST["bup-sendinblue-confirmation"]==1 )				 {
+						 
+						$user_obj = get_user_by( 'id', $user_id );
+						 $bupcomplement->sendinblue->create_contact( $user_obj );		
+						
+					 }
 				
 				}	
 

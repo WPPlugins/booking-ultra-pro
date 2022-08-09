@@ -125,7 +125,7 @@ if(isset($_GET["bup-staff-calendar"]))
 			  
 			  $i = 2014;
               
-			  while($i <=2020){
+			  while($i <= date('Y')){
 			  ?>
                <option value="<?php echo $i?>" <?php if($i==$year) echo 'selected="selected"';?> ><?php echo $i?></option>
                <?php 
