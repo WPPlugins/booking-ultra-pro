@@ -1070,7 +1070,9 @@ class BookingUltraAppointment
 		$service_and_staff_id = $_POST['bup_service_staff'];
 		$time_slot = $_POST['bup_time_slot'];
 		$client_id = $_POST['bup_client_id'];
-		$bup_notify_client = $_POST['bup_notify_client'];			
+		$bup_notify_client = $_POST['bup_notify_client'];
+
+
 		
 		$arr_ser = explode("-", $service_and_staff_id);			
 		$service_id = $arr_ser[0]; 
@@ -1082,7 +1084,7 @@ class BookingUltraAppointment
 		
 		$service_details = $bookingultrapro->userpanel->get_staff_service_rate( $staff_id, $service_id ); 
 		$amount= $service_details['price'];	
-		
+		$quantity=1; //When appointment is created from admin dashboard same is not reflected in frontend for other user, resolved by adding this
 		$order_data = array(
 		
 				'user_id' => $client_id,	
@@ -1093,7 +1095,8 @@ class BookingUltraAppointment
 				 'product_name' => $p_name ,						 
 				 'day' => $day_id,
 				 'time_from' => $book_from,
-				 'time_to' => $book_to
+				 'time_to' => $book_to,
+				 'quantity'=>$quantity //When appointment is created from admin dashboard same is not reflected in frontend for other user, resolved by adding this
 				 
 				 ); 
 		
@@ -1137,7 +1140,8 @@ class BookingUltraAppointment
 		$client = get_user_by( 'id', $client_id );					
 										
 		$bookingultrapro->messaging->send_booking_notification_on_admin($staff_member, $client, $service, $appointment,$rowOrder, $bup_notify_client );
-		
+		$full_number = get_user_meta($client_id,'reg_telephone',true); // added by deepak
+		$bookingultrapro->appointment->update_booking_meta($booking_id, 'full_number', $full_number);//added by deepak
 		
 		$google_client_id = $bookingultrapro->get_option('google_calendar_client_id');
 		$google_client_secret = $bookingultrapro->get_option('google_calendar_client_secret');
@@ -1505,7 +1509,7 @@ class BookingUltraAppointment
 	
 	}
 	
-	public function get_appointments_total_by_status($status, $staff_id =null)
+	public function get_appointments_total_by_status($status=null, $staff_id =null)
 	{
 		
 		global $wpdb, $bookingultrapro;
@@ -1514,7 +1518,8 @@ class BookingUltraAppointment
 		
 		$total = 0;
 		
-		$sql =  'SELECT count(*) as total FROM ' . $wpdb->prefix . 'bup_bookings   ' ;							
+		$sql =  'SELECT count(*) as total FROM ' . $wpdb->prefix . 'bup_bookings   ' ;	
+		if($status!='') //deepak						
 		$sql .= " WHERE  booking_status = '".$status."' ";
 		
 		if($staff_id!='')	
@@ -1530,7 +1535,6 @@ class BookingUltraAppointment
 				$total= $appointment->total;			
 			
 		}
-					
 		
 		return $total;
 	
@@ -1589,13 +1593,13 @@ class BookingUltraAppointment
 		}	
 			
 		$appointments = $wpdb->get_results($sql );
+		//print_r("$appointments");
 		
 		foreach ( $appointments as $appointment )
 		{
-				$total= $appointment->total;			
+				$total= $appointment->total;	
 			
 		}
-					
 		
 		return $total;
 	
@@ -2138,7 +2142,7 @@ class BookingUltraAppointment
 	
 	
 	/*Get all*/
-	public function get_all ()
+	public function get_all ($return_total=null)//changed by deepak
 	{
 		global $wpdb,  $bup_filter, $bookingultrapro;
 		
@@ -2186,6 +2190,15 @@ class BookingUltraAppointment
 		if(isset($_GET["bup-staff-calendar"]))
 		{
 			$bup_staff_calendar = $_GET["bup-staff-calendar"];		
+		}
+
+		if(isset($_GET["paged"])) // deepak
+		{
+			$bup_paged = $_GET["paged"];		
+		}
+		else
+		{
+			$bup_paged = 1;
 		}
 		
 		$uri= $_SERVER['REQUEST_URI'] ;
@@ -2250,7 +2263,8 @@ class BookingUltraAppointment
 		$orders_total = $this->fetch_result($orders);
 		$orders_total = $orders_total->total;
 		$this->total_result = $orders_total ;
-		
+		if($return_total)//deepak
+		return $orders_total;//deepak
 		$total_pages = $orders_total;
 				
 		$limit = "";
@@ -2260,7 +2274,7 @@ class BookingUltraAppointment
 		$how_many_per_page =  $howmany;
 		
 		$to = $how_many_per_page;
-		
+
 		//caluculate from
 		$from = $this->calculate_from($ini,$how_many_per_page,$orders_total );
 		
@@ -2303,10 +2317,11 @@ class BookingUltraAppointment
 		if($month!=""){	$sql .= " AND MONTH(appo.booking_time_from) = '$month'  ";	}		
 		if($year!=""){$sql .= " AND YEAR(appo.booking_time_from) = '$year'";}	
 		
-		$sql .= " ORDER BY appo.booking_id DESC";		
-		
-	    if($from != "" && $to != ""){	$sql .= " LIMIT $from,$to"; }
-	 	if($from == 0 && $to != ""){	$sql .= " LIMIT $from,$to"; }
+		$sql .= " ORDER BY appo.booking_id DESC";	
+		$from=($bup_paged-1)*$howmany;	//deepak
+
+	    if($from != "" && $to != ""){	$sql .= " LIMIT $from,$to";}
+	 	//if($from == 0 && $to != ""){	$sql .= " LIMIT $from,$to"; } //deepak
 		
 					
 		$orders = $wpdb->get_results($sql );

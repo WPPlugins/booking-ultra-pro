@@ -494,7 +494,8 @@ class BookingUltraUser
 		$client_name = $_POST['client_name']	;
 		$client_last_name = $_POST['client_last_name'];
 		$email = $_POST['client_email'];
-		
+		$phone = $_POST['client_phone'];
+
 		$user_name = strtolower($client_name.$this->genRandomString());		
 		
 		$user_pass = wp_generate_password( 12, false);		
@@ -521,15 +522,15 @@ class BookingUltraUser
 		{			
 			/* We create the New user */
 			$user_id = wp_create_user( $sanitized_user_login, $user_pass, $email);
-			
+			update_user_meta ($user_id, 'reg_telephone', $phone);
 			if($user_id)
 			{
 				$display_name =$client_name.' '.$client_last_name ;
-				$respon = $display_name.' ('.$email.')';
+				$respon = $display_name.' ('.$email.')'.' '.$phone;
 				wp_update_user( array('ID' => $user_id, 'display_name' => esc_attr($display_name)) );
 			
 			}
-			
+
 			$response = array('response' => 'OK', 'content' => $respon, 'user_id' => $user_id);	
 		
 		}else{
@@ -936,9 +937,6 @@ class BookingUltraUser
 			$html .= '<p class="bup-backend-info-tool">'.'<i class="fa fa-info-circle"></i> <strong>'.__("You haven't set a password reset page, this is very imporant. Click on Staff & Client Account link and set a page for the reset password shortcode. ",'booking-ultra-pro').'</strong>'.'</p>';
 		
 		}
-		
-		
-		
 		
 		
 				
@@ -1835,12 +1833,11 @@ class BookingUltraUser
 		$blog_id = get_current_blog_id();
 		$per_page = 10;
 		$paged = (!empty($_GET['paged'])) ? $_GET['paged'] : 1;	
-		
 		if($per_page!=''){
 			
-			$offset = ( ($paged -1) * $per_page);			
+			$offset = ( ($paged -1) * $per_page);	
+
 		}
-		
 		
 		$query['search_columns']= array('display_name', 'user_email');					
 		$query['meta_query'] = array('relation' => strtoupper($relation) );	
@@ -1909,7 +1906,6 @@ class BookingUltraUser
 		
 		$wp_user_query = new WP_User_Query($query);
 		
-	
 		if (! empty( $wp_user_query->results )) 
 		{
 			$arr['total'] = $total_users;
@@ -1926,9 +1922,11 @@ class BookingUltraUser
 					'type'         => 'plain',
 				));
 			$arr['users'] = $wp_user_query->results;
+
 		}
 		
-				
+		
+
 		return $arr;
 		
 		
@@ -1939,11 +1937,10 @@ class BookingUltraUser
 		global $wpdb, $bookingultrapro;
 		
 		$html='';
-		
+	
 		$staff_id = $_POST['staff_id'];		
 		$html .= $this->ubp_get_staff_details($staff_id);
 					
-		
 		echo $html;
 		die();
 		
@@ -1959,7 +1956,7 @@ class BookingUltraUser
 		$uultra_meta = '';
 		$args= array('per_page' => $howmany, 'keyword' => $uultra_combined_search , 'bup_meta' => $uultra_meta,  'relation' => $relation,  'sortby' => 'ID', 'order' => 'DESC');
 		$users = $bookingultrapro->userpanel->get_staff_filtered($args);
-		
+		echo $users['paginate']; //// deepak added to resolve the issue 
 		$c_c =0;
 		$user_id = '';
 		
@@ -1978,23 +1975,17 @@ class BookingUltraUser
 	function get_staff_list_admin_ajax()
 	{
 		global $wpdb, $bookingultrapro;
-		
 		$html='';
 		$uultra_combined_search = '';
-		
 		$relation = "AND";
 		$args= array('keyword' => $uultra_combined_search ,  'relation' => $relation,  'sortby' => 'ID', 'order' => 'DESC');
 		$users = $bookingultrapro->userpanel->get_staff_filtered($args);
-		
 		$total = $users['total'];
-		
 		if (empty($users['users']))
 		{
 			$total = 0;		
 		
 		}
-		
-			
 		$html .='<div class="bup-staff-list-act">';
 		$html .='<h1>'.__('Staff','booking-ultra-pro').'('.$total.')</h1>';
 		$html .='<span class="bup-add-staff"><a href="#" id="ubp-add-staff-btn" title="'.__('Add New Staff Member','booking-ultra-pro').'" class = "page-title-action" ><i class="fa fa-plus" aria-hidden="true"></i>'.__('Add New','booking-ultra-pro').'</a></span>';

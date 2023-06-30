@@ -1,9 +1,9 @@
-﻿=== Booking Ultra Pro Appointments Booking Calendar Plugin===
-Contributors: expresstech
+=== Booking Ultra Pro Appointments Booking Calendar Plugin===
+Contributors: expresstech , deetronix
 Tags: appointments, availability, availability calendar, booking, booking calendar, booking form, booking system, bookings, calendar, online booking calendar, reservation plugin, schedule, scheduling, paypal, stripe, reservations, reservation, group bookings, flexible pricing, google calendar, room bookings, time slots, shopping cart, multiple services
 Requires at least: 4.0
-Tested up to: 6.0.1
-Stable tag: 1.1.4
+Tested up to: 6.2.2
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -166,7 +166,15 @@ Initial release.
 12. SCHEDULE AND SERVICES
 
  
+
+
 == Changelog ==
+
+= 1.1.5 (29-06-2023) =
+* Fix - new appointment manually created from the backend, the plugin does not block the timeslot in the frontend, for other customers not to book.issue fixed
+* Fix - All appointment not displayed in appointment submenu, fixed.
+
+
 = 1.1.4 (08-09-2022) =
 * Improvement - Sendinblue Integration
 * Improvement - Improve Documentation

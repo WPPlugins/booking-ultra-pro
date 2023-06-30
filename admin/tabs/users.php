@@ -156,7 +156,7 @@ if(isset($_GET["code"]) && $_GET["code"] !='' && isset($bupcomplement->googlecal
 			  
 			  
 			  <?php if($avatar==''){?>	
-			  
+		
 			   bup_load_staff_list_adm();
 			   
 				   <?php if($load_staff_id!=''){?>		  

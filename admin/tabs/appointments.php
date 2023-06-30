@@ -5,6 +5,7 @@ $date_format =  $bookingultrapro->get_int_date_format();
 $time_format =  $bookingultrapro->service->get_time_format();
 
 $appointments = $bookingultrapro->appointment->get_all();
+$total_filtered_appo = $bookingultrapro->appointment->get_all(1);//deepak
 
 $approved = $bookingultrapro->appointment->get_appointments_total_by_status(1);
 $pending = $bookingultrapro->appointment->get_appointments_total_by_status(0);
@@ -12,10 +13,8 @@ $cancelled = $bookingultrapro->appointment->get_appointments_total_by_status(2);
 $noshow = $bookingultrapro->appointment->get_appointments_total_by_status(3);
 $unpaid = $bookingultrapro->order->get_orders_by_status('pending');
 
-$allappo = $bookingultrapro->appointment->get_appointments_planing_total('all');
 
-
-
+$allappo = $bookingultrapro->appointment->get_appointments_planing_total("all");
 
 $howmany = "";
 $year = "";
@@ -27,6 +26,8 @@ $bup_staff_calendar = "";
 if(isset($_GET["howmany"]))
 {
 	$howmany = $_GET["howmany"];		
+}else { //deepak
+    $howmany=20;
 }
 
 if(isset($_GET["month"]))
@@ -53,6 +54,7 @@ if(isset($_GET["bup-staff-calendar"]))
 	$bup_staff_calendar = $_GET["bup-staff-calendar"];		
 }
 
+$paged = (!empty($_GET['paged'])) ? $_GET['paged'] : 1;	 // added by deepak
 
 		
 ?>
@@ -60,7 +62,6 @@ if(isset($_GET["bup-staff-calendar"]))
          <h1 class="appointment"><?php _e('Appointments','booking-ultra-pro'); ?><?php //echo $bookingultrapro->appointment->total_result;?></h1>
        <div class="bup-sect welcome-panel">
         
-       
         
         
         <span class="bup-add-appo"><a href="#" id="bup-create-new-app" title="<?php _e('Add New Appointment ','booking-ultra-pro'); ?>" class="page-title-action"><i class="fa fa-plus" aria-hidden="true"></i> <?php _e('Add New','booking-ultra-pro')?></a></span>
@@ -76,13 +77,13 @@ if(isset($_GET["bup-staff-calendar"]))
          <div class="bup-appointments-module-stats">
          
          	<ul>
-            <li class="approved"><h3><?php _e('Approved','booking-ultra-pro')?></h3><p class="totalstats"><?php echo $pending ?></p></li>
+            <li class="approved"><h3><?php _e('Approved','booking-ultra-pro')?></h3><p class="totalstats"><?php echo $approved ?></p></li>
              <li class="pending"><h3><?php _e('Pending','booking-ultra-pro')?></h3><p class="totalstats"><?php echo $pending ?></p></li>
                 <li class="cancelled"><h3><?php _e('Cancelled','booking-ultra-pro')?></h3><p class="totalstats"><?php echo $cancelled ?></p></li>
                 
                 <li class="noshow"><h3><?php _e('No-Show','booking-ultra-pro')?></h3><p class="totalstats"><?php echo $noshow ?></p> </li>
                 
-                <li class="total"><h3><?php _e('Total','booking-ultra-pro')?></h3><p class="totalstats"><?php echo$allappo ?></p></li>
+                <li class="total"><h3><?php _e('Total','booking-ultra-pro')?></h3><p class="totalstats"><?php echo $allappo ?></p></li>
             
             </ul>
          
@@ -185,12 +186,26 @@ if(isset($_GET["bup-staff-calendar"]))
          <div class="bup-sect welcome-panel">
         
          <?php
-			
-			
-				
+
+$total_pages = ceil($total_filtered_appo/$howmany); //deepak
+
+
+  
+							
 				if (!empty($appointments)){
-				
-				
+                    echo paginate_links( array(
+                        'base'         => @add_query_arg('paged','%#%'),
+                        'total'        => $total_pages,
+                        'current'      => $paged,
+                        'show_all'     => false,
+                        'end_size'     => 1,
+                        'mid_size'     => 2,
+                        'prev_next'    => true,
+                        'prev_text'    => __('« Previous','booking-ultra-pro'),
+                        'next_text'    => __('Next »','booking-ultra-pro'),
+                        'type'         => 'plain',
+                    )); //deepak
+
 				?>
        
            <table width="100%" class="wp-list-table widefat fixed striped table-view-list posts">
@@ -226,8 +241,6 @@ if(isset($_GET["bup-staff-calendar"]))
 			$staff_phone= '';
 			$staff_display_name= '';
 			foreach($appointments as $appointment) {
-				
-				
 				$date_from=  date("Y-m-d", strtotime($appointment->booking_time_from));
 				$booking_time = date($time_format, strtotime($appointment->booking_time_from ))	.' - '.date($time_format, strtotime($appointment->booking_time_to ));
 				 
@@ -337,7 +350,7 @@ if(isset($_GET["bup-staff-calendar"]))
 			var gen_message_infoupdate_conf="<?php _e('The information has been updated.','booking-ultra-pro'); ?>"; 
 	
 		     var err_message_start_date ="<?php _e('Please select a date.','booking-ultra-pro'); ?>";
-			 var err_message_service ="<?php _e('Please select a service.','booking-ultra-pro'); ?>"; 
+			 var err_message_service ="<?php  _e('Please select a service.','booking-ultra-pro'); ?>"; 
 		     var err_message_time_slot ="<?php _e('Please select a time.','booking-ultra-pro'); ?>";
 			 var err_message_client ="<?php _e('Please select a client.','booking-ultra-pro'); ?>";
 			 var message_wait_availability ='<img src="<?php echo BOOKINGUP_URL?>admin/images/loaderB16.gif" width="16" height="16" /></span>&nbsp; <?php echo __("Please wait ...","bookingup")?>'; 

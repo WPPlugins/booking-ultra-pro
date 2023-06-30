@@ -563,7 +563,7 @@ class BookingUltraOrder
 		$sql .= " ORDER BY ord.order_id DESC";		
 		
 	    if($from != "" && $to != ""){	$sql .= " LIMIT $from,$to"; }
-	 	if($from == 0 && $to != ""){	$sql .= " LIMIT $from,$to"; }
+	 	//if($from == 0 && $to != ""){	$sql .= " LIMIT $from,$to"; }
 		
 					
 		$orders = $wpdb->get_results($sql );

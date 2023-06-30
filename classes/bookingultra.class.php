@@ -1315,7 +1315,7 @@ class BookingUltraPro
 	}
 	
 	/* This is the Registration Form on booking */
-	function display_registration_form_booking( $redirect_to=null , $args)
+	function display_registration_form_booking( $redirect_to=null , $args=null)
 	{
 		global $bup_register,  $bup_captcha_loader, $bupcomplement;
 		$display = null;

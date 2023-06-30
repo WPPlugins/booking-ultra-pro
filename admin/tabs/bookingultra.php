@@ -27,8 +27,6 @@ if($va==''  && isset($bupultimate)){
 
 $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointments($how_many_upcoming_app);
 
-
-
 ?>
 <div class="wrap bup-wrap">
     <h1><?php _e('Booking Ultra Dashboard','booking-ultra-pro'); ?></h1>
@@ -210,7 +208,7 @@ $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointment
                 
                 //get phone         
                 $phone = $bookingultrapro->appointment->get_booking_meta($appointment->booking_id, 'full_number');
-                
+        
                 
                     
             ?>

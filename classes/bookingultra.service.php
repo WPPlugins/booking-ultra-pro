@@ -2666,7 +2666,7 @@ class BookingUltraService
 		$staff_service_details = $bookingultrapro->userpanel->get_staff_service_rate( $staff_id, $service_id );			
 		$appointment_capacity = $staff_service_details['capacity'];	
 		$available_slots = $appointment_capacity - $booked;
-		
+
 		if($available_slots<0 ){$available_slots = 0;}		
 		
 		//label
@@ -2795,7 +2795,7 @@ class BookingUltraService
 	
 	}
 	
-	function get_prefered_staff($staff_id = null, $service_id)
+	function get_prefered_staff($staff_id = null, $service_id=null)
 	{
 		global $wpdb, $bookingultrapro;
 		
@@ -3321,6 +3321,8 @@ class BookingUltraService
 		$html .= '<p><input type="text" id="client_last_name" value="'.$category_name.'"></p>' ;
 		$html .= '<p>'.__('Email:','booking-ultra-pro').'</p>' ;	
 		$html .= '<p><input type="text" id="client_email" value="'.$category_name.'"></p>' ;
+		$html .= '<p>'.__('Phone Number:','booking-ultra-pro').'</p>' ;	
+		$html .= '<p><input type="text" id="client_phone" value="'.$category_name.'"></p>' ;
 		$html .= '<p id="bup-add-client-message"></p>' ;		
 			
 		echo $html ;		

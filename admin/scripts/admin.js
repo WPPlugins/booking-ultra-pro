@@ -855,7 +855,6 @@ jQuery(document).ready(function($) {
 			jQuery("#bup_time_slot").val(time_slot);
 			jQuery("#bup_booking_date").val(date_to_book);
 			jQuery("#bup_service_staff").val(service_and_staff_id);
-			
 			jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
@@ -1140,13 +1139,14 @@ jQuery(document).ready(function($) {
 				var client_name=   jQuery("#client_name").val();
 				var client_last_name=   jQuery("#client_last_name").val();
 				var client_email=   jQuery("#client_email").val();
-					
+				var client_phone=   jQuery("#client_phone").val();
+
 				jQuery("#bup-err-message" ).html( '' );		
 							
 				jQuery.ajax({
 						type: 'POST',
 						url: ajaxurl,
-						data: {"action": "ubp_add_client_confirm", "client_name": client_name, "client_last_name": client_last_name , "client_email": client_email },
+						data: {"action": "ubp_add_client_confirm", "client_name": client_name, "client_last_name": client_last_name , "client_email": client_email, "client_phone": client_phone  },
 						
 						success: function(data){					
 							
@@ -3682,15 +3682,20 @@ function bup_load_staff_adm(staff_id )
 function bup_load_staff_list_adm()	
 {
 	jQuery("#bup-spinner").show();
-	
+	let curr_url=window.location.href;
+	if(curr_url.search("paged=")>0)
+    $paged = window.location.href.slice(window.location.href.indexOf('paged=')+6);// added to resolve the issue 
+	else
+	$paged =1;
+
     jQuery.ajax({
-					type: 'POST',
+					type: 'GET',
 					url: ajaxurl,
-					data: {"action": "bup_get_staff_list_admin_ajax"},
+					data: {"action": "bup_get_staff_list_admin_ajax","paged":$paged},
 					
 					success: function(data){					
 						
-						var res = data;						
+						var res = data;		
 						jQuery("#bup-staff-list").html(res);
 						jQuery("#bup-spinner").hide();					    
 						
