@@ -1,4 +1,3 @@
-<h1><?php _e('General Settings','booking-ultra-pro'); ?></h1>
 <form method="post" action="">
 <input type="hidden" name="update_settings" />
 

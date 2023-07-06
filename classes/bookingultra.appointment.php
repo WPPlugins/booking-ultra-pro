@@ -2151,7 +2151,7 @@ class BookingUltraAppointment
 		$day = "";
 		$year = "";
 		$howmany = "";
-		$ini = "";
+		$ini = 1;
 		
 		$bup_staff_calendar = "";
 		
@@ -2215,69 +2215,11 @@ class BookingUltraAppointment
 		
 		}		
 		
-		if($howmany == ""){$howmany=20;}
-		
-		//get total				
-		$sql =  "SELECT count(*) as total, usu.*, serv.* , appo.* 	  " ;
-		
-		if($special_filter!="" && isset($bup_filter))
-		{
-			$sql .= ", bookmeta.*, bookfilter.* ";			
-		}
-		
-		$sql .= " FROM " . $wpdb->prefix . "bup_bookings appo ";
-						
-		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";	
-		$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_services serv ON (serv.service_id = appo.booking_service_id)";	
-		
-		
-		if($special_filter!="" && isset($bup_filter))
-		{
-			$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_bookings_meta bookmeta ON (bookmeta.meta_booking_id = appo.booking_id)";
-			$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_filters bookfilter ON (bookfilter.filter_id = bookmeta.meta_booking_value)";
-		}
-			
-		$sql .= " WHERE serv.service_id = appo.booking_service_id  ";
-		
-		
-		if($special_filter!=""){$sql .= " AND bookmeta.meta_booking_id = appo.booking_id AND bookfilter.filter_id = bookmeta.meta_booking_value AND bookmeta.meta_booking_value='$special_filter' AND bookmeta.meta_booking_name='filter_id' ";	}
-			
-		if($keyword!="")
-		{
-			$sql .= " AND (ord.order_txt_id LIKE '%".$keyword."%' OR usu.display_name LIKE '%".$keyword."%' OR usu.user_email LIKE '%".$keyword."%' OR usu.user_login LIKE '%".$keyword."%'  )  ";
-			
-		}
-		
-		if($bup_staff_calendar!="")
-		{
-			$sql .= " AND  appo.booking_staff_id = '".$bup_staff_calendar."'";
-			
-		}	
-		
-		
-		if($day!=""){$sql .= " AND DAY(appo.booking_time_from) = '$day'  ";	}
-		if($month!=""){	$sql .= " AND MONTH(appo.booking_time_from) = '$month'  ";	}		
-		if($year!=""){$sql .= " AND YEAR(appo.booking_time_from) = '$year'";}	
-		
-		$orders = $wpdb->get_results($sql );
-		$orders_total = $this->fetch_result($orders);
-		$orders_total = $orders_total->total;
-		$this->total_result = $orders_total ;
-		if($return_total)//deepak
-		return $orders_total;//deepak
-		$total_pages = $orders_total;
-				
-		$limit = "";
+		if($howmany == ""){$howmany=10;}
+		$limit = 10;
 		$current_page = $ini;
-		$target_page =  site_url()."/wp-admin/admin.php?page=bookingultra&tab=appointments";
-		
+		$target_page =  site_url()."/wp-admin/admin.php?page=bookingultra&tab=appointments";		
 		$how_many_per_page =  $howmany;
-		
-		$to = $how_many_per_page;
-
-		//caluculate from
-		$from = $this->calculate_from($ini,$how_many_per_page,$orders_total );
-		
 		//get all	
 		
 		$sql =  "SELECT appo.*, usu.*, serv.* 	  " ;
@@ -2319,18 +2261,108 @@ class BookingUltraAppointment
 		
 		$sql .= " ORDER BY appo.booking_id DESC";	
 		$from=($bup_paged-1)*$howmany;	//deepak
-
-	    if($from != "" && $to != ""){	$sql .= " LIMIT $from,$to";}
-	 	//if($from == 0 && $to != ""){	$sql .= " LIMIT $from,$to"; } //deepak
-		
-					
-		$orders = $wpdb->get_results($sql );
-		
-		return $orders ;
-		
-	
+		$to = $how_many_per_page + $from;
+		$sql .= " LIMIT $from,$to";					
+		$appointments = $wpdb->get_results($sql );		
+		return $appointments ;			
 	}
+		/*Get total number filtered appointments*/
+		public function get_total_of_filtered_appo ($return_total=null)//changed by deepak
+		{
+			global $wpdb,  $bup_filter, $bookingultrapro;
+			
+			$keyword = "";
+			$month = "";
+			$day = "";
+			$year = "";
+			$howmany = "";			
+			$bup_staff_calendar = "";
+			
+			$special_filter='';
+			
+			if(isset($_GET["keyword"]))
+			{
+				$keyword = $_GET["keyword"];		
+			}
+			
+			if(isset($_GET["month"]))
+			{
+				$month = $_GET["month"];		
+			}
+			
+			if(isset($_GET["day"]))
+			{
+				$day = $_GET["day"];		
+			}
+			
+			if(isset($_GET["year"]))
+			{
+				$year = $_GET["year"];		
+			}
+			if(isset($_GET["special_filter"]))
+			{
+				$special_filter = $_GET["special_filter"];		
+			}
+			
+			if(isset($_GET["bup-staff-calendar"]))
+			{
+				$bup_staff_calendar = $_GET["bup-staff-calendar"];		
+			}
 	
+					
+			//get total				
+			$sql =  "SELECT count(*) as total, usu.*, serv.* , appo.* 	  " ;
+			
+			if($special_filter!="" && isset($bup_filter))
+			{
+				$sql .= ", bookmeta.*, bookfilter.* ";			
+			}
+			
+			$sql .= " FROM " . $wpdb->prefix . "bup_bookings appo ";
+							
+			$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";	
+			$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_services serv ON (serv.service_id = appo.booking_service_id)";	
+			
+			
+			if($special_filter!="" && isset($bup_filter))
+			{
+				$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_bookings_meta bookmeta ON (bookmeta.meta_booking_id = appo.booking_id)";
+				$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_filters bookfilter ON (bookfilter.filter_id = bookmeta.meta_booking_value)";
+			}
+				
+			$sql .= " WHERE serv.service_id = appo.booking_service_id  ";
+			
+			
+			if($special_filter!=""){$sql .= " AND bookmeta.meta_booking_id = appo.booking_id AND bookfilter.filter_id = bookmeta.meta_booking_value AND bookmeta.meta_booking_value='$special_filter' AND bookmeta.meta_booking_name='filter_id' ";	}
+				
+			if($keyword!="")
+			{
+				$sql .= " AND (ord.order_txt_id LIKE '%".$keyword."%' OR usu.display_name LIKE '%".$keyword."%' OR usu.user_email LIKE '%".$keyword."%' OR usu.user_login LIKE '%".$keyword."%'  )  ";
+				
+			}
+			
+			if($bup_staff_calendar!="")
+			{
+				$sql .= " AND  appo.booking_staff_id = '".$bup_staff_calendar."'";
+				
+			}	
+			
+			
+			if($day!=""){$sql .= " AND DAY(appo.booking_time_from) = '$day'  ";	}
+			if($month!=""){	$sql .= " AND MONTH(appo.booking_time_from) = '$month'  ";	}		
+			if($year!=""){$sql .= " AND YEAR(appo.booking_time_from) = '$year'";}	
+			
+			$appointments = $wpdb->get_results($sql );
+			$appointments_total = $this->fetch_result($appointments);
+			$appointment_total = $appointments_total->total;
+
+				
+			
+			return $appointment_total ;
+			
+		
+		}
+
 	public function fetch_result($results)
 	{
 		if ( empty( $results ) )

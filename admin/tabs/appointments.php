@@ -4,17 +4,18 @@ $currency_symbol =  $bookingultrapro->get_option('paid_membership_symbol');
 $date_format =  $bookingultrapro->get_int_date_format();
 $time_format =  $bookingultrapro->service->get_time_format();
 
-$appointments = $bookingultrapro->appointment->get_all();
-$total_filtered_appo = $bookingultrapro->appointment->get_all(1);//deepak
+//$appointments = $bookingultrapro->appointment->get_all();
+//$total_filtered_appo = $bookingultrapro->appointment->get_all(1);//deepak
 
 $approved = $bookingultrapro->appointment->get_appointments_total_by_status(1);
 $pending = $bookingultrapro->appointment->get_appointments_total_by_status(0);
 $cancelled = $bookingultrapro->appointment->get_appointments_total_by_status(2);
 $noshow = $bookingultrapro->appointment->get_appointments_total_by_status(3);
 $unpaid = $bookingultrapro->order->get_orders_by_status('pending');
+$total_appo = $approved+$pending+$cancelled+$noshow;
 
 
-$allappo = $bookingultrapro->appointment->get_appointments_planing_total("all");
+//$allappo = $bookingultrapro->appointment->get_appointments_planing_total("all");
 
 $howmany = "";
 $year = "";
@@ -22,9 +23,22 @@ $month = "";
 $day = "";
 $special_filter = "";
 $bup_staff_calendar = "";
+$nonce_check=false;
+if(isset($_GET["_wpnonce"]))
+{
+    $nonce = $_REQUEST['_wpnonce'];
+
+if ( ! wp_verify_nonce( $nonce, 'bup_appointment_filter' ) ) {
+  exit; // Get out of here, the nonce is rotten!
+}
+else
+$nonce_check=true;
+}
 
 if(isset($_GET["howmany"]))
 {
+    if($nonce_check==false)
+    exit;
 	$howmany = $_GET["howmany"];		
 }else { //deepak
     $howmany=20;
@@ -32,25 +46,35 @@ if(isset($_GET["howmany"]))
 
 if(isset($_GET["month"]))
 {
+    if($nonce_check==false)
+    exit;
 	$month = $_GET["month"];		
 }
 
 if(isset($_GET["day"]))
 {
+    if($nonce_check==false)
+    exit;
 	$day = $_GET["day"];		
 }
 
 if(isset($_GET["year"]))
 {
+    if($nonce_check==false)
+    exit;
 	$year = $_GET["year"];		
 }
 
 if(isset($_GET["special_filter"]))
 {
+    if($nonce_check==false)
+    exit;
 	$special_filter = $_GET["special_filter"];		
 }
 if(isset($_GET["bup-staff-calendar"]))
 {
+    if($nonce_check==false)
+    exit;
 	$bup_staff_calendar = $_GET["bup-staff-calendar"];		
 }
 
@@ -67,9 +91,8 @@ $paged = (!empty($_GET['paged'])) ? $_GET['paged'] : 1;	 // added by deepak
         <span class="bup-add-appo"><a href="#" id="bup-create-new-app" title="<?php _e('Add New Appointment ','booking-ultra-pro'); ?>" class="page-title-action"><i class="fa fa-plus" aria-hidden="true"></i> <?php _e('Add New','booking-ultra-pro')?></a></span>
         
        
-       
         <form action="" method="get">
-         <input type="hidden" name="page" value="bookingultra-appointments" />         
+         <input type="hidden" name="page" value="bookingultra-appointments" /> 
         
         <div class="bup-ultra-success bup-notification"><?php _e('Success ','booking-ultra-pro'); ?></div>
         
@@ -83,7 +106,7 @@ $paged = (!empty($_GET['paged'])) ? $_GET['paged'] : 1;	 // added by deepak
                 
                 <li class="noshow"><h3><?php _e('No-Show','booking-ultra-pro')?></h3><p class="totalstats"><?php echo $noshow ?></p> </li>
                 
-                <li class="total"><h3><?php _e('Total','booking-ultra-pro')?></h3><p class="totalstats"><?php echo $allappo ?></p></li>
+                <li class="total"><h3><?php _e('Total','booking-ultra-pro')?></h3><p class="totalstats"><?php echo $total_appo ?></p></li>
             
             </ul>
          
@@ -175,7 +198,8 @@ $paged = (!empty($_GET['paged'])) ? $_GET['paged'] : 1;	 // added by deepak
                 
             
         
-        
+                <?php wp_nonce_field( 'bup_appointment_filter' ); ?> 
+
          </form>
          
                  
@@ -186,13 +210,12 @@ $paged = (!empty($_GET['paged'])) ? $_GET['paged'] : 1;	 // added by deepak
          <div class="bup-sect welcome-panel">
         
          <?php
-
-$total_pages = ceil($total_filtered_appo/$howmany); //deepak
-
-
-  
+$appointments = $bookingultrapro->appointment->get_all();//deepak
+$total_filtered_appo=$bookingultrapro->appointment->get_total_of_filtered_appo();
 							
 				if (!empty($appointments)){
+                    $total_pages = ceil($total_filtered_appo/$howmany); //deepak
+
                     echo paginate_links( array(
                         'base'         => @add_query_arg('paged','%#%'),
                         'total'        => $total_pages,

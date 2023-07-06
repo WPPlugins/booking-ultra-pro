@@ -452,7 +452,7 @@ class BookingUltraOrder
 		$day = "";
 		$year = "";
 		$howmany = "";
-		$ini = "";
+		$ini = 1;
 		
 		if(isset($_GET["keyword"]))
 		{
@@ -478,7 +478,14 @@ class BookingUltraOrder
 		{
 			$howmany = $_GET["howmany"];		
 		}
-		
+		if(isset($_GET["paged"])) // deepak
+		{
+			$bup_paged = $_GET["paged"];		
+		}
+		else
+		{
+			$bup_paged = 1;
+		}
 		
 				
 		$uri= $_SERVER['REQUEST_URI'] ;
@@ -496,50 +503,14 @@ class BookingUltraOrder
 		
 		}		
 		
-		
-		
-		if($howmany == ""){$howmany=20;}
-		
-		
-		
-		//get total				
-				
-		$sql =  'SELECT count(*) as total, ord.*,  usu.*, serv.* , appo.*	 FROM ' . $wpdb->prefix . 'bup_orders ord  ' ;
-		$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_bookings appo ON (ord.order_booking_id = appo.booking_id)";				
-		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";	
-		$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_services serv ON (serv.service_id = appo.booking_service_id)";	
-			
-		$sql .= " WHERE serv.service_id = appo.booking_service_id  AND  ord.order_booking_id = appo.booking_id   ORDER BY appo.booking_time_from ";
-			
-		if($keyword!="")
-		{
-			$sql .= " AND (ord.order_txt_id LIKE '%".$keyword."%' OR usu.display_name LIKE '%".$keyword."%' OR usu.user_email LIKE '%".$keyword."%' OR usu.user_login LIKE '%".$keyword."%'  )  ";
-		}
-		
-		if($day!=""){$sql .= " AND DAY(ord.order_date) = '$day'  ";	}
-		if($month!=""){	$sql .= " AND MONTH(ord.order_date) = '$month'  ";	}		
-		if($year!=""){$sql .= " AND YEAR(ord.order_date) = '$year'";}	
+		if($howmany == ""){$howmany=10;}
 
-		$orders = $wpdb->get_results($sql );
-		$orders_total = $this->fetch_result($orders);
-		$orders_total = $orders_total->total;
-		$this->total_result = $orders_total ;
-		
-		$total_pages = $orders_total;
-			
-		$limit = "";
+		$limit = 10;
 		$current_page = $ini;
 		$target_page =  site_url()."/wp-admin/admin.php?page=bookingultra-orders";
 		
 		$how_many_per_page =  $howmany;
-		
-		$to = $how_many_per_page;
-		
-		//caluculate from
-		$from = $this->calculate_from($ini,$how_many_per_page,$orders_total );
-		
-		//$this->pages = $bookingultrapro->commmonmethods->getPages($total_pages, $current_page, $target_page, $how_many_per_page);
-		
+
 		//get all			
 		
 		$sql =  'SELECT ord.*,  usu.*, serv.* , appo.*	 FROM ' . $wpdb->prefix . 'bup_orders ord  ' ;
@@ -561,10 +532,9 @@ class BookingUltraOrder
 		if($year!=""){$sql .= " AND YEAR(ord.order_date) = '$year'";}	
 		
 		$sql .= " ORDER BY ord.order_id DESC";		
-		
-	    if($from != "" && $to != ""){	$sql .= " LIMIT $from,$to"; }
-	 	//if($from == 0 && $to != ""){	$sql .= " LIMIT $from,$to"; }
-		
+		$from=($bup_paged-1)*$howmany;	//deepak
+		$to = $how_many_per_page + $from;
+		$sql .= " LIMIT $from,$to";	
 					
 		$orders = $wpdb->get_results($sql );
 		
@@ -572,6 +542,63 @@ class BookingUltraOrder
 		
 	
 	}
+
+		/*Get total of filtered order all*/
+		public function get_total_of_filtered_order ()
+		{
+			global $wpdb,  $bookingultrapro;
+			
+			$keyword = "";
+			$month = "";
+			$day = "";
+			$year = "";
+
+			
+			if(isset($_GET["keyword"]))
+			{
+				$keyword = $_GET["keyword"];		
+			}
+			
+			if(isset($_GET["month"]) && $_GET["month"] != 0 )
+			{
+				$month = $_GET["month"];		
+			}
+			
+			if(isset($_GET["day"]) && $_GET["day"] != 0)
+			{
+				$day = $_GET["day"];		
+			}
+			
+			if(isset($_GET["year"]) && $_GET["year"] != 0 )
+			{
+				$year = $_GET["year"];		
+			}
+			
+			//get total				
+					
+			$sql =  'SELECT count(*) as total, ord.*,  usu.*, serv.* , appo.*	 FROM ' . $wpdb->prefix . 'bup_orders ord  ' ;
+			$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_bookings appo ON (ord.order_booking_id = appo.booking_id)";				
+			$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";	
+			$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_services serv ON (serv.service_id = appo.booking_service_id)";	
+				
+			$sql .= " WHERE serv.service_id = appo.booking_service_id  AND  ord.order_booking_id = appo.booking_id ";
+				
+			if($keyword!="")
+			{
+				$sql .= " AND (ord.order_txt_id LIKE '%".$keyword."%' OR usu.display_name LIKE '%".$keyword."%' OR usu.user_email LIKE '%".$keyword."%' OR usu.user_login LIKE '%".$keyword."%'  )  ";
+			}
+			
+			if($day!=""){$sql .= " AND DAY(ord.order_date) = '$day'  ";	}
+			if($month!=""){	$sql .= " AND MONTH(ord.order_date) = '$month'  ";	}		
+			if($year!=""){$sql .= " AND YEAR(ord.order_date) = '$year'";}	
+			$sql.= "ORDER BY appo.booking_time_from";
+	
+			$orders = $wpdb->get_results($sql );
+			$orders_total = $this->fetch_result($orders);
+			$order_total = $orders_total->total;
+			return $order_total ;
+		
+		}
 	
 	public function calculate_from($ini, $howManyPagesPerSearch, $total_items)	
 	{

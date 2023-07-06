@@ -2098,8 +2098,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 
 	function include_tab_content() {
 		
-		global $bookingultrapro, $wpdb, $bupcomplement ;
-		
+		global $bookingultrapro, $wpdb, $bupcomplement ;				
 		$screen = get_current_screen();
 		
 		if( strstr($screen->id, $this->slug ) ) 
@@ -2202,8 +2201,6 @@ class BookingUltraAdmin extends BookingUltraCommon
 		<div class="wrap <?php echo $this->slug; ?>-admin"> 
 
 			<div class="<?php echo $this->slug; ?>-admin-contain">          
-            
-			
 				<?php $this->include_tab_content(); ?>
 				
 				<div class="clear"></div>
