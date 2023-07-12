@@ -107,7 +107,7 @@ jQuery(document).ready(function($) {
 		jQuery.ajax({
 						type: 'POST',
 						url: ajaxurl,
-						data: {"action": "bup_hide_proversion_message","message_id": message_id 
+						data: {"action": "bup_hide_proversion_message","message_id": message_id ,_ajax_nonce: bup_admin_v98.nonce,
 						 },
 						
 						success: function(data){
@@ -134,7 +134,7 @@ jQuery(document).ready(function($) {
 			jQuery.ajax({
 				type: 'POST',
 				url: ajaxurl,
-				data: {"action": "bup_set_default_gcal_staff", "google_calendar": google_calendar,  "staff_id": staff_id },
+				data: {"action": "bup_set_default_gcal_staff", "google_calendar": google_calendar,  "staff_id": staff_id, _ajax_nonce: bup_admin_v98.nonce,},
 				
 				success: function(data){									
 					
@@ -233,7 +233,7 @@ jQuery(document).ready(function($) {
 			jQuery.ajax({
 				type: 'POST',
 				url: ajaxurl,
-				data: {"action": "bup_crop_avatar_user_profile_image", "x1": x1 , "y1": y1 , "w": w , "h": h  , "image_id": image_id , "user_id": user_id},
+				data: {"action": "bup_crop_avatar_user_profile_image", "x1": x1 , "y1": y1 , "w": w , "h": h  , "image_id": image_id , "user_id": user_id, _ajax_nonce: bup_admin_v98.nonce,},
 				
 				success: function(data){					
 					//redirect				
@@ -263,7 +263,7 @@ jQuery(document).ready(function($) {
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "bup_disconnect_user_gcal", "user_id": user_id },
+					data: {"action": "bup_disconnect_user_gcal", "user_id": user_id, _ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){
 						
@@ -289,7 +289,7 @@ jQuery(document).ready(function($) {
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "bup_delete_user_avatar", "user_id": user_id },
+					data: {"action": "bup_delete_user_avatar", "user_id": user_id, _ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){
 												
@@ -323,7 +323,7 @@ jQuery(document).ready(function($) {
 		{
 			
 			 jQuery.post(ajaxurl, {
-							action: 'refresh_avatar'}, function (response){									
+							action: 'refresh_avatar', _ajax_nonce: bup_admin_v98.nonce, }, function (response){									
 																
 							jQuery("#uu-backend-avatar-section").html(response);
 					
@@ -364,7 +364,8 @@ jQuery(document).ready(function($) {
 						type: 'POST',
 						url: ajaxurl,
 						data: {"action": "bup_vv_c_de_a", 
-						"p_s_le": p_ded },
+						"p_s_le": p_ded,
+						_ajax_nonce: bup_admin_v98.nonce, },
 						
 						success: function(data){
 							
@@ -396,7 +397,8 @@ jQuery(document).ready(function($) {
 		jQuery.ajax({
 						type: 'POST',
 						url: ajaxurl,
-						data: {"action": "bup_deactivate_license"},
+						data: {"action": "bup_deactivate_license",
+						_ajax_nonce: bup_admin_v98.nonce,},
 						
 						success: function(data){
 							console.log(data);
@@ -499,7 +501,8 @@ jQuery(document).ready(function($) {
 							type: 'POST',
 							url: ajaxurl,
 							data: {"action": "bup_delete_staff_admin", 
-							"staff_id": staff_id 
+							"staff_id": staff_id ,
+							_ajax_nonce: bup_admin_v98.nonce,
 							 },
 							
 							success: function(data){				
@@ -547,7 +550,8 @@ jQuery(document).ready(function($) {
 						"reg_email": reg_email , 
 						"reg_email2": reg_email2 , 
 						"reg_telephone": reg_telephone ,
-                              "u_profession": u_profession },
+                              "u_profession": u_profession,
+							  _ajax_nonce: bup_admin_v98.nonce, },
 						
 						success: function(data){							
 						
@@ -583,7 +587,8 @@ jQuery(document).ready(function($) {
 						type: 'POST',
 						url: ajaxurl,
 						data: {"action": "delete_profile_field", 
-						"_item": p_id , "bup_custom_form": uultra_custom_form },
+						"_item": p_id , "bup_custom_form": uultra_custom_form,
+						_ajax_nonce: bup_admin_v98.nonce, },
 						
 						success: function(data){					
 						
@@ -658,7 +663,8 @@ jQuery(document).ready(function($) {
 						"_choices": _choices,  
 						"_predefined_options": _predefined_options , 
 						"bup_custom_form": uultra_custom_form,						
-						"_icon": _icon },
+						"_icon": _icon,
+						_ajax_nonce: bup_admin_v98.nonce, },
 						
 						success: function(data){		
 						
@@ -726,7 +732,8 @@ jQuery(document).ready(function($) {
 						"_choices": _choices, 
 						"_predefined_options": _predefined_options,
 						"pos": key_id  , 
-						"bup_custom_form": uultra_custom_form 
+						"bup_custom_form": uultra_custom_form ,
+						_ajax_nonce: bup_admin_v98.nonce,
 						
 																	
 						},
@@ -765,7 +772,7 @@ jQuery(document).ready(function($) {
 						type: 'POST',
 						url: ajaxurl,
 						data: {"action": "bup_reload_field_to_edit", 
-						"pos": block_id, "bup_custom_form": uultra_custom_form},
+						"pos": block_id, "bup_custom_form": uultra_custom_form,_ajax_nonce: bup_admin_v98.nonce,},
 						
 						success: function(data){
 							
@@ -796,7 +803,7 @@ jQuery(document).ready(function($) {
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "ubp_check_adm_availability", "b_category": b_category, "b_date": b_date , "b_staff": b_staff },
+					data: {"action": "ubp_check_adm_availability", "b_category": b_category, "b_date": b_date , "b_staff": b_staff,_ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){
 						
@@ -826,7 +833,7 @@ jQuery(document).ready(function($) {
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "ubp_check_adm_availability_admin", "b_category": b_category, "b_date": b_date , "b_staff": b_staff },
+					data: {"action": "ubp_check_adm_availability_admin", "b_category": b_category, "b_date": b_date , "b_staff": b_staff,_ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){
 						
@@ -861,7 +868,8 @@ jQuery(document).ready(function($) {
 					data: {"action": "appointment_get_selected_time", 
 						   "bup_booking_date": date_to_book,
 						   "bup_service_staff": service_and_staff_id,
-						   "bup_time_slot": time_slot},
+						   "bup_time_slot": time_slot,
+						   _ajax_nonce: bup_admin_v98.nonce,},
 					
 					success: function(data){						
 						
@@ -894,7 +902,7 @@ jQuery(document).ready(function($) {
 					data: {"action": "appointment_get_selected_time", 
 						   "bup_booking_date": date_to_book,
 						   "bup_service_staff": service_and_staff_id,
-						   "bup_time_slot": time_slot},
+						   "bup_time_slot": time_slot,_ajax_nonce: bup_admin_v98.nonce,},
 					
 					success: function(data){						
 						
@@ -939,7 +947,7 @@ jQuery(document).ready(function($) {
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "get_cate_dw_admin_ajax", "b_category": b_category},
+					data: {"action": "get_cate_dw_admin_ajax", "b_category": b_category,_ajax_nonce: bup_admin_v98.nonce,},
 					
 					success: function(data){						
 						
@@ -1000,7 +1008,7 @@ jQuery(document).ready(function($) {
 				jQuery.ajax({
 						type: 'POST',
 						url: ajaxurl,
-						data: {"action": "ubp_add_staff_confirm", "staff_name": staff_name, "staff_email": staff_email , "staff_nick": staff_nick },
+						data: {"action": "ubp_add_staff_confirm", "staff_name": staff_name, "staff_email": staff_email , "staff_nick": staff_nick ,_ajax_nonce: bup_admin_v98.nonce,},
 						
 						success: function(data){
 							
@@ -1019,7 +1027,7 @@ jQuery(document).ready(function($) {
 								jQuery.ajax({
 										type: 'POST',
 										url: ajaxurl,
-										data: {"action": "ubp_update_staff_services",  "service_list": service_list,  "staff_id": staff_id },
+										data: {"action": "ubp_update_staff_services",  "service_list": service_list,  "staff_id": staff_id ,_ajax_nonce: bup_admin_v98.nonce, },
 										
 										success: function(data){
 											
@@ -1146,7 +1154,7 @@ jQuery(document).ready(function($) {
 				jQuery.ajax({
 						type: 'POST',
 						url: ajaxurl,
-						data: {"action": "ubp_add_client_confirm", "client_name": client_name, "client_last_name": client_last_name , "client_email": client_email, "client_phone": client_phone  },
+						data: {"action": "ubp_add_client_confirm", "client_name": client_name, "client_last_name": client_last_name , "client_email": client_email, "client_phone": client_phone,_ajax_nonce : bup_admin_v98.nonce,  },
 						
 						success: function(data){					
 							
@@ -1196,7 +1204,8 @@ jQuery(document).ready(function($) {
 			jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "bup_client_get_add_form"},
+					data: {"action": "bup_client_get_add_form" ,
+					_ajax_nonce: bup_admin_v98.nonce,},
 					
 					success: function(data){						
 						
@@ -1247,7 +1256,9 @@ jQuery(document).ready(function($) {
 			jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "bup_admin_new_appointment" },
+					data: {action: "bup_admin_new_appointment" ,
+							_ajax_nonce: bup_admin_v98.nonce,
+					},
 					
 					success: function(data){						
 						
@@ -1361,7 +1372,8 @@ jQuery(document).ready(function($) {
 							   "bup_payment_date": bup_payment_date,
 							   "bup_booking_id": bup_booking_id,
 							   "bup_payment_id": bup_payment_id,
-							   "bup_payment_status": bup_payment_status },
+							   "bup_payment_status": bup_payment_status,
+							   _ajax_nonce: bup_admin_v98.nonce, },
 						
 						success: function(data){	
 							
@@ -1422,7 +1434,8 @@ jQuery(document).ready(function($) {
 							   "bup_payment_date": bup_payment_date,
 							   "bup_booking_id": bup_booking_id,
 							   "bup_payment_id": bup_payment_id,
-							   "bup_payment_status": bup_payment_status },
+							   "bup_payment_status": bup_payment_status,
+							   _ajax_nonce: bup_admin_v98.nonce, },
 						
 						success: function(data){	
 							
@@ -1479,7 +1492,8 @@ jQuery(document).ready(function($) {
 						       "bup_note_title": bup_note_title,
 							   "bup_booking_id": bup_booking_id,
 							   "bup_note_text": bup_note_text,
-							   "bup_note_id": bup_note_id},
+							   "bup_note_id": bup_note_id,
+							   _ajax_nonce: bup_admin_v98.nonce, },
 						
 						success: function(data){	
 							
@@ -1518,7 +1532,7 @@ jQuery(document).ready(function($) {
 				jQuery.ajax({
 						type: 'POST',
 						url: ajaxurl,
-						data: {"action": "bup_delete_payment",  "payment_id": payment_id ,  "appointment_id": appointment_id },
+						data: {"action": "bup_delete_payment",  "payment_id": payment_id ,  "appointment_id": appointment_id, _ajax_nonce: bup_admin_v98.nonce,  },
 						
 						success: function(data){	
 						
@@ -1552,7 +1566,7 @@ jQuery(document).ready(function($) {
 				jQuery.ajax({
 						type: 'POST',
 						url: ajaxurl,
-						data: {"action": "bup_delete_note",  "note_id": note_id ,  "appointment_id": appointment_id },
+						data: {"action": "bup_delete_note",  "note_id": note_id ,  "appointment_id": appointment_id ,_ajax_nonce: bup_admin_v98.nonce,  },
 						
 						success: function(data){	
 						
@@ -1582,7 +1596,7 @@ jQuery(document).ready(function($) {
 			jQuery.ajax({
 						type: 'POST',
 						url: ajaxurl,
-						data: {"action": "bup_get_payment_form",  "payment_id": payment_id ,  "appointment_id": appointment_id },
+						data: {"action": "bup_get_payment_form",  "payment_id": payment_id ,  "appointment_id": appointment_id, _ajax_nonce: bup_admin_v98.nonce,  },
 						
 						success: function(data){	
 						
@@ -1629,7 +1643,7 @@ jQuery(document).ready(function($) {
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "bup_get_payment_form"},
+					data: {"action": "bup_get_payment_form", _ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){					
 												
@@ -1688,7 +1702,7 @@ jQuery(document).ready(function($) {
 					url: ajaxurl,
 					data: {"action": "bup_get_break_add", 
 							"day_id": day_id,
-							"staff_id": staff_id},
+							"staff_id": staff_id , _ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){								
 												
@@ -1727,7 +1741,8 @@ jQuery(document).ready(function($) {
 							"day_id": day_id,
 							"staff_id": staff_id,
 							"from": bup_from,
-							"to": bup_to},
+							"to": bup_to ,
+							_ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){
 						
@@ -1754,7 +1769,7 @@ jQuery(document).ready(function($) {
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "bup_get_note_form"},
+					data: {"action": "bup_get_note_form", _ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){					
 												
@@ -1786,7 +1801,8 @@ jQuery(document).ready(function($) {
 					type: 'POST',
 					url: ajaxurl,
 					data: {"action": "bup_get_note_form",
-					       "note_id": note_id},
+					       "note_id": note_id,
+						   _ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){					
 												
@@ -1845,7 +1861,7 @@ jQuery(document).ready(function($) {
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "bup_update_booking_info", "custom_fields": serial_data, "booking_id": booking_id},
+					data: {"action": "bup_update_booking_info", "custom_fields": serial_data, "booking_id": booking_id, _ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){					
 												
@@ -1876,7 +1892,7 @@ jQuery(document).ready(function($) {
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "bup_get_category_add_form"},
+					data: {"action": "bup_get_category_add_form" , _ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){					
 												
@@ -1909,7 +1925,7 @@ jQuery(document).ready(function($) {
 					type: 'POST',
 					url: ajaxurl,
 					data: {"action": "bup_get_category_add_form",
-						"category_id": category_id},
+						"category_id": category_id, _ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){					
 												
@@ -2019,7 +2035,7 @@ jQuery(document).ready(function($) {
 							"service_groups": service_groups,
 							"service_calculation": service_calculation,
 							"service_pending_color": service_pending_color,
-							
+							_ajax_nonce: bup_admin_v98.nonce, 
 														
 							 },
 							
@@ -2096,7 +2112,7 @@ jQuery(document).ready(function($) {
 						"service_groups": service_groups,
 						"service_calculation": service_calculation,
 						"service_pending_color": service_pending_color,
-						
+						_ajax_nonce: bup_admin_v98.nonce, 
 													
 						 },
 						
@@ -2145,7 +2161,8 @@ jQuery(document).ready(function($) {
 					url: ajaxurl,
 					data: {"action": "bup_add_category_confirm",
 					"category_title": catetory_title,
-					"category_id": category_id},
+					"category_id": category_id,
+					_ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){		
 								
@@ -2203,7 +2220,8 @@ jQuery(document).ready(function($) {
 					"bup_per_backend_access": bup_per_backend_access, "bup_upload_picture": bup_upload_picture ,
 					"bup_reschedule": bup_reschedule, "bup_reschedule": bup_reschedule ,
 					"bup_add_notes": bup_add_notes, "bup_update_details": bup_update_details
-					, "bup_profile_bg_color": bup_profile_bg_color 
+					, "bup_profile_bg_color": bup_profile_bg_color ,
+					_ajax_nonce: bup_admin_v98.nonce, 
 					 
 					 },
 					
@@ -2238,7 +2256,8 @@ jQuery(document).ready(function($) {
 					type: 'POST',
 					url: ajaxurl,
 					data: {"action": "bup_send_welcome_email_to_staff",
-					"staff_id": staff_id
+					"staff_id": staff_id,
+					_ajax_nonce: bup_admin_v98.nonce, 
 					 
 					 },
 					
@@ -2301,6 +2320,7 @@ jQuery(document).ready(function($) {
 					"bup_fri_from": bup_fri_from, "bup_fri_to": bup_fri_to ,
 					"bup_sat_from": bup_sat_from, "bup_sat_to": bup_sat_to ,
 					"bup_sun_from": bup_sun_from, "bup_sun_to": bup_sun_to ,
+					_ajax_nonce: bup_admin_v98.nonce, 
 					 
 					 },
 					
@@ -2338,7 +2358,8 @@ jQuery(document).ready(function($) {
 					type: 'POST',
 					url: ajaxurl,
 					data: {"action": "reset_email_template", 
-					"email_template": template_id					
+					"email_template": template_id,
+					_ajax_nonce: bup_admin_v98.nonce, 					
 					
 					 
 					 },
@@ -2401,7 +2422,7 @@ jQuery(document).ready(function($) {
 					"bup_fri_from": bup_fri_from, "bup_fri_to": bup_fri_to ,
 					"bup_sat_from": bup_sat_from, "bup_sat_to": bup_sat_to ,
 					"bup_sun_from": bup_sun_from, "bup_sun_to": bup_sun_to ,
-					 
+					_ajax_nonce: bup_admin_v98.nonce, 
 					 },
 					
 					success: function(data){
@@ -2490,7 +2511,7 @@ jQuery(document).ready(function($) {
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "ubp_add_staff_confirm", "staff_name": staff_name, "staff_email": staff_email , "staff_nick": staff_nick },
+					data: {"action": "ubp_add_staff_confirm", "staff_name": staff_name, "staff_email": staff_email , "staff_nick": staff_nick, _ajax_nonce: bup_admin_v98.nonce,  },
 					
 					success: function(data){
 						
@@ -2528,7 +2549,8 @@ jQuery(document).ready(function($) {
 						type: 'POST',
 						url: ajaxurl,
 						data: {"action": "bup_delete_service", 
-						"service_id": service_id  },
+						"service_id": service_id,
+						_ajax_nonce: bup_admin_v98.nonce,   },
 						
 						success: function(data){
 							
@@ -2565,7 +2587,8 @@ jQuery(document).ready(function($) {
 						type: 'POST',
 						url: ajaxurl,
 						data: {"action": "bup_delete_category", 
-						"cate_id": cate_id  },
+						"cate_id": cate_id,
+						_ajax_nonce: bup_admin_v98.nonce,   },
 						
 						success: function(data){
 							
@@ -2598,7 +2621,8 @@ jQuery(document).ready(function($) {
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "ubp_get_new_staff" },
+					data: {"action": "ubp_get_new_staff" ,
+					_ajax_nonce: bup_admin_v98.nonce,  },
 					
 					success: function(data){								
 						
@@ -2794,7 +2818,8 @@ jQuery(document).ready(function($) {
 					url: ajaxurl,
 					data: {"action": "bup_delete_break",
 					"break_id": break_id,
-					"staff_id": staff_id },
+					"staff_id": staff_id,
+					_ajax_nonce: bup_admin_v98.nonce,  },
 					
 					success: function(data){
 						
@@ -2825,7 +2850,8 @@ jQuery(document).ready(function($) {
 					url: ajaxurl,
 					data: {"action": "bup_delete_dayoff",
 					"dayoff_id": dayoff_id,
-					"staff_id": staff_id },
+					"staff_id": staff_id,
+					_ajax_nonce: bup_admin_v98.nonce,  },
 					
 					success: function(data){
 						
@@ -2857,7 +2883,8 @@ jQuery(document).ready(function($) {
 					url: ajaxurl,
 					data: {"action": "bup_delete_special_schedule",
 					"schedule_id": schedule_id,
-					"staff_id": staff_id },
+					"staff_id": staff_id,
+					_ajax_nonce: bup_admin_v98.nonce,  },
 					
 					success: function(data){
 						
@@ -2891,7 +2918,8 @@ jQuery(document).ready(function($) {
 					data: {"action": "bup_dayoff_add_confirm",
 					"day_off_from": day_off_from,
 					"day_off_to": day_off_to,
-					"staff_id": staff_id },
+					"staff_id": staff_id ,
+					_ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){
 						
@@ -2929,7 +2957,8 @@ jQuery(document).ready(function($) {
 					"time_from": time_from,
 					"time_to": time_to,
 					"day_available": day_available,
-					"staff_id": staff_id },
+					"staff_id": staff_id,
+					_ajax_nonce: bup_admin_v98.nonce,  },
 					
 					success: function(data){
 						
@@ -2968,7 +2997,7 @@ jQuery(document).ready(function($) {
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "ubp_get_service",  "service_id": service_id ,  "cate_id": cate_id },
+					data: {"action": "ubp_get_service",  "service_id": service_id ,  "cate_id": cate_id , _ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){		
 					
@@ -3008,7 +3037,7 @@ jQuery(document).ready(function($) {
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "ubp_get_service",  "service_id": service_id ,  "cate_id": cate_id },
+					data: {"action": "ubp_get_service",  "service_id": service_id ,  "cate_id": cate_id , _ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){					
 					
@@ -3078,7 +3107,7 @@ jQuery(document).ready(function($) {
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "ubp_update_staff_services",  "service_list": service_list,  "staff_id": staff_id },
+					data: {"action": "ubp_update_staff_services",  "service_list": service_list,  "staff_id": staff_id ,_ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){
 						
@@ -3107,7 +3136,7 @@ jQuery(document).ready(function($) {
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "ubp_update_staff_locations",  "location_list": location_list,  "staff_id": staff_id },
+					data: {"action": "ubp_update_staff_locations",  "location_list": location_list,  "staff_id": staff_id ,_ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){
 						
@@ -3188,7 +3217,7 @@ jQuery(document).ready(function($) {
 						type: 'POST',
 						url: ajaxurl,
 						data: {"action": "custom_fields_reset", 
-						"p_confirm": "yes"  , 		"bup_custom_form": uultra_custom_form },
+						"p_confirm": "yes"  , 		"bup_custom_form": uultra_custom_form ,_ajax_nonce: bup_admin_v98.nonce, },
 						
 						success: function(data){
 							
@@ -3224,7 +3253,7 @@ jQuery(document).ready(function($) {
 				jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "bup_update_group_pricing_table", "pricing_list": pricing_list , "service_id": service_id },
+					data: {"action": "bup_update_group_pricing_table", "pricing_list": pricing_list , "service_id": service_id,_ajax_nonce: bup_admin_v98.nonce,  },
 					
 					success: function(data){
 						
@@ -3284,7 +3313,7 @@ jQuery(document).ready(function($) {
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "bup_get_service_pricing", "service_id": service_id },
+					data: {"action": "bup_get_service_pricing", "service_id": service_id, _ajax_nonce: bup_admin_v98.nonce,  },
 					
 					success: function(data){
 						
@@ -3371,7 +3400,8 @@ function bup_reload_staff_breaks (staff_id , day_id)
 	jQuery.post(ajaxurl, {
 							action: 'bup_get_current_staff_breaks',
 							'staff_id': staff_id,
-							'day_id': day_id
+							'day_id': day_id,
+							_ajax_nonce: bup_admin_v98.nonce, 
 									
 							}, function (response){									
 																
@@ -3387,7 +3417,8 @@ function bup_reload_special_schedule (staff_id)
 	
 	jQuery.post(ajaxurl, {
 							action: 'bup_get_staff_special_schedule_list',
-							'staff_id': staff_id
+							'staff_id': staff_id,
+							_ajax_nonce: bup_admin_v98.nonce, 
 							
 									
 							}, function (response){									
@@ -3404,7 +3435,8 @@ function bup_reload_days_off (staff_id)
 	
 	jQuery.post(ajaxurl, {
 							action: 'bup_get_staff_daysoff',
-							'staff_id': staff_id
+							'staff_id': staff_id,
+							_ajax_nonce: bup_admin_v98.nonce, 
 							
 									
 							}, function (response){									
@@ -3421,7 +3453,8 @@ function bup_load_categories ()
 	{
 		jQuery("#bup-spinner").show();
 		  jQuery.post(ajaxurl, {
-							action: 'display_categories'
+							action: 'display_categories',
+							_ajax_nonce: bup_admin_v98.nonce, 
 									
 							}, function (response){									
 																
@@ -3437,7 +3470,8 @@ function bup_load_services (category_id)
 		
 		jQuery.post(ajaxurl, {
 							action: 'display_admin_services',
-							'cate_id': category_id
+							'cate_id': category_id,
+							_ajax_nonce: bup_admin_v98.nonce, 
 									
 							}, function (response){									
 																
@@ -3452,7 +3486,8 @@ function bup_load_staff_member (staff_id)
 	{
 		jQuery("#bup-spinner").show();
 		  jQuery.post(ajaxurl, {
-							action: 'ubp_get_staff_details_ajax', 'staff_id': staff_id
+							action: 'ubp_get_staff_details_ajax', 'staff_id': staff_id,
+							_ajax_nonce: bup_admin_v98.nonce, 
 									
 							}, function (response){									
 																
@@ -3526,8 +3561,9 @@ function sortable_user_menu()
                 dataType: 'json',
                 data:{
                     action: 'uultra_sort_user_menu_ajax', // Tell WordPress how to handle this ajax request
-                    order: itemList.sortable('toArray').toString() // Passes ID's of list items in  1,3,2 format
-                },
+                    order: itemList.sortable('toArray').toString(), // Passes ID's of list items in  1,3,2 format
+					_ajax_nonce: bup_admin_v98.nonce, 
+				},
                 success: function(response) {
                    // $('#loading-animation').hide(); // Hide the loading animation
 				   uultra_reload_user_menu_customizer();
@@ -3555,7 +3591,8 @@ function bup_reload_custom_fields_set ()
 	 var uultra_custom_form =  jQuery('#uultra__custom_registration_form').val();
 		
 		jQuery.post(ajaxurl, {
-							action: 'bup_reload_custom_fields_set', 'bup_custom_form': uultra_custom_form
+							action: 'bup_reload_custom_fields_set', 'bup_custom_form': uultra_custom_form,
+							_ajax_nonce: bup_admin_v98.nonce, 
 									
 							}, function (response){									
 																
@@ -3588,8 +3625,9 @@ function sortable_fields_list ()
                 data:{
                     action: 'sort_fileds_list', // Tell WordPress how to handle this ajax request
 					bup_custom_form: uultra_custom_form, // Tell WordPress how to handle this ajax request
-                    order: itemList.sortable('toArray').toString() // Passes ID's of list items in  1,3,2 format
-                },
+                    order: itemList.sortable('toArray').toString(), // Passes ID's of list items in  1,3,2 format
+					_ajax_nonce: bup_admin_v98.nonce, 
+				},
                 success: function(response) {
                    // $('#loading-animation').hide(); // Hide the loading animation
 				   bup_reload_custom_fields_set();
@@ -3617,7 +3655,8 @@ function bup_load_appointment_payments(appointment_id)
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "bup_get_payments_list",  "appointment_id": appointment_id},
+					data: {"action": "bup_get_payments_list",  "appointment_id": appointment_id,_ajax_nonce: bup_admin_v98.nonce, },
+
 					
 					success: function(data){						
 						
@@ -3636,7 +3675,7 @@ function bup_load_appointment_notes(appointment_id)
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "bup_get_notes_list",  "appointment_id": appointment_id},
+					data: {"action": "bup_get_notes_list",  "appointment_id": appointment_id, _ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){						
 						
@@ -3658,7 +3697,7 @@ function bup_load_staff_under_category(appointment_id)
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "get_cate_dw_admin_ajax", "b_category": b_category, "appointment_id": appointment_id},
+					data: {"action": "get_cate_dw_admin_ajax", "b_category": b_category, "appointment_id": appointment_id,_ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){						
 						
@@ -3712,7 +3751,7 @@ function bup_load_staff_details(staff_id)
     jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "bup_get_staff_details_admin", "staff_id": staff_id},
+					data: {"action": "bup_get_staff_details_admin", "staff_id": staff_id,_ajax_nonce: bup_admin_v98.nonce, },
 					
 					success: function(data){					
 						
@@ -3741,7 +3780,7 @@ function bup_edit_appointment_inline(appointment_id, conf_message, show_conf_mes
 				  type: 'POST',
 				  url: ajaxurl,
 				  data: {"action": "bup_admin_edit_appointment", 
-				         "appointment_id": appointment_id},
+				         "appointment_id": appointment_id,_ajax_nonce: bup_admin_v98.nonce, },
 						
 					success: function(data){					
 														

@@ -253,6 +253,7 @@ class BookingUltraService
 	
 	public function get_ajax_admin_categories()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		$html = $this->get_admin_categories();	
 		echo $html ;		
 		die();		
@@ -261,6 +262,7 @@ class BookingUltraService
 	
 	public function get_ajax_admin_services()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		
 		if(isset($_POST['cate_id']))
 		{
@@ -1003,6 +1005,7 @@ class BookingUltraService
 	public function ubp_check_adm_availability_admin()
 	{
 		
+		check_ajax_referer('ajax-new_appointment' );
 		global  $bookingultrapro;
 		
 		$business_hours = get_option('bup_business_hours');
@@ -1309,7 +1312,7 @@ class BookingUltraService
 	//function used for the admin
 	public function ubp_check_adm_availability()
 	{
-		
+		check_ajax_referer('ajax-new_appointment' );
 		global  $bookingultrapro,$bupcomplement;
 		
 		$business_hours = get_option('bup_business_hours');
@@ -1353,6 +1356,7 @@ class BookingUltraService
 		// Schedule.
         $items_schedule = $bookingultrapro->userpanel->get_working_hours($staff_id);
 		
+
 		//staff member		
 		$staff_member = $bookingultrapro->userpanel->get_staff_member($staff_id);			
 		
@@ -1388,7 +1392,6 @@ class BookingUltraService
 				 $cdiv++;
 				 
 				 $day_num_of_week = date('N', strtotime($date_from));	
-				 
 				 //is the staff member working on this day?			 
 				  if(isset($items_schedule[$day_num_of_week]))
 				  {					   
@@ -1562,7 +1565,7 @@ class BookingUltraService
 				  
 				  } //end if working			  
 				  
-				 
+
 				 //increase date
 				 $date_from = date ("Y-m-d", strtotime("+1 day", strtotime($date_from))); 			 
 				 
@@ -2463,7 +2466,7 @@ class BookingUltraService
 	
 	function delete_category()
 	{
-		
+		check_ajax_referer('ajax-new_appointment' );
 		global  $wpdb, $bookingultrapro;
 		
 		$category = $_POST['cate_id'];
@@ -2477,7 +2480,7 @@ class BookingUltraService
 	
 	function delete_service()
 	{
-		
+		check_ajax_referer('ajax-new_appointment' );
 		global  $wpdb, $bookingultrapro;
 		
 		$service = $_POST['service_id'];						
@@ -2705,7 +2708,7 @@ class BookingUltraService
 	
 	//returns an array with time slots for this user
 	public function get_time_slot_public_for_staff($day,  $staff_id, $service_id, $time_format)
-	{
+	{ 
 		global  $bookingultrapro;
 		
 		$time_slots = array();
@@ -2816,6 +2819,7 @@ class BookingUltraService
 	
 	public function update_staff_business_hours()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;
 		
 		$staff_id = $_POST['staff_id'];		
@@ -2939,6 +2943,7 @@ class BookingUltraService
 	
 	public function ubp_update_global_business_hours()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;
 		
 		$bup_mon_from = $_POST['bup_mon_from'];
@@ -2977,6 +2982,7 @@ class BookingUltraService
 	
 	public function ubp_update_service()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;
 		
 		$service_id = $_POST['service_id'];
@@ -3062,6 +3068,7 @@ class BookingUltraService
 	
 	public function ubp_get_service()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro, $bupcomplement;
 		
 		$service_id = '';
@@ -3234,7 +3241,7 @@ class BookingUltraService
 	
 	public function add_category_confirm()
 	{
-		
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;	
 		
 		$html='';	
@@ -3271,7 +3278,7 @@ class BookingUltraService
 	
 	public function get_category_add_form()
 	{		
-		
+		check_ajax_referer('ajax-new_appointment' );
 		$html = '';		
 		
 		$category_id = '';
@@ -3302,7 +3309,7 @@ class BookingUltraService
 	
 	public function client_get_add_form()
 	{		
-		
+		check_ajax_referer('ajax-new_appointment' );
 		$html = '';		
 		
 		$client_id = $_POST['client_id'];		
@@ -3380,6 +3387,7 @@ class BookingUltraService
 	//returns the business hours drop down
 	public function get_business_hours_global_settings()
 	{
+
 		$this->mBusinessHours = get_option('bup_business_hours');
 		$html = '';
 		$html .=' <table width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -3824,6 +3832,7 @@ class BookingUltraService
 	
 	public function get_service_pricing ()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;
 		
 		$service_id = $_POST["service_id"];
@@ -3888,6 +3897,7 @@ class BookingUltraService
 	
 	public function update_group_pricing_table()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		$service_id = $_POST['service_id']	;		
 		$pricing_list = $_POST["pricing_list"]; 	
 		
@@ -4000,6 +4010,7 @@ class BookingUltraService
 	
 	function get_cate_dw_admin_ajax()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global  $bookingultrapro, $wpdb;
 		
 		$html = '';

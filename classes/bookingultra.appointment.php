@@ -269,7 +269,9 @@ class BookingUltraAppointment
 	}	
 	
 	function bup_admin_new_appointment () 
-	{		
+	{	
+		// Check for nonce security      
+		check_ajax_referer('ajax-new_appointment' );
 		//turn on output buffering to capture script output
         ob_start();		
 		include(BOOKINGUP_PATH."admin/templates/new_appointment.php");
@@ -280,6 +282,7 @@ class BookingUltraAppointment
 	
 	function edit_appointment () 
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		$appointment_id = $_POST['appointment_id'];
 		
 		//turn on output buffering to capture script output
@@ -292,6 +295,7 @@ class BookingUltraAppointment
 	
 	function delete_appointment_ajax () 
 	{
+		check_ajax_referer("ajax-bup_calendar");
 		global $wpdb, $bookingultrapro, $bupcomplement;	
 		$appointment_id = $_POST['appointment_id'];
 		
@@ -654,7 +658,7 @@ class BookingUltraAppointment
 	
 	public function bup_delete_payment()
 	{
-		
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;
 		
 		$payment_id = $_POST['payment_id'];	
@@ -699,7 +703,7 @@ class BookingUltraAppointment
 	
 	public function bup_update_booking_info()
 	{
-		
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;	
 		
 		$html='';	
@@ -733,7 +737,7 @@ class BookingUltraAppointment
 	
 	public function bup_admin_payment_confirm()
 	{
-		
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;	
 		
 		$html='';	
@@ -774,6 +778,7 @@ class BookingUltraAppointment
 	
 	public function bup_get_payment_form () 
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;
 		
 		$html='';	
@@ -830,6 +835,7 @@ class BookingUltraAppointment
 	
 	public function re_schedule_confirm () 
 	{
+		check_ajax_referer("ajax-bup_calendar");
 		global $wpdb, $bookingultrapro;
 		
 		$html='';		
@@ -911,6 +917,7 @@ class BookingUltraAppointment
 	
 	public function appointment_get_selected_time () 
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;
 		
 		$html='';		
@@ -961,6 +968,7 @@ class BookingUltraAppointment
 	
 	public function appointment_get_payments_list () 
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;
 		
 		$html='';		
@@ -1057,6 +1065,7 @@ class BookingUltraAppointment
 	
 	public function create_new_appointment () 
 	{
+		check_ajax_referer("ajax-bup_calendar");
 		global $wpdb, $bookingultrapro, $bupcomplement;
 		session_start();
 		
@@ -1233,6 +1242,7 @@ class BookingUltraAppointment
 	
 	public function update_appointment_status ($id,$status)
 	{
+		check_ajax_referer("ajax-bup_calendar");
 		global $wpdb,  $bookingultrapro;
 		
 		$query = "UPDATE " . $wpdb->prefix ."bup_bookings SET booking_status = '$status' WHERE booking_id = '$id' ";
@@ -1493,6 +1503,7 @@ class BookingUltraAppointment
 			
 			
         } //end foreach
+		
 
         wp_send_json( $result );
     }
@@ -1519,7 +1530,7 @@ class BookingUltraAppointment
 		$total = 0;
 		
 		$sql =  'SELECT count(*) as total FROM ' . $wpdb->prefix . 'bup_bookings   ' ;	
-		if($status!='') //deepak						
+		//if($status!='') //deepak						
 		$sql .= " WHERE  booking_status = '".$status."' ";
 		
 		if($staff_id!='')	
@@ -1535,6 +1546,7 @@ class BookingUltraAppointment
 				$total= $appointment->total;			
 			
 		}
+	
 		
 		return $total;
 	
@@ -1662,7 +1674,7 @@ class BookingUltraAppointment
 	
 	public function get_appointment_status_options()
 	{
-		
+		check_ajax_referer("ajax-bup_calendar");
 		global $wpdb, $bookingultrapro;
 		
 		$html = '';
@@ -1690,6 +1702,7 @@ class BookingUltraAppointment
 	
 	public function get_appointments_quick()
 	{
+		check_ajax_referer("ajax-bup_calendar");
 		
 		global $wpdb, $bookingultrapro;
 		
@@ -1751,6 +1764,7 @@ class BookingUltraAppointment
 	
 	public function update_appointment_status_ed()
 	{
+		check_ajax_referer("ajax-bup_calendar");
 		global $wpdb, $bookingultrapro;
 		
 		$status = $_POST['appointment_status'];
@@ -1788,6 +1802,7 @@ class BookingUltraAppointment
 	
 	public function update_appointment_status_inline()
 	{
+		check_ajax_referer("ajax-bup_calendar");
 		global $wpdb, $bookingultrapro;
 		
 		$status = $_POST['appointment_status'];
@@ -1802,6 +1817,7 @@ class BookingUltraAppointment
 	
 	public function update_payment_status_inline()
 	{
+		check_ajax_referer("ajax-bup_calendar");
 		global $wpdb, $bookingultrapro;
 		
 		$status = $_POST['payment_status'];

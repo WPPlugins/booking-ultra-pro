@@ -20,7 +20,7 @@ $booking_day = date('D, j F, Y', strtotime($booking_time_from));
 
 <div class="bup-adm-new-appointment bup-adm-schedule-info-bar">
 
-	 <strong><?php _e('Created on : ','booking-ultra-pro')?></strong> <?php echo date('m/d/Y', strtotime($appointment->booking_date));?> | <strong><?php _e('Appointment Date: ','booking-ultra-pro');?></strong> <?php echo $booking_day;?> <?php _e('at ','booking-ultra-pro');?> <?php echo $booking_time;?> | <strong><?php _e('Client: ','booking-ultra-pro');?></strong>	<?php echo $client->ID;?>, <?php echo $client->display_name;?> (<?php echo $client->user_email;?>)	           
+	 <strong><?php _e('Created on : ','booking-ultra-pro')?></strong> <?php echo date('m/d/Y', strtotime($appointment->booking_date));?> | <strong><?php _e('Appointment Date: ','booking-ultra-pro');?></strong> <?php echo $booking_day;?> <?php _e('at ','booking-ultra-pro');?> <?php echo $booking_time;?> | <strong><?php _e('Client: ','booking-ultra-pro');?></strong>	<?php echo $client->ID;?>, <?php echo $client->display_name;?> (<?php echo $client->user_email;?>)	(<?php echo get_user_meta($client->id,"reg_telephone", true);?>)           
              
 </div>
 

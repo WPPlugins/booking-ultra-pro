@@ -1,9 +1,9 @@
 === Booking Ultra Pro Appointments Booking Calendar Plugin===
-Contributors: expresstech
+Contributors: deetronix
 Tags: appointments, availability, availability calendar, booking, booking calendar, booking form, booking system, bookings, calendar, online booking calendar, reservation plugin, schedule, scheduling, paypal, stripe, reservations, reservation, group bookings, flexible pricing, google calendar, room bookings, time slots, shopping cart, multiple services
 Requires at least: 4.0
 Tested up to: 6.2.2
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -109,7 +109,7 @@ If you like this plugin, consider exploring our other plugins:
 
 🔒 **[Hide My WP](https://hidemywp.net/)** - Hide your WordPress from bots, attackers & spammers. Hides all the known URLs, paths, plugins, themes which can reveal that you are using WP, also comes with an in-built firewall & trust network. 
 
-<p>Ownership of this plugin has changed from <a href="profiles.wordpress.org/usersultra">UsersUltra</a> to <a href="https://profiles.wordpress.org/expresstech">ExpressTech</a> on 15th Nov 2021</p>
+<p>Ownership of this plugin has changed from <a href="profiles.wordpress.org/usersultra">UsersUltra</a> to <a href="https://profiles.wordpress.org/deetronix">deetronix</a> on 01 Jun 2023</p>
 
 == Installation ==
 
@@ -169,6 +169,10 @@ Initial release.
 
 
 == Changelog ==
+= 1.1.7 (11-07-2023) =
+* Fix - CSRF vulnerabilities Patched.  
+* Improvement - client email ID and Phone number dispalyed in event calendar.
+
 = 1.1.6 (06-07-2023) =
 * Improvement - Code modified to handle and display larger appointment and payment records 
 * Tested up to: 6.2.2

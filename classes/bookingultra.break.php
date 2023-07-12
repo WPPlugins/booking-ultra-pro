@@ -42,6 +42,7 @@ class BookingUltraBreak
 	
 	public function break_add_confirm()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global  $bookingultrapro , $wpdb;
 		
 		$staff_id = $_POST['staff_id'];
@@ -86,6 +87,7 @@ class BookingUltraBreak
 	
 	public function get_break_add_frm($staff_id = null, $day_id = null )
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global  $bookingultrapro;
 		
 		$staff_id = $_POST['staff_id'];
@@ -279,6 +281,7 @@ class BookingUltraBreak
 	
 	public function delete_break()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global  $bookingultrapro , $wpdb;
 		
 		$staff_id = $_POST['staff_id'];
@@ -293,6 +296,7 @@ class BookingUltraBreak
 	
 	public function get_current_staff_breaks($staff_id = null, $day_id = null)
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global  $bookingultrapro , $wpdb;
 		
 		$action = $_POST['action'];
