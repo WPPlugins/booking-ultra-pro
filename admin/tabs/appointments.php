@@ -8,11 +8,12 @@ $time_format =  $bookingultrapro->service->get_time_format();
 //$total_filtered_appo = $bookingultrapro->appointment->get_all(1);//deepak
 
 $approved = $bookingultrapro->appointment->get_appointments_total_by_status(1);
-$pending = $bookingultrapro->appointment->get_appointments_total_by_status(0,'');
+$pending = $bookingultrapro->appointment->get_appointments_total_by_status(0);
 $cancelled = $bookingultrapro->appointment->get_appointments_total_by_status(2);
 $noshow = $bookingultrapro->appointment->get_appointments_total_by_status(3);
 $unpaid = $bookingultrapro->order->get_orders_by_status('pending');
 $total_appo = $approved+$pending+$cancelled+$noshow;
+
 
 //$allappo = $bookingultrapro->appointment->get_appointments_planing_total("all");
 

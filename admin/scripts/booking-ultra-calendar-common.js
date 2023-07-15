@@ -3,7 +3,6 @@
     let Calendar = function($container, options) {
         let obj  = this;
         jQuery.extend(obj.options, options);
-        
 
         // Special locale for moment
        /* moment.locale('bupro', {
@@ -63,6 +62,7 @@
                 listWeek: obj.options.l10n.list
             },
             noEventsContent: obj.options.l10n.noEvents,
+           
             eventSources: [{
                 url: ajaxurl,
                 extraParams: function () {
@@ -90,8 +90,6 @@
             }, */
             
             eventContent: function (arg) {
-                console.log(arg);
-
                 if (arg.event.display === 'background') {
                     return '';
                 }
@@ -101,10 +99,9 @@
                 let $time = $('<div class="ec-event-time"/>');
                 let $title = $('<div class="ec-event-title"/>');
 
-                $time.append(props.header_text || arg.timeText);
+               $time.append(props.header_text || arg.timeText);
                 
                 nodes.push($time.get(0));
-                
                 
                 
                 if(event.extendedProps.textColor.length > 0) {
@@ -119,7 +116,6 @@
                 }
                 $title.append(props.desc || '');
                 nodes.push($title.get(0));
-                
 
                 switch (props.overall_status) {
                     case 'pending':

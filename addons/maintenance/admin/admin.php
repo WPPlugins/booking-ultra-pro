@@ -37,6 +37,7 @@ class BookingUltraMaintenance {
 	}
 	
 	function get_without_service(){
+		
 		global $wpdb, $bookingultrapro;		
 		
 		$sql =  'SELECT  appo.* FROM ' . $wpdb->prefix . 'bup_bookings appo  ' ;				
@@ -53,6 +54,7 @@ class BookingUltraMaintenance {
 	}
 	
 	function get_without_user(){
+		
 		global $wpdb, $bookingultrapro;		
 		
 		$sql =  'SELECT  appo.* FROM ' . $wpdb->prefix . 'bup_bookings appo  ' ;				
@@ -71,7 +73,6 @@ class BookingUltraMaintenance {
 	
 	function bup_clean_appo_without_staff(){
 		
-		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;		
 		
 		$sql =  'DELETE FROM ' . $wpdb->prefix . 'bup_bookings   ' ;				
@@ -88,7 +89,7 @@ class BookingUltraMaintenance {
 	}
 	
 	function bup_clean_appo_without_service(){
-		check_ajax_referer('ajax-new_appointment' );
+		
 		global $wpdb, $bookingultrapro;		
 		
 		$sql =  'DELETE FROM ' . $wpdb->prefix . 'bup_bookings   ' ;				
@@ -212,6 +213,7 @@ class BookingUltraMaintenance {
 	
 	
 	function admin_page() {
+		
 		
 		global $bookingultrapro, $bupcomplement;
 		

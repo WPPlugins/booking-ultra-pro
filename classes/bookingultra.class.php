@@ -295,7 +295,6 @@ class BookingUltraPro
 	
 	public function hide_proversion_message () 
 	{
-		check_ajax_referer('ajax-new_appointment' );
 		$message= $_POST['message_id'];		
 		update_option('bup_pro_improvement_'.$message,1);
 		die();

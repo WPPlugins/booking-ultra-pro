@@ -48,7 +48,6 @@ class BookingUltraUser
 	
 	public function disconnect_user_gcal()
 	{
-		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro, $bupcomplement;	
 		
 		$staff_id = $_POST['user_id'];		
@@ -64,7 +63,6 @@ class BookingUltraUser
 	public function ubp_get_new_staff($staff_id)
 	{	
 	
-		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro, $bupcomplement;	
 		
 		
@@ -163,7 +161,6 @@ class BookingUltraUser
 	
 	public function ubp_get_staff_details_ajax()
 	{
-		check_ajax_referer('ajax-new_appointment' );
 		session_start();
 		$staff_id = $_POST['staff_id']	;
 		
@@ -213,23 +210,12 @@ class BookingUltraUser
 			$booking_totals = $bookingultrapro->service->get_total_bookings($staff_id, $appointment->service_id, $day, $day_to);
 			
 			$availability_cap_groups = $booking_totals['total_groups'];
-
-			$display_service_provider_name = esc_html( $appointment->display_name );	
-			$client = get_user_by( 'id', $appointment->booking_user_id );
-			//$client_meta = get_user_by( 'id', $appointment->booking_user_id );
-			if(!empty($client)){
-			$display_separator = "---------";			
-			$display_client_name = esc_html( $client->display_name );
-			$display_client_email = esc_html( $client->user_email );
-			$display_client_phone = get_user_meta($client->id, 'reg_telephone', true);
-			}
 			
-			/*   commented by deepak ver 1.1.7 onward
+			
 			if($what_display_in_calendar==1 || $what_display_in_calendar==''){ //staff data
 			
 				$display_name = esc_html( $appointment->display_name );
 				$display_email = esc_html( $appointment->user_email );
-
 				
 			}else{ //client data
 			
@@ -237,21 +223,16 @@ class BookingUltraUser
 				$client = get_user_by( 'id', $appointment->booking_user_id );			
 				$display_name = esc_html( $client->display_name );
 				$display_email = esc_html( $client->user_email );
-
-				
 				
 			}		
-			*/
+			
 			
             if ( $appointment_capacity == 1 ) 
 			{
                 				
 				 $desc .= '<div>' . $appointment->service_title . '</div>'; 
-                 $desc .= '<div>' . $display_service_provider_name . '</div>';
-				 $desc .= '<div>' . $display_separator . '</div>';    
-				 $desc .= '<div>' . $display_client_name . '</div>';     
-				 $desc .= '<div>' . $display_client_email . '</div>';  
-				 $desc .= '<div>' . $display_client_phone . '</div>';       	
+                 $desc .= '<div>' . $display_name . '</div>';
+				 $desc .= '<div>' . $display_email . '</div>';           	
 				
 				
             } else {
@@ -303,6 +284,7 @@ class BookingUltraUser
 		
 		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_staff_availability  WHERE avail_staff_id = "'.$staff_id.'" ' ;
 		$rows = $wpdb->get_results($sql);
+		
 		if ( !empty( $rows ) )
 		{
 			foreach ( $rows as $row )
@@ -326,7 +308,6 @@ class BookingUltraUser
 	
 	public function ubp_update_staff_services()
 	{
-		check_ajax_referer('ajax-new_appointment' );
 		$staff_id = $_POST['staff_id']	;
 		
 		$service_list = array();
@@ -426,7 +407,6 @@ class BookingUltraUser
 	
 	public function ubp_add_staff_confirm()
 	{
-		//check_ajax_referer('ajax-new_appointment' );
 		global $blog_id;
 		$staff_name = $_POST['staff_name']	;
 		$email = $_POST['staff_email'];
@@ -510,7 +490,6 @@ class BookingUltraUser
 	
 	public function ubp_add_client_confirm()
 	{
-		check_ajax_referer('ajax-new_appointment' );
 		$user_id = '';
 		$client_name = $_POST['client_name']	;
 		$client_last_name = $_POST['client_last_name'];
@@ -572,7 +551,6 @@ class BookingUltraUser
 	
 	public function bup_update_staff_admin()
 	{
-		check_ajax_referer('ajax-new_appointment' );
 		$staff_id = $_POST['staff_id']	;
 		$staff_name = $_POST['display_name']	;
 		$reg_telephone = $_POST['reg_telephone'];
@@ -639,7 +617,6 @@ class BookingUltraUser
 	
 	public function bup_delete_staff_admin()
 	{
-		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb,  $bookingultrapro;
 		
 		require_once(ABSPATH. 'wp-admin/includes/user.php' );
@@ -990,7 +967,6 @@ class BookingUltraUser
 	
 	public function update_user_account_settings()
 	{
-		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;
 		
 		
@@ -1176,8 +1152,9 @@ class BookingUltraUser
 	
 	public function set_default_google_calendar()
 	{
-		check_ajax_referer('ajax-new_appointment' );
+		
 		global $wpdb, $bookingultrapro;
+		
 		$staff_id =$_POST['staff_id'];		
 		$google_calendar = $_POST['google_calendar'];		
 		update_user_meta ($staff_id, 'google_calendar_default', $google_calendar);		
@@ -1957,7 +1934,6 @@ class BookingUltraUser
 	
 	function get_staff_details_admin_ajax()
 	{
-		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;
 		
 		$html='';
@@ -2145,7 +2121,6 @@ class BookingUltraUser
 	/* delete avatar */
 	function delete_user_avatar() 
 	{			
-		check_ajax_referer('ajax-new_appointment' );
 		$user_id =   $_POST['user_id'];			
 		update_user_meta($user_id, 'user_pic', '');
 		die();
@@ -2393,7 +2368,6 @@ class BookingUltraUser
 	//crop avatar image
 	function bup_crop_avatar_user_profile_image()
 	{
-		check_ajax_referer('ajax-new_appointment' );
 		global $bookingultrapro;
 		global $wpdb;
 		

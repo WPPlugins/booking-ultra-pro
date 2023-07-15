@@ -162,10 +162,7 @@ jQuery(function ($) {
                     url: ajaxurl,
                     data: {"action": "bup_update_appo_status_ed", 
                            "appointment_id": appointment_id,
-                           "appointment_status": appointment_status,
-                           _ajax_nonce : bup_calendar.nonce
-                           
-
+                           "appointment_status": appointment_status
                           },
                     
                     success: function(data){            

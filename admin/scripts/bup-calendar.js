@@ -17,8 +17,7 @@ jQuery(document).ready(function($) {
 					url: ajaxurl,
 					data: {"action": "bup_update_appointment_status",
 					"appointment_id": appointment_id,
-					"appointment_status": appointment_status,
-					_ajax_nonce:bup_calendar.nonce},
+					"appointment_status": appointment_status},
 					
 					success: function(data){					
 												
@@ -29,8 +28,7 @@ jQuery(document).ready(function($) {
 								url: ajaxurl,
 								data: {"action": "bup_get_appointments_quick",
 								"status": bup_status,
-								"type": bup_type,
-								_ajax_nonce:bup_calendar.nonce,},
+								"type": bup_type},
 								
 								success: function(data){					
 															
@@ -86,9 +84,7 @@ jQuery(document).ready(function($) {
 						type: 'POST',
 						url: ajaxurl,
 						data: {"action": "bup_delete_appointment",
-						"appointment_id": appointment_id,
-						_ajax_nonce:bup_calendar.nonce
-					},
+						"appointment_id": appointment_id},
 						
 						success: function(data){	
 						
@@ -124,8 +120,7 @@ jQuery(document).ready(function($) {
 					url: ajaxurl,
 					data: {"action": "bup_update_payment_status_inline",
 					"payment_id": payment_id,
-					"order_status": order_status,
-					_ajax_nonce:bup_calendar.nonce},
+					"order_status": order_status},
 					
 					success: function(data){					
 												
@@ -134,8 +129,7 @@ jQuery(document).ready(function($) {
 								url: ajaxurl,
 								data: {"action": "bup_get_appointments_quick",
 								"status": bup_status,
-								"type": bup_type,
-								_ajax_nonce:bup_calendar.nonce},
+								"type": bup_type},
 								
 								success: function(data){				
 															
@@ -179,8 +173,7 @@ jQuery(document).ready(function($) {
 					url: ajaxurl,
 					data: {"action": "bup_get_appointments_quick",
 					"status": bup_status,
-					"type": bup_type,
-					_ajax_nonce:bup_calendar.nonce},
+					"type": bup_type},
 					
 					success: function(data){					
 												
@@ -248,8 +241,7 @@ jQuery(document).ready(function($) {
 						   "bup_service_staff": service_and_staff_id,
 						   "bup_time_slot": time_slot,
 						   "booking_id": booking_id,
-						   "notify_client": notify_client,
-						   _ajax_nonce:bup_calendar.nonce},
+						   "notify_client": notify_client},
 					
 					success: function(data){						
 						
@@ -278,13 +270,12 @@ jQuery(document).ready(function($) {
 				
 			var appointment_id =  jQuery(this).attr("appointment-id");
 			jQuery("#bup-spinner").show();						
-			
+				
 			jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
 					data: {"action": "bup_appointment_status_options", 
-						   "appointment_id": appointment_id,
-						   _ajax_nonce:bup_calendar.nonce
+						   "appointment_id": appointment_id
 						  },
 					
 					success: function(data){						
@@ -341,9 +332,7 @@ jQuery(document).ready(function($) {
 							   "bup_booking_date": bup_booking_date,
 							   "bup_client_id": bup_client_id,
 							   "bup_service_staff": bup_service_staff,
-							   "bup_notify_client": bup_notify_client ,
-							   _ajax_nonce:bup_calendar.nonce
-							},
+							   "bup_notify_client": bup_notify_client },
 						
 						success: function(data){
 							
