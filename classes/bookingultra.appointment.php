@@ -118,8 +118,8 @@ class BookingUltraAppointment
 	{
 		
 		global $wpdb, $bookingultrapro;	
-		$appointment_key= $_GET['bupapprovalappointment'];
-		$appointment_id= $_GET['bupid'];
+		$appointment_key= esc_attr($_GET['bupapprovalappointment']);
+		$appointment_id= esc_attr($_GET['bupid']);
 		
 		//change appointment status		
 		$appointment = $this->get_appointment_with_key_approval($appointment_key);
@@ -193,11 +193,11 @@ class BookingUltraAppointment
 	{
 		
 		global $wpdb, $bookingultrapro;	
-		$appointment_key= $_GET['bupcancelappointment'];
+		$appointment_key= esc_attr($_GET['bupcancelappointment']);
 		
 		if(isset($_GET['bupid'])){
 			
-			$appointment_id= $_GET['bupid'];
+			$appointment_id= esc_attr($_GET['bupid']);
 		}		
 		
 		//change appointment status		
@@ -269,7 +269,9 @@ class BookingUltraAppointment
 	}	
 	
 	function bup_admin_new_appointment () 
-	{		
+	{	
+		// Check for nonce security      
+		check_ajax_referer('ajax-new_appointment' );
 		//turn on output buffering to capture script output
         ob_start();		
 		include(BOOKINGUP_PATH."admin/templates/new_appointment.php");
@@ -280,7 +282,8 @@ class BookingUltraAppointment
 	
 	function edit_appointment () 
 	{
-		$appointment_id = $_POST['appointment_id'];
+		check_ajax_referer('ajax-new_appointment' );
+		$appointment_id = esc_attr($_POST['appointment_id']);
 		
 		//turn on output buffering to capture script output
         ob_start();		
@@ -292,8 +295,9 @@ class BookingUltraAppointment
 	
 	function delete_appointment_ajax () 
 	{
+		check_ajax_referer("ajax-bup_calendar");
 		global $wpdb, $bookingultrapro, $bupcomplement;	
-		$appointment_id = $_POST['appointment_id'];
+		$appointment_id = esc_attr($_POST['appointment_id']);
 		
 		
 		//delete appointment on Google Calendar		
@@ -343,7 +347,7 @@ class BookingUltraAppointment
 		
 		$form_id = '';
 		$display ='';
-		if(isset($_POST["form_id"])){$form_id = $_POST["form_id"];}
+		if(isset($_POST["form_id"])){$form_id = esc_attr($_POST["form_id"]);}
 		
 		/* Get end of array */			
 		if($custom_form!="" || $form_id !="")
@@ -654,11 +658,11 @@ class BookingUltraAppointment
 	
 	public function bup_delete_payment()
 	{
-		
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;
 		
-		$payment_id = $_POST['payment_id'];	
-		$appointment_id = $_POST['appointment_id'];			
+		$payment_id = esc_attr($_POST['payment_id']);	
+		$appointment_id = esc_attr($_POST['appointment_id']);			
 		
 		$query = "DELETE FROM " . $wpdb->prefix ."bup_orders WHERE order_booking_id = '".$appointment_id."' AND order_id = '".$payment_id."' ";
 		$wpdb->query( $query );		
@@ -699,13 +703,13 @@ class BookingUltraAppointment
 	
 	public function bup_update_booking_info()
 	{
-		
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;	
 		
 		$html='';	
 			
-		$bup_custom_fields = $_POST['custom_fields'];
-		$booking_id = $_POST['booking_id'];	
+		$bup_custom_fields = esc_attr($_POST['custom_fields']);
+		$booking_id = esc_attr($_POST['booking_id']);	
 		
 		$exploded = array();
 		parse_str($bup_custom_fields, $exploded);
@@ -733,17 +737,17 @@ class BookingUltraAppointment
 	
 	public function bup_admin_payment_confirm()
 	{
-		
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;	
 		
 		$html='';	
 		
-		$bup_payment_amount = $_POST['bup_payment_amount'];
-		$bup_payment_transaction = $_POST['bup_payment_transaction'];		
-		$bup_payment_date = $_POST['bup_payment_date'];
-		$bup_booking_id = $_POST['bup_booking_id'];	
-		$bup_payment_id = $_POST['bup_payment_id'];
-		$bup_payment_status = $_POST['bup_payment_status'];	
+		$bup_payment_amount = esc_attr($_POST['bup_payment_amount']);
+		$bup_payment_transaction = esc_attr($_POST['bup_payment_transaction']);		
+		$bup_payment_date = esc_attr($_POST['bup_payment_date']);
+		$bup_booking_id = esc_attr($_POST['bup_booking_id']);	
+		$bup_payment_id = esc_attr($_POST['bup_payment_id']);
+		$bup_payment_status = esc_attr($_POST['bup_payment_status']);	
 		
 		if($bup_booking_id!='' && $bup_payment_amount!='' && $bup_payment_date!='' && $bup_payment_id=='')		
 		{
@@ -774,6 +778,7 @@ class BookingUltraAppointment
 	
 	public function bup_get_payment_form () 
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;
 		
 		$html='';	
@@ -782,10 +787,10 @@ class BookingUltraAppointment
 		$order_txt_id='';
 		
 		$payment_id = '';		
-		if(isset($_POST['payment_id'])){$payment_id = $_POST['payment_id'];}
+		if(isset($_POST['payment_id'])){$payment_id = esc_attr($_POST['payment_id']);}
 		
 		$appointment_id = '';		
-		if(isset($_POST['appointment_id'])){$appointment_id = $_POST['appointment_id'];}
+		if(isset($_POST['appointment_id'])){$appointment_id = esc_attr($_POST['appointment_id']);}
 		
 	
 		$order_date =	date('m/d/Y');
@@ -830,16 +835,17 @@ class BookingUltraAppointment
 	
 	public function re_schedule_confirm () 
 	{
+		check_ajax_referer("ajax-bup_calendar");
 		global $wpdb, $bookingultrapro;
 		
 		$html='';		
 				
 		//create reservation in reservation table	
-		$booking_id = $_POST['booking_id'];			
-		$day_id = $_POST['bup_booking_date'];
-		$service_and_staff_id = $_POST['bup_service_staff'];
-		$time_slot = $_POST['bup_time_slot'];		
-		$bup_notify_client_reschedule = $_POST['notify_client'];			
+		$booking_id = esc_attr($_POST['booking_id']);			
+		$day_id = esc_attr($_POST['bup_booking_date']);
+		$service_and_staff_id = esc_attr($_POST['bup_service_staff']);
+		$time_slot = esc_attr($_POST['bup_time_slot']);		
+		$bup_notify_client_reschedule = esc_attr($_POST['notify_client']);			
 		
 		$arr_ser = explode("-", $service_and_staff_id);			
 		$service_id = $arr_ser[0]; 
@@ -911,15 +917,16 @@ class BookingUltraAppointment
 	
 	public function appointment_get_selected_time () 
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;
 		
 		$html='';		
 				
 		//create reservation in reservation table				
-		$day_id = $_POST['bup_booking_date'];
-		$service_and_staff_id = $_POST['bup_service_staff'];
-		$time_slot = $_POST['bup_time_slot'];		
-		$bup_notify_client = $_POST['bup_notify_client'];			
+		$day_id = esc_attr($_POST['bup_booking_date']);
+		$service_and_staff_id = esc_attr($_POST['bup_service_staff']);
+		$time_slot = esc_attr($_POST['bup_time_slot']);		
+		$bup_notify_client = esc_attr($_POST['bup_notify_client']);			
 		
 		$arr_ser = explode("-", $service_and_staff_id);			
 		$service_id = $arr_ser[0]; 
@@ -961,12 +968,13 @@ class BookingUltraAppointment
 	
 	public function appointment_get_payments_list () 
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;
 		
 		$html='';		
 				
 		//create reservation in reservation table				
-		$appointment_id = $_POST['appointment_id'];	
+		$appointment_id = esc_attr($_POST['appointment_id']);	
 		
 		$totals = array();	
 		
@@ -1057,6 +1065,7 @@ class BookingUltraAppointment
 	
 	public function create_new_appointment () 
 	{
+		check_ajax_referer("ajax-bup_calendar");
 		global $wpdb, $bookingultrapro, $bupcomplement;
 		session_start();
 		
@@ -1066,11 +1075,11 @@ class BookingUltraAppointment
 		$html='';		
 				
 		//create reservation in reservation table				
-		$day_id = $_POST['bup_booking_date'];
-		$service_and_staff_id = $_POST['bup_service_staff'];
-		$time_slot = $_POST['bup_time_slot'];
-		$client_id = $_POST['bup_client_id'];
-		$bup_notify_client = $_POST['bup_notify_client'];
+		$day_id = esc_attr($_POST['bup_booking_date']);
+		$service_and_staff_id = esc_attr($_POST['bup_service_staff']);
+		$time_slot = esc_attr($_POST['bup_time_slot']);
+		$client_id = esc_attr($_POST['bup_client_id']);
+		$bup_notify_client = esc_attr($_POST['bup_notify_client']);
 
 
 		
@@ -1233,6 +1242,7 @@ class BookingUltraAppointment
 	
 	public function update_appointment_status ($id,$status)
 	{
+		check_ajax_referer("ajax-bup_calendar");
 		global $wpdb,  $bookingultrapro;
 		
 		$query = "UPDATE " . $wpdb->prefix ."bup_bookings SET booking_status = '$status' WHERE booking_id = '$id' ";
@@ -1493,6 +1503,7 @@ class BookingUltraAppointment
 			
 			
         } //end foreach
+		
 
         wp_send_json( $result );
     }
@@ -1519,7 +1530,7 @@ class BookingUltraAppointment
 		$total = 0;
 		
 		$sql =  'SELECT count(*) as total FROM ' . $wpdb->prefix . 'bup_bookings   ' ;	
-		if($status!='') //deepak						
+		//if($status!='') //deepak						
 		$sql .= " WHERE  booking_status = '".$status."' ";
 		
 		if($staff_id!='')	
@@ -1535,6 +1546,7 @@ class BookingUltraAppointment
 				$total= $appointment->total;			
 			
 		}
+	
 		
 		return $total;
 	
@@ -1662,12 +1674,12 @@ class BookingUltraAppointment
 	
 	public function get_appointment_status_options()
 	{
-		
+		check_ajax_referer("ajax-bup_calendar");
 		global $wpdb, $bookingultrapro;
 		
 		$html = '';
 		
-		$appointment_id = $_POST['appointment_id'];
+		$appointment_id = esc_attr($_POST['appointment_id']);
 		
 		$html .='<div class="bup-appointment-status-update">';
 		$html .='<ul>';
@@ -1690,13 +1702,14 @@ class BookingUltraAppointment
 	
 	public function get_appointments_quick()
 	{
+		check_ajax_referer("ajax-bup_calendar");
 		
 		global $wpdb, $bookingultrapro;
 		
 		$html = '';
 		
-		$status = $_POST['status'];
-		$type = $_POST['type'];
+		$status = esc_attr($_POST['status']);
+		$type = esc_attr($_POST['type']);
 		
 		if($type=='bystatus')		
 		{
@@ -1751,10 +1764,11 @@ class BookingUltraAppointment
 	
 	public function update_appointment_status_ed()
 	{
+		check_ajax_referer("ajax-bup_calendar");
 		global $wpdb, $bookingultrapro;
 		
-		$status = $_POST['appointment_status'];
-		$appointment_id = $_POST['appointment_id'];
+		$status = esc_attr($_POST['appointment_status']);
+		$appointment_id = esc_attr($_POST['appointment_id']);
 		
 		$sql = $wpdb->prepare('UPDATE ' . $wpdb->prefix . 'bup_bookings SET booking_status =%d WHERE booking_id=%d ;',array($status,$appointment_id));		
 		$results = $wpdb->query($sql);
@@ -1788,10 +1802,11 @@ class BookingUltraAppointment
 	
 	public function update_appointment_status_inline()
 	{
+		check_ajax_referer("ajax-bup_calendar");
 		global $wpdb, $bookingultrapro;
 		
-		$status = $_POST['appointment_status'];
-		$appointment_id = $_POST['appointment_id'];
+		$status = esc_attr($_POST['appointment_status']);
+		$appointment_id = esc_attr($_POST['appointment_id']);
 		
 		$sql = $wpdb->prepare('UPDATE ' . $wpdb->prefix . 'bup_bookings SET booking_status =%d WHERE booking_id=%d ;',array($status,$appointment_id));
 		
@@ -1802,10 +1817,11 @@ class BookingUltraAppointment
 	
 	public function update_payment_status_inline()
 	{
+		check_ajax_referer("ajax-bup_calendar");
 		global $wpdb, $bookingultrapro;
 		
-		$status = $_POST['payment_status'];
-		$payment_id = $_POST['payment_id'];
+		$status = esc_attr($_POST['payment_status']);
+		$payment_id = esc_attr($_POST['payment_id']);
 		
 		$sql = $wpdb->prepare('UPDATE ' . $wpdb->prefix . 'bup_orders SET order_status =%s WHERE order_id=%d ;',array($status,$payment_id));
 		
@@ -2159,49 +2175,49 @@ class BookingUltraAppointment
 		
 		if(isset($_GET["keyword"]))
 		{
-			$keyword = $_GET["keyword"];		
+			$keyword = esc_attr($_GET["keyword"]);		
 		}
 		
 		if(isset($_GET["month"]))
 		{
-			$month = $_GET["month"];		
+			$month = esc_attr($_GET["month"]);		
 		}
 		
 		if(isset($_GET["day"]))
 		{
-			$day = $_GET["day"];		
+			$day = esc_attr($_GET["day"]);		
 		}
 		
 		if(isset($_GET["year"]))
 		{
-			$year = $_GET["year"];		
+			$year = esc_attr($_GET["year"]);		
 		}
 		
 		if(isset($_GET["howmany"]))
 		{
-			$howmany = $_GET["howmany"];		
+			$howmany = esc_attr($_GET["howmany"]);		
 		}
 		
 		if(isset($_GET["special_filter"]))
 		{
-			$special_filter = $_GET["special_filter"];		
+			$special_filter = esc_attr($_GET["special_filter"]);		
 		}
 		
 		if(isset($_GET["bup-staff-calendar"]))
 		{
-			$bup_staff_calendar = $_GET["bup-staff-calendar"];		
+			$bup_staff_calendar = esc_attr($_GET["bup-staff-calendar"]);		
 		}
 
 		if(isset($_GET["paged"])) // deepak
 		{
-			$bup_paged = $_GET["paged"];		
+			$bup_paged = esc_attr($_GET["paged"]);		
 		}
 		else
 		{
 			$bup_paged = 1;
 		}
 		
-		$uri= $_SERVER['REQUEST_URI'] ;
+		$uri= esc_attr($_SERVER['REQUEST_URI']) ;
 		$url = explode("&ini=",$uri);
 		
 		if(is_array($url ))
@@ -2282,31 +2298,31 @@ class BookingUltraAppointment
 			
 			if(isset($_GET["keyword"]))
 			{
-				$keyword = $_GET["keyword"];		
+				$keyword = esc_attr($_GET["keyword"]);		
 			}
 			
 			if(isset($_GET["month"]))
 			{
-				$month = $_GET["month"];		
+				$month = esc_attr($_GET["month"]);		
 			}
 			
 			if(isset($_GET["day"]))
 			{
-				$day = $_GET["day"];		
+				$day = esc_attr($_GET["day"]);		
 			}
 			
 			if(isset($_GET["year"]))
 			{
-				$year = $_GET["year"];		
+				$year = esc_attr($_GET["year"]);		
 			}
 			if(isset($_GET["special_filter"]))
 			{
-				$special_filter = $_GET["special_filter"];		
+				$special_filter = esc_attr($_GET["special_filter"]);		
 			}
 			
 			if(isset($_GET["bup-staff-calendar"]))
 			{
-				$bup_staff_calendar = $_GET["bup-staff-calendar"];		
+				$bup_staff_calendar = esc_attr($_GET["bup-staff-calendar"]);		
 			}
 	
 					

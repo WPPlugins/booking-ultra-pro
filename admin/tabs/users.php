@@ -11,12 +11,12 @@ $edit = "";
 
 if(isset($_GET["avatar"]) && $_GET["avatar"]!=''){
 	
-	$avatar = $_GET["avatar"];
+	$avatar = esc_attr($_GET["avatar"]);
 }
 
 if(isset($_GET["edit"]) && $_GET["edit"]!=''){
 	
-	$edit = $_GET["edit"];
+	$edit = esc_attr($_GET["edit"]);
 }
 
 $load_staff_id = $bookingultrapro->userpanel->get_first_staff_on_list();
@@ -24,7 +24,7 @@ $load_staff_id = $bookingultrapro->userpanel->get_first_staff_on_list();
 
 if(isset($_GET["ui"]) && $_GET["ui"]!=''){
 	
-	$load_staff_id=$_GET["ui"];
+	$load_staff_id=esc_attr($_GET["ui"]);
 }
 
 if(isset($_GET["code"]) && $_GET["code"] !='' && isset($bupcomplement->googlecalendar))
@@ -39,7 +39,7 @@ if(isset($_GET["code"]) && $_GET["code"] !='' && isset($bupcomplement->googlecal
 	if($current_staff_id!='')
 	{				
 		//google calendar.	
-		$client = $bupcomplement->googlecalendar->auth_client_with_code($_GET["code"], $current_staff_id);	
+		$client = $bupcomplement->googlecalendar->auth_client_with_code(esc_attr($_GET["code"]), $current_staff_id);	
 		$load_staff_id=$current_staff_id;
 	
 	}
@@ -83,11 +83,11 @@ if(isset($_GET["code"]) && $_GET["code"] !='' && isset($bupcomplement->googlecal
             
            <?php  
 		   
-		   $crop_image = $_POST['crop_image'];
+		   $crop_image = esc_attr($_POST['crop_image']);
 		   if( $crop_image=='crop_image') //displays image cropper
 			{
 			
-			 $image_to_crop = $_POST['image_to_crop'];
+			 $image_to_crop = esc_attr($_POST['image_to_crop']);
 			 
 			
 			 ?>

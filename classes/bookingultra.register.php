@@ -229,7 +229,7 @@ class BookingUltraUserRegister {
 	{
 		global $bookingultrapro, $bupcomplement, $bup_aweber;
 		
-		$template_id = $_POST['template_id'];		
+		$template_id = esc_attr($_POST['template_id']);		
 		$show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
 		
 		
@@ -253,12 +253,12 @@ class BookingUltraUserRegister {
 		global $bookingultrapro, $bupcomplement, $bup_aweber;
 		session_start();
 		
-		$custom_form =  $_POST['bup-custom-form-id'];
-		$filter_id =  $_POST['bup-filter-id'];
-		$template_id =  $_POST['template_id'];		
-		$full_number =  $_POST['full_number'];
-		$full_number_prefix =  $_POST['full_number_prefix'];
-		$full_number_iso =  $_POST['full_number_iso'];
+		$custom_form =  esc_attr($_POST['bup-custom-form-id']);
+		$filter_id =  esc_attr($_POST['bup-filter-id']);
+		$template_id =  esc_attr($_POST['template_id']);		
+		$full_number =  esc_attr($_POST['full_number']);
+		$full_number_prefix =  esc_attr($_POST['full_number_prefix']);
+		$full_number_iso =  esc_attr($_POST['full_number_iso']);
 		
 			
 			/* Create profile when there is no error */
@@ -270,7 +270,7 @@ class BookingUltraUserRegister {
 				if(email_exists($_POST['user_email']))
 				{
 					
-					$user_d = get_user_by( 'email', $_POST['user_email'] );
+					$user_d = get_user_by( 'email', esc_attr($_POST['user_email'] ));
 					$user_id  = $user_d->ID;
 				
 				
@@ -281,7 +281,7 @@ class BookingUltraUserRegister {
 				
 					/* We create the New user */
 					$user_pass = wp_generate_password( 12, false);
-					$user_id = wp_create_user( $sanitized_user_login, $user_pass, $_POST['user_email'] );	
+					$user_id = wp_create_user( $sanitized_user_login, $user_pass, esc_attr($_POST['user_email']) );	
 					wp_update_user( array('ID' => $user_id, 'display_name' => esc_attr($_POST['display_name'])) );
 					
 				}
@@ -301,15 +301,15 @@ class BookingUltraUserRegister {
 					$verify_key = $this->get_unique_verify_account_id();					
 					update_user_meta ($user_id, 'bup_ultra_very_key', $verify_key);	
 					
-					update_user_meta ($user_id, 'reg_telephone', $_POST['telephone']);
+					update_user_meta ($user_id, 'reg_telephone', esc_attr($_POST['telephone']));
 					update_user_meta ($user_id, 'reg_telephone_code',$full_number);
 					update_user_meta ($user_id, 'reg_telephone_prefix',$full_number_prefix);
 					update_user_meta ($user_id, 'reg_telephone_iso',$full_number_iso);
 					
 					// 20/04/2017 option that allows users to login as a staff member and checked their appointments
 					update_user_meta($user_id, 'bup_account_status', 'active');						
-					update_user_meta($user_id, 'first_name',$_POST['display_name']);
-					update_user_meta($user_id, 'last_name',$_POST['last_name']);	
+					update_user_meta($user_id, 'first_name',esc_attr($_POST['display_name']));
+					update_user_meta($user_id, 'last_name',esc_attr($_POST['last_name']));	
 					
 					
 					
@@ -395,7 +395,7 @@ class BookingUltraUserRegister {
 							
 							if ($key=='full_number' && $value=='') 
 							{
-								$value = $_POST['telephone'];
+								$value = esc_attr($_POST['telephone']);
 							}					
 							
 							$bookingultrapro->appointment->update_booking_meta($booking_id, $key, esc_attr($value));
@@ -456,7 +456,7 @@ class BookingUltraUserRegister {
 				if($bookingultrapro->get_option('registration_rules')!=1)
 				{
 					//payment Method
-					$payment_method = $_POST["bup_payment_method"];	
+					$payment_method = esc_attr($_POST["bup_payment_method"]);	
 									 
 					
 					//update status 					 
@@ -741,13 +741,13 @@ class BookingUltraUserRegister {
 		global $bookingultrapro, $bupcomplement, $bup_aweber;
 		session_start();
 		
-		$custom_form =  $_POST['bup-custom-form-id'];
-		$filter_id =  $_POST['bup-filter-id'];
-		$quantity =  $_POST['bup-purchased-qty'];
-		$template_id =  $_POST['template_id'];
-		$full_number =  $_POST['full_number'];
-		$full_number_prefix =  $_POST['full_number_prefix'];
-		$full_number_iso =  $_POST['full_number_iso'];
+		$custom_form =  esc_attr($_POST['bup-custom-form-id']);
+		$filter_id =  esc_attr($_POST['bup-filter-id']);
+		$quantity =  esc_attr($_POST['bup-purchased-qty']);
+		$template_id =  esc_attr($_POST['template_id']);
+		$full_number = esc_attr( $_POST['full_number']);
+		$full_number_prefix =  esc_attr($_POST['full_number_prefix']);
+		$full_number_iso =  esc_attr($_POST['full_number_iso']);
 		
 		
 		//echo "code: ".  $_POST['full_number'];
@@ -767,7 +767,7 @@ class BookingUltraUserRegister {
 				if(email_exists($_POST['user_email']))
 				{
 					
-					$user_d = get_user_by( 'email', $_POST['user_email'] );
+					$user_d = get_user_by( 'email', esc_attr($_POST['user_email']) );
 					$user_id  = $user_d->ID;
 				
 				
@@ -778,7 +778,7 @@ class BookingUltraUserRegister {
 				
 					/* We create the New user */
 					$user_pass = wp_generate_password( 12, false);
-					$user_id = wp_create_user( $sanitized_user_login, $user_pass, $_POST['user_email'] );	
+					$user_id = wp_create_user( $sanitized_user_login, $user_pass,esc_attr( $_POST['user_email']) );	
 					wp_update_user( array('ID' => $user_id, 'display_name' => esc_attr($_POST['display_name'])) );	
 					
 							
@@ -799,13 +799,13 @@ class BookingUltraUserRegister {
 					//set account status						
 					$verify_key = $this->get_unique_verify_account_id();					
 					update_user_meta ($user_id, 'bup_ultra_very_key', $verify_key);	
-					update_user_meta ($user_id, 'reg_telephone', $_POST['telephone']);
+					update_user_meta ($user_id, 'reg_telephone', esc_attr($_POST['telephone']));
 					update_user_meta ($user_id, 'reg_telephone_code', $full_number);
 					update_user_meta ($user_id, 'reg_telephone_prefix', $full_number_prefix);
 					update_user_meta ($user_id, 'reg_telephone_iso', $full_number_iso);						
 					
-					update_user_meta($user_id, 'first_name',$_POST['display_name']);
-					update_user_meta($user_id, 'last_name',$_POST['last_name']);	
+					update_user_meta($user_id, 'first_name',esc_attr($_POST['display_name']));
+					update_user_meta($user_id, 'last_name',esc_attr($_POST['last_name']));	
 					
 				}
 				
@@ -813,11 +813,11 @@ class BookingUltraUserRegister {
 				$transaction_key = session_id()."_".time();			
 						
 				//create reservation in reservation table					
-				$service_id = $_POST['service_id'];
-				$day_id = $_POST['bup_date'];
-				$staff_id = $_POST['staff_id'];								
-				$book_from = $_POST['book_from'];
-				$book_to = $_POST['book_to'];
+				$service_id = esc_attr($_POST['service_id']);
+				$day_id = esc_attr($_POST['bup_date']);
+				$staff_id = esc_attr($_POST['staff_id']);								
+				$book_from = esc_attr($_POST['book_from']);
+				$book_to = esc_attr($_POST['book_to']);
 				
 				
 				$service_details = $bookingultrapro->userpanel->get_staff_service_rate( $staff_id, $service_id ); 
@@ -860,7 +860,7 @@ class BookingUltraUserRegister {
 						
 						if ($key=='full_number' && $value=='') 
 						{
-							$value = $_POST['telephone'];
+							$value = esc_attr($_POST['telephone']);
 						}
 						
 						$bookingultrapro->appointment->update_booking_meta($booking_id, $key, esc_attr($value));
@@ -926,7 +926,7 @@ class BookingUltraUserRegister {
 					
 					
 					//payment Method
-					$payment_method = $_POST["bup_payment_method"];					
+					$payment_method = esc_attr($_POST["bup_payment_method"]);					
 									 
 					
 					//update status 					 

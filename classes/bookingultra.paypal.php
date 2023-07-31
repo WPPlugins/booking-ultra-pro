@@ -45,21 +45,21 @@ class BookingUltraPayment
 		$response = $this->curl_call($req);
 		
 		// Assign posted variables to local variables
-		$item_name = $_POST['item_name'];
-		$item_number = $_POST['item_number'];
-		$payment_status = $_POST['payment_status'];
-		$payment_amount = $_POST['mc_gross'];
-		$payment_currency = $_POST['mc_currency'];
-		$txn_id = $_POST['txn_id'];
-		$receiver_email = $_POST['receiver_email'];
-		$payer_email = $_POST['payer_email'];
-		$txn_type = $_POST['txn_type'];
-		$pending_reason = $_POST['pending_reason'];
-		$payment_type = $_POST['payment_type'];
-		$custom_key = $_POST['custom'];
+		$item_name = esc_attr($_POST['item_name']);
+		$item_number = esc_attr($_POST['item_number']);
+		$payment_status = esc_attr($_POST['payment_status']);
+		$payment_amount = esc_attr($_POST['mc_gross']);
+		$payment_currency = esc_attr($_POST['mc_currency']);
+		$txn_id = esc_attr($_POST['txn_id']);
+		$receiver_email = esc_attr($_POST['receiver_email']);
+		$payer_email = esc_attr($_POST['payer_email']);
+		$txn_type = esc_attr($_POST['txn_type']);
+		$pending_reason = esc_attr($_POST['pending_reason']);
+		$payment_type = esc_attr($_POST['payment_type']);
+		$custom_key = esc_attr($_POST['custom']);
 		
 		//tweak for multi purchase
-		$custom = explode("|", $_POST['custom']);
+		$custom = explode("|", esc_attr($_POST['custom']));
 		
 		$type = $custom[0];
 		$custom_key = $custom[1];	

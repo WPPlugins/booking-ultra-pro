@@ -3,7 +3,7 @@ Contributors: deetronix
 Tags: appointments, availability, availability calendar, booking, booking calendar, booking form, booking system, bookings, calendar, online booking calendar, reservation plugin, schedule, scheduling, paypal, stripe, reservations, reservation, group bookings, flexible pricing, google calendar, room bookings, time slots, shopping cart, multiple services
 Requires at least: 4.0
 Tested up to: 6.2.2
-Stable tag: 1.1.8
+Stable tag: 1.1.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,17 +21,17 @@ Check out the <a href='https://demo.bookingultrapro.com/staff-list/'>Staff List 
 Check out the <a href='https://demo.bookingultrapro.com/booking-form-with-minimal-layout/'>Minimal Booking Form Layout</a>.
 Check out the <a href='https://demo.bookingultrapro.com/booking-form-with-shopping-cart/'>Shopping Cart</a>.
 
-<a href='https://bookingultrapro.com/'>This Appointments Plugin </a> for WordPress is an inspired scheduling plugin that puts the power of booking into your clients� hands while giving yourself and your team individual accounts to manage your own services, calendars, rates, and much more. Whether your business is already booming or you�re trying to grow, this WordPress plugin can help you. With a variety of packages offered to fit your business�s needs, Booking Ultra Pro eliminates the hassle of personally scheduling clients and increases customer satisfaction by offering 24/7 online appointment booking right at their fingertips.
+<a href='https://bookingultrapro.com/'>This Appointments Plugin </a> for WordPress is an inspired scheduling plugin that puts the power of booking into your clients’ hands while giving yourself and your team individual accounts to manage your own services, calendars, rates, and much more. Whether your business is already booming or you’re trying to grow, this WordPress plugin can help you. With a variety of packages offered to fit your business’s needs, Booking Ultra Pro eliminates the hassle of personally scheduling clients and increases customer satisfaction by offering 24/7 online appointment booking right at their fingertips.
 
 This plugin helps you to manage appointments by giving your staff members their own profile and access without giving them access to your WordPress Dashboard. This simplifies the appointment process and presents a good first impression to your clients. From the Staff Backend and Profile feature, your staff is able to manage breaks, holidays, schedules, their services, appointments, rates, public profile, and even the ability to connect to Google calendar. The best part? Booking Ultra Pro is easy to use and CUSTOMIZABLE, giving your employees supervised freedom. Customize your text and color, booking form layouts, hide or add staff, manage multiple locations, and your shopping cart!
 
-In addition to the Staffing Backend and Profile, a variety of add-ons such as group booking functions, mobile payment options for clients, appointment notes, and much more are available to fit your needs. Plus, a clean, minimal theme will greet your customer�s and provide them with a functional, maintained environment to complete their bookings. They will also have the ability to use the shopping cart feature to purchase multiple services at once, making it just that much easier to increase business.
+In addition to the Staffing Backend and Profile, a variety of add-ons such as group booking functions, mobile payment options for clients, appointment notes, and much more are available to fit your needs. Plus, a clean, minimal theme will greet your customer’s and provide them with a functional, maintained environment to complete their bookings. They will also have the ability to use the shopping cart feature to purchase multiple services at once, making it just that much easier to increase business.
 
 <strong>So, what makes Booking Ultra Pro the superior WordPress plugin? </strong>
 
-Aside from a time and money saving service, Booking Ultra Pro offers you full support for any of your technical inquiries via our email service. This makes it easy for you to contact our team at any time. Plus, regular updates are offered. With customizable features and colors that are adaptable to any WordPress theme and optional add-ons for all your needs, we offer a product that can�t be beat. We strive to maintain a high level of customer satisfaction.
+Aside from a time and money saving service, Booking Ultra Pro offers you full support for any of your technical inquiries via our email service. This makes it easy for you to contact our team at any time. Plus, regular updates are offered. With customizable features and colors that are adaptable to any WordPress theme and optional add-ons for all your needs, we offer a product that can’t be beat. We strive to maintain a high level of customer satisfaction.
 
-Plus, the Booking Ultra Pro plugin can be used for any and every type of services. Are you in big business? Maybe a lawyer or stock broker, Booking Ultra Pro is for you! Oh, you�re a doctor? That�s wonderful, and Booking Ultra Pro is for you! You own a Beauty Salon and want to make booking easier for your clients? BOOKING ULTRA PRO IS FOR YOU! Our packages give everyone just what they need.
+Plus, the Booking Ultra Pro plugin can be used for any and every type of services. Are you in big business? Maybe a lawyer or stock broker, Booking Ultra Pro is for you! Oh, you’re a doctor? That’s wonderful, and Booking Ultra Pro is for you! You own a Beauty Salon and want to make booking easier for your clients? BOOKING ULTRA PRO IS FOR YOU! Our packages give everyone just what they need.
 
 Check out the <a href='https://demo.bookingultrapro.com/'>demo site</a> for more information! 
 
@@ -95,21 +95,21 @@ Instantly send customers customizable receipts and booking invoices.
 <li>French</li>
 </ul>
 
-### ??Our Plugins
+### 🌐Our Plugins
 
 If you like this plugin, consider exploring our other plugins:
 
-?? **[Quiz and Survey Master](https://wordpress.org/plugins/quiz-master-next/)** - Best WordPress Quiz Plugin to create engaging quizzes, surveys, & exams using WordPress and convert your website into a lead generating machine.
+⏱️ **[Quiz and Survey Master](https://wordpress.org/plugins/quiz-master-next/)** - Best WordPress Quiz Plugin to create engaging quizzes, surveys, & exams using WordPress and convert your website into a lead generating machine.
 
-? **[Responsive Menu](https://wordpress.org/plugins/responsive-menu/)** - Best WordPress Menu Builder Plugin to create awesome and interactive mobile & desktop menus for WordPress websites. 	
+☰ **[Responsive Menu](https://wordpress.org/plugins/responsive-menu/)** - Best WordPress Menu Builder Plugin to create awesome and interactive mobile & desktop menus for WordPress websites. 	
 
-?? **[Projectopia](https://wordpress.org/plugins/projectopia-core/)** - Project Management & Invoicing plugin for WordPress. Generate invoices, send quotes, generate leads, manage clients, provide support - all inside your WordPress website.
+📙 **[Projectopia](https://wordpress.org/plugins/projectopia-core/)** - Project Management & Invoicing plugin for WordPress. Generate invoices, send quotes, generate leads, manage clients, provide support - all inside your WordPress website.
 
-? **[InstaWP](https://instawp.io/)** - Launch a quick WordPress site with this sandbox service. Create New WordPress instance within a second. 
+⚡ **[InstaWP](https://instawp.io/)** - Launch a quick WordPress site with this sandbox service. Create New WordPress instance within a second. 
 
-?? **[Hide My WP](https://hidemywp.net/)** - Hide your WordPress from bots, attackers & spammers. Hides all the known URLs, paths, plugins, themes which can reveal that you are using WP, also comes with an in-built firewall & trust network. 
+🔒 **[Hide My WP](https://hidemywp.net/)** - Hide your WordPress from bots, attackers & spammers. Hides all the known URLs, paths, plugins, themes which can reveal that you are using WP, also comes with an in-built firewall & trust network. 
 
-<p>Ownership of this plugin has changed from <a href="profiles.wordpress.org/usersultra">UsersUltra</a> to <a href="https://profiles.wordpress.org/expresstech">ExpressTech</a> on 15th Nov 2021</p>
+<p>Ownership of this plugin has changed from <a href="profiles.wordpress.org/usersultra">UsersUltra</a> to <a href="https://profiles.wordpress.org/deetronix">deetronix</a> on 01 Jun 2023</p>
 
 == Installation ==
 
@@ -130,7 +130,7 @@ Yes, check this link <a href='https://bookingultrapro.com/booking-ultra-screensh
 
 Yes, https://bookingultrapro.com/contact.php
 
-= Why I�m not Getting Emails from Your WordPress Site? =
+= Why I’m not Getting Emails from Your WordPress Site? =
 
 Please check this link http://doc.bookingultrapro.com/wordpress-is-not-sending-emails-issue/
 
@@ -169,12 +169,17 @@ Initial release.
 
 
 == Changelog ==
-= 1.1.8 (14-07-2023) =
-* fix - rolled back the changes made in previous version , vulnerabilities patch impaired appointment booking from front end 
+= 1.1.9 (31-07-2023) =
+* Fix - CSRF, Broken Access Control and XSS  vulnerabilities Patched.  
 
-= 1.1.7 (11-07-2023) =
-* Fix - CSRF vulnerabilities Patched.  
-* Improvement - client email ID and Phone number dispalyed in event calendar.= 1.1.6 (06-07-2023) =
+1.1.8 (14-07-2023)
+* Fix – rolled back the changes made in previous version , vulnerabilities patch impaired appointment booking from front end
+
+1.1.7 (11-07-2023)
+* Fix – CSRF vulnerabilities Patched.
+* Improvement – client email ID and Phone number dispalyed in event calendar.
+
+= 1.1.6 (06-07-2023) =
 * Improvement - Code modified to handle and display larger appointment and payment records 
 * Tested up to: 6.2.2
  

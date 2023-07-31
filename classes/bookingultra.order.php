@@ -456,31 +456,31 @@ class BookingUltraOrder
 		
 		if(isset($_GET["keyword"]))
 		{
-			$keyword = $_GET["keyword"];		
+			$keyword = esc_attr($_GET["keyword"]);		
 		}
 		
 		if(isset($_GET["month"]) && $_GET["month"] != 0 )
 		{
-			$month = $_GET["month"];		
+			$month = esc_attr($_GET["month"]);		
 		}
 		
 		if(isset($_GET["day"]) && $_GET["day"] != 0)
 		{
-			$day = $_GET["day"];		
+			$day =esc_attr( $_GET["day"]);		
 		}
 		
 		if(isset($_GET["year"]) && $_GET["year"] != 0 )
 		{
-			$year = $_GET["year"];		
+			$year = esc_attr($_GET["year"]);		
 		}
 		
 		if(isset($_GET["howmany"]) && $_GET["howmany"] != 0)
 		{
-			$howmany = $_GET["howmany"];		
+			$howmany = esc_attr($_GET["howmany"]);		
 		}
 		if(isset($_GET["paged"])) // deepak
 		{
-			$bup_paged = $_GET["paged"];		
+			$bup_paged = esc_attr($_GET["paged"]);		
 		}
 		else
 		{
@@ -488,7 +488,7 @@ class BookingUltraOrder
 		}
 		
 				
-		$uri= $_SERVER['REQUEST_URI'] ;
+		$uri= esc_attr($_SERVER['REQUEST_URI']) ;
 		$url = explode("&ini=",$uri);
 		
 		if(is_array($url ))
@@ -556,22 +556,22 @@ class BookingUltraOrder
 			
 			if(isset($_GET["keyword"]))
 			{
-				$keyword = $_GET["keyword"];		
+				$keyword = esc_attr($_GET["keyword"]);		
 			}
 			
 			if(isset($_GET["month"]) && $_GET["month"] != 0 )
 			{
-				$month = $_GET["month"];		
+				$month = esc_attr($_GET["month"]);		
 			}
 			
 			if(isset($_GET["day"]) && $_GET["day"] != 0)
 			{
-				$day = $_GET["day"];		
+				$day =esc_attr( $_GET["day"]);		
 			}
 			
 			if(isset($_GET["year"]) && $_GET["year"] != 0 )
 			{
-				$year = $_GET["year"];		
+				$year =esc_attr( $_GET["year"]);		
 			}
 			
 			//get total				

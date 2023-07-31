@@ -22,7 +22,7 @@ if(isset($_GET["howmany"]))
 {
   if($nonce_check==false)
     exit;
-	$howmany = $_GET["howmany"];		
+	$howmany = esc_attr($_GET["howmany"]);		
 }else
 $howmany=10;
 
@@ -30,24 +30,24 @@ if(isset($_GET["month"]))
 {
   if($nonce_check==false)
     exit;
-	$month = $_GET["month"];		
+	$month = esc_attr($_GET["month"]);		
 }
 
 if(isset($_GET["day"]))
 {
   if($nonce_check==false)
     exit;
-	$day = $_GET["day"];		
+	$day = esc_attr($_GET["day"]);		
 }
 
 if(isset($_GET["year"]))
 {
   if($nonce_check==false)
     exit;
-	$year = $_GET["year"];		
+	$year = esc_attr($_GET["year"]);		
 }
 		
-$paged = (!empty($_GET['paged'])) ? $_GET['paged'] : 1;	 // added by deepak
+$paged = (!empty($_GET['paged'])) ? esc_attr($_GET['paged']) : 1;	 // added by deepak
 
 ?>
    <h1><?php _e('Payments','booking-ultra-pro'); ?></h1>

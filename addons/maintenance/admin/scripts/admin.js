@@ -7,7 +7,7 @@ jQuery(document).ready(function($) {
 		jQuery.ajax({
 						type: 'POST',
 						url: ajaxurl,
-						data: {"action": "bup_clean_appo_without_service"						 },
+						data: {"action": "bup_clean_appo_without_service", _ajax_nonce: bup_admin_v98.nonce, },
 						
 						success: function(data){
 							
@@ -25,7 +25,7 @@ jQuery(document).ready(function($) {
 		jQuery.ajax({
 						type: 'POST',
 						url: ajaxurl,
-						data: {"action": "bup_clean_appo_without_staff" },
+						data: {"action": "bup_clean_appo_without_staff",_ajax_nonce: bup_admin_v98.nonce, },
 						
 						success: function(data){
 							

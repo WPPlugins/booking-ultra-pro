@@ -295,7 +295,8 @@ class BookingUltraPro
 	
 	public function hide_proversion_message () 
 	{
-		$message= $_POST['message_id'];		
+		check_ajax_referer('ajax-new_appointment' );
+		$message= esc_attr($_POST['message_id']);		
 		update_option('bup_pro_improvement_'.$message,1);
 		die();
 		
@@ -1553,7 +1554,7 @@ class BookingUltraPro
 
 		if(isset($_GET["bup-custom-form-id"]))
 		{ 
-			$custom_form=$_GET["bup-custom-form-id"];
+			$custom_form=esc_attr($_GET["bup-custom-form-id"]);
 		}
 		
 		/* Get end of array */			
@@ -2640,7 +2641,7 @@ class BookingUltraPro
 				
 		if (isset($_POST['bup-register-form'])) {
 			if (isset($_POST[$meta]) ) {
-				return $_POST[$meta];
+				return esc_attr($_POST[$meta]);
 			}
 		} else {
 			if (strstr($meta, 'country')) {

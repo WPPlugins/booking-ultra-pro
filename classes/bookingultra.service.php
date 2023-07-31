@@ -253,6 +253,7 @@ class BookingUltraService
 	
 	public function get_ajax_admin_categories()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		$html = $this->get_admin_categories();	
 		echo $html ;		
 		die();		
@@ -261,10 +262,11 @@ class BookingUltraService
 	
 	public function get_ajax_admin_services()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		
 		if(isset($_POST['cate_id']))
 		{
-			$cate_id = $_POST['cate_id'];
+			$cate_id = esc_attr($_POST['cate_id']);
 		
 		}else{
 			
@@ -288,7 +290,7 @@ class BookingUltraService
 		
 		$response = array();
 		
-		$bup_date = $_POST['date_to_book'];
+		$bup_date = esc_attr($_POST['date_to_book']);
 		
 		
 		$service = $this->get_one_service($service_id);
@@ -337,7 +339,7 @@ class BookingUltraService
 		$response = array();
 		$order_data = array();	
 		
-		$template_id = $_POST['template_id'];			
+		$template_id = esc_attr($_POST['template_id']);			
 		$order_data = array(
 						 'template_id' => $template_id); 
 		
@@ -378,18 +380,18 @@ class BookingUltraService
 		
 		$response = array();
 		
-		$bup_date = $_POST['date_to_book'];
-		$service_and_staff_id = $_POST['service_and_staff_id'];
-		$time_slot = $_POST['time_slot'];
-		$form_id = $_POST['form_id'];
-		$location_id = $_POST['location_id'];
+		$bup_date = esc_attr($_POST['date_to_book']);
+		$service_and_staff_id = esc_attr($_POST['service_and_staff_id']);
+		$time_slot = esc_attr($_POST['time_slot']);
+		$form_id = esc_attr($_POST['form_id']);
+		$location_id = esc_attr($_POST['location_id']);
 		
-		$field_legends = $_POST['field_legends'];
-		$placeholders = $_POST['placeholders'];
-		$template_id = $_POST['template_id'];
+		$field_legends = esc_attr($_POST['field_legends']);
+		$placeholders = esc_attr($_POST['placeholders']);
+		$template_id = esc_attr($_POST['template_id']);
 		
-		$max_capacity = $_POST['max_capacity'];
-		$max_available = $_POST['max_available'];
+		$max_capacity = esc_attr($_POST['max_capacity']);
+		$max_available = esc_attr($_POST['max_available']);
 				
 		
 		$arr_ser = explode("-", $service_and_staff_id);			
@@ -485,7 +487,7 @@ class BookingUltraService
 		$CURRENT_CART = stripslashes($CURRENT_CART);
 		$CURRENT_CART = json_decode($CURRENT_CART, true);
 		
-		$item = $_POST['cart_item'];		
+		$item = esc_attr($_POST['cart_item']);		
 		unset($CURRENT_CART[$item]);
 		
 		
@@ -503,7 +505,7 @@ class BookingUltraService
 		
 		global  $bookingultrapro;
 		
-		$template_id = $_POST["template_id"];
+		$template_id = esc_attr($_POST["template_id"]);
 		
 		$html ='';				
 		$html .= $this->bup_get_shopping_cart($template_id);		
@@ -521,7 +523,7 @@ class BookingUltraService
 		$date_format =  $bookingultrapro->get_int_date_format();
 		$time_format =  $bookingultrapro->service->get_time_format();
 		
-		if($template_id==NULL){$template_id=$_POST["template_id"];}
+		if($template_id==NULL){$template_id=esc_attr($_POST["template_id"]);}
 
 		
 		$html ='';
@@ -668,7 +670,7 @@ class BookingUltraService
 		$date_format =  $bookingultrapro->get_int_date_format();
 		$time_format =  $bookingultrapro->service->get_time_format();
 		
-		if($template_id==NULL){$template_id=$_POST["template_id"];}
+		if($template_id==NULL){$template_id=esc_attr($_POST["template_id"]);}
 
 		
 		$html ='';
@@ -884,9 +886,9 @@ class BookingUltraService
 		$currency_symbol =  $bookingultrapro->get_option('paid_membership_symbol');
 		
 			
-		$b_qty = $_POST['b_qty'];
-		$service_id = $_POST['service_id'];
-		$staff_id = $_POST['staff_id'];
+		$b_qty = esc_attr($_POST['b_qty']);
+		$service_id = esc_attr($_POST['service_id']);
+		$staff_id = esc_attr($_POST['staff_id']);
 		
 		if($b_qty==''){$b_qty=1;}
 		
@@ -961,7 +963,7 @@ class BookingUltraService
 		global  $bookingultrapro;
 		
 			
-		$order_key = $_POST['order_key'];
+		$order_key = esc_attr($_POST['order_key']);
 		
 		$html ='';
 		$message ='';	
@@ -1003,6 +1005,7 @@ class BookingUltraService
 	public function ubp_check_adm_availability_admin()
 	{
 		
+		check_ajax_referer('ajax-new_appointment' );
 		global  $bookingultrapro;
 		
 		$business_hours = get_option('bup_business_hours');
@@ -1016,9 +1019,9 @@ class BookingUltraService
 		
 		
 		$time_slots = array();		
-		$b_category = $_POST['b_category'];			
-		$b_staff = $_POST['b_staff'];
-		$b_date = $_POST['b_date'];	
+		$b_category = esc_attr($_POST['b_category']);			
+		$b_staff = esc_attr($_POST['b_staff']);
+		$b_date = esc_attr($_POST['b_date']);	
 		
 		
 				
@@ -1309,7 +1312,7 @@ class BookingUltraService
 	//function used for the admin
 	public function ubp_check_adm_availability()
 	{
-		
+		check_ajax_referer('ajax-new_appointment' );
 		global  $bookingultrapro,$bupcomplement;
 		
 		$business_hours = get_option('bup_business_hours');
@@ -1323,9 +1326,9 @@ class BookingUltraService
 		$allow_bookings_outside_b_hours=  $bookingultrapro->get_option('allow_bookings_outsite_business_hours');
 		
 		$time_slots = array();		
-		$b_category = $_POST['b_category'];
-		$b_staff = $_POST['b_staff'];		
-		$b_date = $_POST['b_date'];
+		$b_category = esc_attr($_POST['b_category']);
+		$b_staff = esc_attr($_POST['b_staff']);		
+		$b_date = esc_attr($_POST['b_date']);
 	
 		
 		$date_format = $this->get_date_format_conversion();	
@@ -1353,6 +1356,7 @@ class BookingUltraService
 		// Schedule.
         $items_schedule = $bookingultrapro->userpanel->get_working_hours($staff_id);
 		
+
 		//staff member		
 		$staff_member = $bookingultrapro->userpanel->get_staff_member($staff_id);			
 		
@@ -1388,7 +1392,6 @@ class BookingUltraService
 				 $cdiv++;
 				 
 				 $day_num_of_week = date('N', strtotime($date_from));	
-				 
 				 //is the staff member working on this day?			 
 				  if(isset($items_schedule[$day_num_of_week]))
 				  {					   
@@ -1562,7 +1565,7 @@ class BookingUltraService
 				  
 				  } //end if working			  
 				  
-				 
+
 				 //increase date
 				 $date_from = date ("Y-m-d", strtotime("+1 day", strtotime($date_from))); 			 
 				 
@@ -1666,12 +1669,12 @@ class BookingUltraService
 		$response = array();
 		
 		$time_slots = array();		
-		$b_category = $_POST['b_category'];
-		$b_date = $_POST['b_date'];		
-		$b_staff = $_POST['b_staff'];
-		$b_location = $_POST['b_location'];
-		$template_id = $_POST['template_id'];
-		$visitor_offset_time = $_POST['visitor_offset_time'];
+		$b_category = esc_attr($_POST['b_category']);
+		$b_date = esc_attr($_POST['b_date']);		
+		$b_staff = esc_attr($_POST['b_staff']);
+		$b_location = esc_attr($_POST['b_location']);
+		$template_id = esc_attr($_POST['template_id']);
+		$visitor_offset_time = esc_attr($_POST['visitor_offset_time']);
 		
 		$date_format = $this->get_date_format_conversion();	
 		$date_f = DateTime::createFromFormat($date_format, $b_date);
@@ -2160,11 +2163,11 @@ class BookingUltraService
 		$response = array();
 		
 		$time_slots = array();		
-		$b_category = $_POST['b_category'];
-		$b_date = $_POST['b_date'];		
-		$b_staff = $_POST['b_staff'];
-		$b_location = $_POST['b_location'];
-		$template_id = $_POST['template_id'];
+		$b_category = esc_attr($_POST['b_category']);
+		$b_date = esc_attr($_POST['b_date']);		
+		$b_staff = esc_attr($_POST['b_staff']);
+		$b_location = esc_attr($_POST['b_location']);
+		$template_id = esc_attr($_POST['template_id']);
 		
 		$date_format = $this->get_date_format_conversion();	
 		$date_f = DateTime::createFromFormat($date_format, $b_date);
@@ -2463,10 +2466,10 @@ class BookingUltraService
 	
 	function delete_category()
 	{
-		
+		check_ajax_referer('ajax-new_appointment' );
 		global  $wpdb, $bookingultrapro;
 		
-		$category = $_POST['cate_id'];
+		$category = esc_attr($_POST['cate_id']);
 						
 		$sql ="DELETE FROM " . $wpdb->prefix . "bup_categories WHERE cate_id=%d ;";			
 		$sql = $wpdb->prepare($sql,array($category));	
@@ -2477,10 +2480,10 @@ class BookingUltraService
 	
 	function delete_service()
 	{
-		
+		check_ajax_referer('ajax-new_appointment' );
 		global  $wpdb, $bookingultrapro;
 		
-		$service = $_POST['service_id'];						
+		$service = esc_attr($_POST['service_id']);						
 		$sql ="DELETE FROM " . $wpdb->prefix . "bup_services WHERE service_id=%d ;";			
 		$sql = $wpdb->prepare($sql,array($service));	
 		$rows = $wpdb->get_results($sql);
@@ -2705,7 +2708,7 @@ class BookingUltraService
 	
 	//returns an array with time slots for this user
 	public function get_time_slot_public_for_staff($day,  $staff_id, $service_id, $time_format)
-	{
+	{ 
 		global  $bookingultrapro;
 		
 		$time_slots = array();
@@ -2816,24 +2819,25 @@ class BookingUltraService
 	
 	public function update_staff_business_hours()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;
 		
-		$staff_id = $_POST['staff_id'];		
+		$staff_id = esc_attr($_POST['staff_id']);		
 		
-		$bup_mon_from = $_POST['bup_mon_from'];
-		$bup_mon_to = $_POST['bup_mon_to'];		
-		$bup_tue_from = $_POST['bup_tue_from'];
-		$bup_tue_to = $_POST['bup_tue_to'];		
-		$bup_wed_from = $_POST['bup_wed_from'];
-		$bup_wed_to = $_POST['bup_wed_to'];		
-		$bup_thu_from = $_POST['bup_thu_from'];
-		$bup_thu_to = $_POST['bup_thu_to'];
-		$bup_fri_from = $_POST['bup_fri_from'];
-		$bup_fri_to = $_POST['bup_fri_to'];		
-		$bup_sat_from = $_POST['bup_sat_from'];
-		$bup_sat_to = $_POST['bup_sat_to'];		
-		$bup_sun_from = $_POST['bup_sun_from'];
-		$bup_sun_to = $_POST['bup_sun_to'];
+		$bup_mon_from = esc_attr($_POST['bup_mon_from']);
+		$bup_mon_to = esc_attr($_POST['bup_mon_to']);		
+		$bup_tue_from = esc_attr($_POST['bup_tue_from']);
+		$bup_tue_to = esc_attr($_POST['bup_tue_to']);		
+		$bup_wed_from = esc_attr($_POST['bup_wed_from']);
+		$bup_wed_to = esc_attr($_POST['bup_wed_to']);		
+		$bup_thu_from = esc_attr($_POST['bup_thu_from']);
+		$bup_thu_to = esc_attr($_POST['bup_thu_to']);
+		$bup_fri_from = esc_attr($_POST['bup_fri_from']);
+		$bup_fri_to = esc_attr($_POST['bup_fri_to']);		
+		$bup_sat_from = esc_attr($_POST['bup_sat_from']);
+		$bup_sat_to = esc_attr($_POST['bup_sat_to']);		
+		$bup_sun_from = esc_attr($_POST['bup_sun_from']);
+		$bup_sun_to = esc_attr($_POST['bup_sun_to']);
 		
 		$business_hours = array();
 		
@@ -2939,22 +2943,23 @@ class BookingUltraService
 	
 	public function ubp_update_global_business_hours()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;
 		
-		$bup_mon_from = $_POST['bup_mon_from'];
-		$bup_mon_to = $_POST['bup_mon_to'];		
-		$bup_tue_from = $_POST['bup_tue_from'];
-		$bup_tue_to = $_POST['bup_tue_to'];		
-		$bup_wed_from = $_POST['bup_wed_from'];
-		$bup_wed_to = $_POST['bup_wed_to'];		
-		$bup_thu_from = $_POST['bup_thu_from'];
-		$bup_thu_to = $_POST['bup_thu_to'];
-		$bup_fri_from = $_POST['bup_fri_from'];
-		$bup_fri_to = $_POST['bup_fri_to'];		
-		$bup_sat_from = $_POST['bup_sat_from'];
-		$bup_sat_to = $_POST['bup_sat_to'];		
-		$bup_sun_from = $_POST['bup_sun_from'];
-		$bup_sun_to = $_POST['bup_sun_to'];
+		$bup_mon_from = esc_attr($_POST['bup_mon_from']);
+		$bup_mon_to = esc_attr($_POST['bup_mon_to']);		
+		$bup_tue_from = esc_attr($_POST['bup_tue_from']);
+		$bup_tue_to = esc_attr($_POST['bup_tue_to']);		
+		$bup_wed_from = esc_attr($_POST['bup_wed_from']);
+		$bup_wed_to = esc_attr($_POST['bup_wed_to']);		
+		$bup_thu_from = esc_attr($_POST['bup_thu_from']);
+		$bup_thu_to = esc_attr($_POST['bup_thu_to']);
+		$bup_fri_from = esc_attr($_POST['bup_fri_from']);
+		$bup_fri_to = esc_attr($_POST['bup_fri_to']);		
+		$bup_sat_from = esc_attr($_POST['bup_sat_from']);
+		$bup_sat_to = esc_attr($_POST['bup_sat_to']);		
+		$bup_sun_from = esc_attr($_POST['bup_sun_from']);
+		$bup_sun_to = esc_attr($_POST['bup_sun_to']);
 		
 		$business_hours = array();
 		
@@ -2977,25 +2982,26 @@ class BookingUltraService
 	
 	public function ubp_update_service()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;
 		
-		$service_id = $_POST['service_id'];
-		$service_title = $_POST['service_title'];
-		$service_duration = $_POST['service_duration'];
-		$service_price = $_POST['service_price'];
-		$service_price_2 = $_POST['service_price_2'];		
-		$service_capacity = $_POST['service_capacity'];
-		$service_category = $_POST['service_category'];
-		$service_color = $_POST['service_color'];
-		$service_font_color = $_POST['service_font_color'];
+		$service_id = esc_attr($_POST['service_id']);
+		$service_title = esc_attr($_POST['service_title']);
+		$service_duration = esc_attr($_POST['service_duration']);
+		$service_price = esc_attr($_POST['service_price']);
+		$service_price_2 = esc_attr($_POST['service_price_2']);		
+		$service_capacity = esc_attr($_POST['service_capacity']);
+		$service_category = esc_attr($_POST['service_category']);
+		$service_color = esc_attr($_POST['service_color']);
+		$service_font_color = esc_attr($_POST['service_font_color']);
 		
-		$service_padding_before = $_POST['service_padding_before'];
-		$service_padding_after = $_POST['service_padding_after'];
+		$service_padding_before = esc_attr($_POST['service_padding_before']);
+		$service_padding_after = esc_attr($_POST['service_padding_after']);
 		
-		$service_groups = $_POST['service_groups'];		
-		$service_calculation = $_POST['service_calculation'];
-		$service_pending_color = $_POST['service_pending_color'];
-		$service_pending_font_color = $_POST['service_pending_font_color'];
+		$service_groups = esc_attr($_POST['service_groups']);		
+		$service_calculation = esc_attr($_POST['service_calculation']);
+		$service_pending_color = esc_attr($_POST['service_pending_color']);
+		$service_pending_font_color = esc_attr($_POST['service_pending_font_color']);
 		
 		if($service_calculation==''){$service_calculation=1;}			
 		if($service_groups==''){$service_groups=0;}		
@@ -3062,6 +3068,7 @@ class BookingUltraService
 	
 	public function ubp_get_service()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro, $bupcomplement;
 		
 		$service_id = '';
@@ -3069,12 +3076,12 @@ class BookingUltraService
 		
 		if(isset($_POST['service_id'])){
 			
-			$service_id = $_POST['service_id'];	
+			$service_id = esc_attr($_POST['service_id']);	
 		}
 		
 		if(isset($_POST['category_id'])){
 			
-			$category_id = $_POST['category_id'];	
+			$category_id = esc_attr($_POST['category_id']);	
 		}
 		
 		if($service_id!='') //we are editing
@@ -3234,13 +3241,13 @@ class BookingUltraService
 	
 	public function add_category_confirm()
 	{
-		
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;	
 		
 		$html='';	
 		
-		$category_id = $_POST['category_id'];
-		$category_name = $_POST['category_title'];
+		$category_id = esc_attr($_POST['category_id']);
+		$category_name = esc_attr($_POST['category_title']);
 		
 		if($category_id=='')		
 		{
@@ -3271,14 +3278,14 @@ class BookingUltraService
 	
 	public function get_category_add_form()
 	{		
-		
+		check_ajax_referer('ajax-new_appointment' );
 		$html = '';		
 		
 		$category_id = '';
 		
 		if(isset($_POST['category_id']))
 		{
-			$category_id = $_POST['category_id'];
+			$category_id = esc_attr($_POST['category_id']);
 			
 		}
 		
@@ -3302,10 +3309,10 @@ class BookingUltraService
 	
 	public function client_get_add_form()
 	{		
-		
+		check_ajax_referer('ajax-new_appointment' );
 		$html = '';		
 		
-		$client_id = $_POST['client_id'];		
+		$client_id = esc_attr($_POST['client_id']);		
 		$category_name = '';		
 				
 		if($client_id!='')		
@@ -3380,6 +3387,7 @@ class BookingUltraService
 	//returns the business hours drop down
 	public function get_business_hours_global_settings()
 	{
+
 		$this->mBusinessHours = get_option('bup_business_hours');
 		$html = '';
 		$html .=' <table width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -3824,9 +3832,10 @@ class BookingUltraService
 	
 	public function get_service_pricing ()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;
 		
-		$service_id = $_POST["service_id"];
+		$service_id = esc_attr($_POST["service_id"]);
 		
 		$value= '';
 		$html = '';
@@ -3888,8 +3897,9 @@ class BookingUltraService
 	
 	public function update_group_pricing_table()
 	{
-		$service_id = $_POST['service_id']	;		
-		$pricing_list = $_POST["pricing_list"]; 	
+		check_ajax_referer('ajax-new_appointment' );
+		$service_id = esc_attr($_POST['service_id'])	;		
+		$pricing_list = esc_attr($_POST["pricing_list"]); 	
 		
 		if($service_id!='')
 		{
@@ -3970,7 +3980,7 @@ class BookingUltraService
 		
 		$html = array();
 		
-		$category_id = $_POST['b_category'];		
+		$category_id = esc_attr($_POST['b_category']);		
 		
 		$sql = ' SELECT serv.*,user.*  FROM ' . $wpdb->users . '  user ' ;		
 		$sql .= "RIGHT JOIN ".$wpdb->prefix ."bup_service_rates serv ON (serv.rate_service_id = '".$service_id.
@@ -4000,6 +4010,7 @@ class BookingUltraService
 	
 	function get_cate_dw_admin_ajax()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global  $bookingultrapro, $wpdb;
 		
 		$html = '';
@@ -4013,13 +4024,13 @@ class BookingUltraService
 		$appointment_id = '';
 		if(isset($_POST['b_category']))
 		{
-			$category_id = $_POST['b_category'];
+			$category_id = esc_attr($_POST['b_category']);
 			
 		}
 		
 		if(isset($_POST['appointment_id']))
 		{
-			$appointment_id = $_POST['appointment_id'];	
+			$appointment_id = esc_attr($_POST['appointment_id']);	
 			
 		}
 		
@@ -4090,7 +4101,7 @@ class BookingUltraService
 		$display_price = $bookingultrapro->get_option('price_on_staff_list_front');
 		$price_label = '';
 		
-		$filter_id = $_POST['filter_id'];
+		$filter_id = esc_attr($_POST['filter_id']);
 		
 		if($template_id!='')
 		{
@@ -4210,9 +4221,9 @@ class BookingUltraService
 		$display_price = $bookingultrapro->get_option('price_on_staff_list_front');
 		$price_label = '';
 		
-		$category_id = $_POST['b_category'];
-		$filter_id = $_POST['filter_id'];
-		$template_id = $_POST['template_id'];
+		$category_id = esc_attr($_POST['b_category']);
+		$filter_id = esc_attr($_POST['filter_id']);
+		$template_id = esc_attr($_POST['template_id']);
 		
 		if($template_id!='')
 		{

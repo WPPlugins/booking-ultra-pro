@@ -123,9 +123,9 @@ if(!function_exists('get_value'))
             if(isset($_GET[$key]) && not_null($_GET[$key]))
             {
                 if(!is_array($_GET[$key]))
-                    return trim($_GET[$key]);
+                    return trim(esc_attr($_GET[$key]));
                 else
-                    return $_GET[$key];
+                    return esc_attr($_GET[$key]);
             }
     
             else
@@ -160,7 +160,7 @@ if(!function_exists('post_value'))
                 if(!is_array($_POST[$key]))
                     return trim($_POST[$key]);
                 else
-                    return $_POST[$key];
+                    return esc_attr($_POST[$key]);
             }
             else
                 return '';

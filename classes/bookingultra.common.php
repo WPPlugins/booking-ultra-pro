@@ -102,7 +102,7 @@ class BookingUltraCommon
 	
 		// add setting field
     function create_plugin_setting($type, $id, $label, $pairs, $help, $inline_help = '', $extra=null) {
-		
+
 		global  $bookingultrapro;
 		$qtip_style = '';
 
@@ -114,6 +114,7 @@ class BookingUltraCommon
 
         $value = '';
         $value = $this->get_value($id);
+
 
         switch ($type) {
 

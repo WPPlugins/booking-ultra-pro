@@ -2,6 +2,8 @@
 <input type="hidden" name="update_settings" />
 
 <?php
+wp_nonce_field( 'bup_setting_page' );
+
 global $bookingultrapro, $bupcomplement;
 
  
@@ -43,6 +45,8 @@ global $bookingultrapro, $bupcomplement;
 <?php
 
 $active_feature = false;
+
+
 
 if($active_feature){
 $this->create_plugin_setting(
@@ -689,7 +693,6 @@ $this->create_plugin_setting(
 <div class="bup-sect  bup-welcome-panel">
   <h3><?php _e('Business Hours','booking-ultra-pro'); ?></h3>  
   <p><?php _e('.','booking-ultra-pro'); ?></p>
-   
    <?php echo $bookingultrapro->service->get_business_hours_global_settings();?>
   
   <p class="submit">

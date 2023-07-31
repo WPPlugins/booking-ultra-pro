@@ -37,7 +37,6 @@ class BookingUltraMaintenance {
 	}
 	
 	function get_without_service(){
-		
 		global $wpdb, $bookingultrapro;		
 		
 		$sql =  'SELECT  appo.* FROM ' . $wpdb->prefix . 'bup_bookings appo  ' ;				
@@ -54,7 +53,6 @@ class BookingUltraMaintenance {
 	}
 	
 	function get_without_user(){
-		
 		global $wpdb, $bookingultrapro;		
 		
 		$sql =  'SELECT  appo.* FROM ' . $wpdb->prefix . 'bup_bookings appo  ' ;				
@@ -73,6 +71,7 @@ class BookingUltraMaintenance {
 	
 	function bup_clean_appo_without_staff(){
 		
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;		
 		
 		$sql =  'DELETE FROM ' . $wpdb->prefix . 'bup_bookings   ' ;				
@@ -89,7 +88,7 @@ class BookingUltraMaintenance {
 	}
 	
 	function bup_clean_appo_without_service(){
-		
+		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;		
 		
 		$sql =  'DELETE FROM ' . $wpdb->prefix . 'bup_bookings   ' ;				
@@ -183,7 +182,7 @@ class BookingUltraMaintenance {
 			$tabs = $this->tabs;
 			$links = array();
 			if ( isset ( $_GET['tab'] ) ) {
-				$current = $_GET['tab'];
+				$current = esc_attr($_GET['tab']);
 			} else {
 				$current = $this->default_tab;
 			}
@@ -202,7 +201,7 @@ class BookingUltraMaintenance {
 		$screen = get_current_screen();
 		if( strstr($screen->id, $this->subslug ) ) {
 			if ( isset ( $_GET['tab'] ) ) {
-				$tab = $_GET['tab'];
+				$tab = esc_attr($_GET['tab']);
 			} else {
 				$tab = $this->default_tab;
 			}
@@ -213,7 +212,6 @@ class BookingUltraMaintenance {
 	
 	
 	function admin_page() {
-		
 		
 		global $bookingultrapro, $bupcomplement;
 		

@@ -298,7 +298,7 @@ $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointment
                 <div class="bup-calendar-staff-bar-filter">
                 
                                 
-                       <?php echo $bookingultrapro->userpanel->get_staff_list_calendar_bar();?> 
+                       <?php //echo $bookingultrapro->userpanel->get_staff_list_calendar_bar();?> 
                 </div>  
             
             <?php }?>    

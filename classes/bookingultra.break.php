@@ -42,13 +42,14 @@ class BookingUltraBreak
 	
 	public function break_add_confirm()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global  $bookingultrapro , $wpdb;
 		
-		$staff_id = $_POST['staff_id'];
-		$day_id = $_POST['day_id'];
+		$staff_id = esc_attr($_POST['staff_id']);
+		$day_id = esc_attr($_POST['day_id']);
 		
-		$from = $_POST['from'].':00';
-		$to = $_POST['to'].':00';
+		$from = esc_attr($_POST['from']).':00';
+		$to = esc_attr($_POST['to']).':00';
 				
 		$html = '';		
 
@@ -86,12 +87,13 @@ class BookingUltraBreak
 	
 	public function get_break_add_frm($staff_id = null, $day_id = null )
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global  $bookingultrapro;
 		
-		$staff_id = $_POST['staff_id'];
+		$staff_id = esc_attr($_POST['staff_id']);
 		
 		
-		$day_id = $_POST['day_id'];
+		$day_id = esc_attr($_POST['day_id']);
 		
 		
 		$html = '<div class="bup-add-break-cont">';
@@ -279,10 +281,11 @@ class BookingUltraBreak
 	
 	public function delete_break()
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global  $bookingultrapro , $wpdb;
 		
-		$staff_id = $_POST['staff_id'];
-		$break_id = $_POST['break_id'];
+		$staff_id = esc_attr($_POST['staff_id']);
+		$break_id = esc_attr($_POST['break_id']);
 		
 		$sql = $wpdb->prepare('DELETE FROM ' . $wpdb->prefix . 'bup_staff_availability_breaks  WHERE break_staff_id=%d AND break_id = %d ;',array($staff_id,$break_id));
 		
@@ -293,16 +296,17 @@ class BookingUltraBreak
 	
 	public function get_current_staff_breaks($staff_id = null, $day_id = null)
 	{
+		check_ajax_referer('ajax-new_appointment' );
 		global  $bookingultrapro , $wpdb;
 		
-		$action = $_POST['action'];
+		$action = esc_attr($_POST['action']);
 		
 		$time_format = $bookingultrapro->service->get_time_format();
 		
 		if($action=='bup_get_current_staff_breaks')
 		{	
-			$staff_id = $_POST['staff_id'];
-			$day_id = $_POST['day_id'];
+			$staff_id = esc_attr($_POST['staff_id']);
+			$day_id = esc_attr($_POST['day_id']);
 		
 		}		
 						
