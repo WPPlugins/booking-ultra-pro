@@ -145,7 +145,7 @@ $qtip_classes = 'qtip-light ';
 		<th scope="row"><label for="uultra_name"><?php _e('Label','booking-ultra-pro'); ?> </label>
 		</th>
 		<td><input name="uultra_name" type="text" id="uultra_name"
-			value="<?php if (isset($_POST['uultra_name']) && isset($this->errors) && count($this->errors)>0) echo $_POST['uultra_name']; ?>"
+			value="<?php if (isset($_POST['uultra_name']) && isset($this->errors) && count($this->errors)>0) echo esc_attr($_POST['uultra_name']); ?>"
 			class="regular-text" /> <i
 			class="uultra-icon-question-sign uultra-tooltip2"
 			title="<?php _e('Enter the label / name of this field as you want it to appear in front-end (Profile edit/view)','booking-ultra-pro'); ?>"></i>
@@ -156,7 +156,7 @@ $qtip_classes = 'qtip-light ';
 		<th scope="row"><label for="uultra_tooltip"><?php _e('Tooltip Text','booking-ultra-pro'); ?>
 		</label></th>
 		<td><input name="uultra_tooltip" type="text" id="uultra_tooltip"
-			value="<?php if (isset($_POST['uultra_tooltip']) && isset($this->errors) && count($this->errors)>0) echo $_POST['uultra_tooltip']; ?>"
+			value="<?php if (isset($_POST['uultra_tooltip']) && isset($this->errors) && count($this->errors)>0) echo esc_attr($_POST['uultra_tooltip']); ?>"
 			class="regular-text" /> <i
 			class="uultra-icon-question-sign uultra-tooltip2"
 			title="<?php _e('A tooltip text can be useful for social buttons on profile header.','booking-ultra-pro'); ?>"></i>
@@ -168,7 +168,7 @@ $qtip_classes = 'qtip-light ';
                 <th scope="row"><label for="uultra_help_text"><?php _e('Help Text','booking-ultra-pro'); ?>
                 </label></th>
                 <td>
-                    <textarea class="uultra-help-text" id="uultra_help_text" name="uultra_help_text" title="<?php _e('A help text can be useful for provide information about the field.','booking-ultra-pro'); ?>" ><?php if (isset($_POST['uultra_help_text']) && isset($this->errors) && count($this->errors)>0) echo $_POST['uultra_help_text']; ?></textarea>
+                    <textarea class="uultra-help-text" id="uultra_help_text" name="uultra_help_text" title="<?php _e('A help text can be useful for provide information about the field.','booking-ultra-pro'); ?>" ><?php if (isset($_POST['uultra_help_text']) && isset($this->errors) && count($this->errors)>0) echo esc_attr($_POST['uultra_help_text']); ?></textarea>
                     <i class="uultra-icon-question-sign uultra-tooltip2"
                                 title="<?php _e('Show this help text under the profile field.','booking-ultra-pro'); ?>"></i>
                 </td>

@@ -1814,7 +1814,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 	{
 		if(!empty($_POST)){
 			$nonce = $_POST['_wpnonce'];
-			if ( ! wp_verify_nonce( $nonce, 'bup_setting_pge' ) ) {
+			if ( ! wp_verify_nonce( $nonce, 'bup_setting_page' ) ) {
 				   exit; // Get out of here, the nonce is rotten!
 			  }
 			

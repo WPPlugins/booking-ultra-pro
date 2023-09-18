@@ -144,7 +144,8 @@ class BookingUltraOrder
 	public function update_cart_amount ($cart_id,$amount)
 	{
 		global $wpdb,  $bookingultrapro;
-		
+		$amount = esc_sql($amount);
+		$cart_id = esc_sql($cart_id);
 		$query = "UPDATE " . $wpdb->prefix ."bup_carts SET cart_amount = '$amount' WHERE cart_id = '$cart_id' ";
 		$wpdb->query( $query );
 	
@@ -156,7 +157,12 @@ class BookingUltraOrder
 		global $wpdb,  $bookingultrapro;
 		
 		extract($orderdata);
-		
+		$booking_id = esc_sql($booking_id);
+		$transaction_key = esc_sql($transaction_key);
+		$method = esc_sql($method);
+		$status = esc_sql($status);
+		$amount = esc_sql($amount);
+		$quantity = esc_sql($quantity);
 		//update database
 		$query = "INSERT INTO " . $wpdb->prefix ."bup_orders (`order_booking_id`,`order_key`, `order_method_name`, `order_status` ,`order_amount` , `order_qty`, `order_date`) VALUES ('$booking_id','$transaction_key','$method','$status', '$amount', '$quantity',  '".date('Y-m-d')."')";
 		
@@ -170,7 +176,7 @@ class BookingUltraOrder
 	public function create_cart ($transaction_key)
 	{
 		global $wpdb,  $bookingultrapro;
-		
+		$transaction_key = esc_sql($transaction_key);
 		//update database
 		$query = "INSERT INTO " . $wpdb->prefix ."bup_carts (`cart_key`,`cart_date`) VALUES ('$transaction_key',  '".date('Y-m-d')."')";		
 		$wpdb->query( $query );	
@@ -187,7 +193,9 @@ class BookingUltraOrder
 		
 		$start = $day.' '.$time_from.':00';
 		$ends = $day.' '.$time_to.':00';
-		
+		$user_id = esc_sql($user_id);
+		$service_id = esc_sql($service_id);
+		$staff_id = esc_sql($staff_id);
 		//update database
 		$query = "INSERT INTO " . $wpdb->prefix ."bup_bookings (`booking_user_id`,`booking_service_id`, `booking_staff_id`, `booking_date` ,`booking_time_from` ,`booking_time_to`  , `booking_amount`, `booking_key`, `booking_qty`,  `booking_template_id`,  `booking_cart_id`) VALUES ('$user_id','$service_id','$staff_id','".date('Y-m-d')."','$start', '$ends', '$amount', '$transaction_key',  '$quantity', '$template_id' , '$cart_id')";
 		
@@ -206,7 +214,10 @@ class BookingUltraOrder
 		
 		$start = $day.' '.$time_from.':00';
 		$ends = $day.' '.$time_to.':00';
-		
+		$service_id = esc_sql($service_id);
+		$staff_id = esc_sql($staff_id);
+		$booking_id = esc_sql($booking_id);
+		$day = esc_sql($day);
 		//update database
 		$query = "UPDATE " . $wpdb->prefix ."bup_bookings SET `booking_service_id` = '$service_id', `booking_staff_id` = '$staff_id' , `booking_time_from` = '$start' ,`booking_time_to` = '$ends'  , `booking_amount` = '$amount' WHERE `booking_id` = '$booking_id' ";
 		
@@ -220,7 +231,8 @@ class BookingUltraOrder
 	public function update_order_status ($id,$status)
 	{
 		global $wpdb,  $bookingultrapro;
-		
+		$id = esc_sql($id);
+		$status = esc_sql($status);
 		//update database
 		$query = "UPDATE " . $wpdb->prefix ."bup_orders SET order_status = '$status' WHERE order_id = '$id' ";
 		$wpdb->query( $query );
@@ -230,7 +242,9 @@ class BookingUltraOrder
 	public function update_cart_status ($id,$status)
 	{
 		global $wpdb,  $bookingultrapro;
-		
+		$id = esc_sql($id);
+		$status = esc_sql($status);
+
 		//update database
 		$query = "UPDATE " . $wpdb->prefix ."bup_carts SET cart_status = '$status' WHERE cart_id = '$id' ";
 		$wpdb->query( $query );
@@ -240,7 +254,10 @@ class BookingUltraOrder
 	public function update_expiration_date ($id,$expiration_date)
 	{
 		global $wpdb,  $bookingultrapro;
-		
+		$id = esc_sql($id);
+		//$expiration_date = esc_sql($expiration_date);
+
+
 		//update database
 		$query = "UPDATE " . $wpdb->prefix ."bup_orders SET order_expiration = '$expiration_date' WHERE order_id = '$id' ";
 		$wpdb->query( $query );
@@ -250,7 +267,9 @@ class BookingUltraOrder
 	public function update_order_payment_response ($id,$order_txt_id)
 	{
 		global $wpdb,  $bookingultrapro;
-		
+		$id = esc_sql($id);
+		$order_txt_id = esc_sql($order_txt_id);
+
 		//update database
 		$query = "UPDATE " . $wpdb->prefix ."bup_orders SET order_txt_id = '$order_txt_id' WHERE order_id = '$id' ";
 		$wpdb->query( $query );
@@ -262,7 +281,8 @@ class BookingUltraOrder
 	public function get_order_with_booking_id ($booking_id)
 	{
 		global $wpdb,  $bookingultrapro;
-		
+		$booking_id = esc_sql($booking_id);
+
 		$orders = $wpdb->get_results( 'SELECT * FROM ' . $wpdb->prefix . 'bup_orders WHERE order_booking_id = "'.$booking_id.'" ' );
 		
 		if ( empty( $orders ) )
@@ -288,7 +308,9 @@ class BookingUltraOrder
 	public function get_cart_with_key_status ($key, $status)
 	{
 		global $wpdb,  $bookingultrapro;
-		
+		$key = esc_sql($key);
+		$status = esc_sql($status);
+
 		$orders = $wpdb->get_results( 'SELECT * FROM ' . $wpdb->prefix . 'bup_carts WHERE cart_key = "'.$key.'" AND cart_status = "'.$status.'" ' );
 		
 		if ( empty( $orders ) )
@@ -315,7 +337,8 @@ class BookingUltraOrder
 	public function get_order ($id)
 	{
 		global $wpdb,  $bookingultrapro;
-		
+		$id = esc_sql($id);
+
 		$orders = $wpdb->get_results( 'SELECT * FROM ' . $wpdb->prefix . 'bup_orders WHERE order_key = "'.$id.'" ' );
 		
 		if ( empty( $orders ) )
@@ -341,7 +364,10 @@ class BookingUltraOrder
 	public function get_order_edit ($order_id , $booking_id)
 	{
 		global $wpdb,  $bookingultrapro;
-		
+		$order_id = esc_sql($order_id);
+		$booking_id = esc_sql($booking_id);
+
+
 		$orders = $wpdb->get_results( 'SELECT * FROM ' . $wpdb->prefix . 'bup_orders WHERE order_id = "'.$order_id.'" AND order_booking_id = "'.$booking_id.'" ' );
 		
 		if ( empty( $orders ) )
@@ -366,7 +392,7 @@ class BookingUltraOrder
 	public function get_latest ($howmany)
 	{
 		global $wpdb,  $bookingultrapro;
-		
+		$howmany = esc_sql($howmany);
 		$sql = 'SELECT ord.*, usu.*	 FROM ' . $wpdb->prefix . 'bup_orders ord  ' ;		
 		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = ord.order_user_id)";		
 		$sql .= " WHERE ord.order_id <> 0 AND usu.ID = ord.order_user_id ORDER BY ord.order_id desc  LIMIT $howmany";	
@@ -381,7 +407,7 @@ class BookingUltraOrder
 	public function get_booking_payments ($appointment_id)
 	{
 		global $wpdb,  $bookingultrapro;
-		
+		$appointment_id = esc_sql($appointment_id);
 		$sql = 'SELECT ord.*	 FROM ' . $wpdb->prefix . 'bup_orders ord  ' ;					
 		$sql .= " WHERE ord.order_id <> 0 AND ord.order_booking_id = '".$appointment_id."' ORDER BY ord.order_date DESC  ";		
 		
@@ -393,7 +419,7 @@ class BookingUltraOrder
 	public function get_booking_payments_balance ($appointment_id)
 	{
 		global $wpdb,  $bookingultrapro;
-		
+		$appointment_id = esc_sql($appointment_id);
 		$totals = array();
 		
 		$total_confirmed = 0;
@@ -456,31 +482,31 @@ class BookingUltraOrder
 		
 		if(isset($_GET["keyword"]))
 		{
-			$keyword = esc_attr($_GET["keyword"]);		
+			$keyword = esc_sql($_GET["keyword"]);		
 		}
 		
 		if(isset($_GET["month"]) && $_GET["month"] != 0 )
 		{
-			$month = esc_attr($_GET["month"]);		
+			$month = esc_sql($_GET["month"]);		
 		}
 		
 		if(isset($_GET["day"]) && $_GET["day"] != 0)
 		{
-			$day =esc_attr( $_GET["day"]);		
+			$day =esc_sql( $_GET["day"]);		
 		}
 		
 		if(isset($_GET["year"]) && $_GET["year"] != 0 )
 		{
-			$year = esc_attr($_GET["year"]);		
+			$year = esc_sql($_GET["year"]);		
 		}
 		
 		if(isset($_GET["howmany"]) && $_GET["howmany"] != 0)
 		{
-			$howmany = esc_attr($_GET["howmany"]);		
+			$howmany = esc_sql($_GET["howmany"]);		
 		}
 		if(isset($_GET["paged"])) // deepak
 		{
-			$bup_paged = esc_attr($_GET["paged"]);		
+			$bup_paged = esc_sql($_GET["paged"]);		
 		}
 		else
 		{
@@ -556,22 +582,22 @@ class BookingUltraOrder
 			
 			if(isset($_GET["keyword"]))
 			{
-				$keyword = esc_attr($_GET["keyword"]);		
+				$keyword = esc_sql($_GET["keyword"]);		
 			}
 			
 			if(isset($_GET["month"]) && $_GET["month"] != 0 )
 			{
-				$month = esc_attr($_GET["month"]);		
+				$month = esc_sql($_GET["month"]);		
 			}
 			
 			if(isset($_GET["day"]) && $_GET["day"] != 0)
 			{
-				$day =esc_attr( $_GET["day"]);		
+				$day =esc_sql( $_GET["day"]);		
 			}
 			
 			if(isset($_GET["year"]) && $_GET["year"] != 0 )
 			{
-				$year =esc_attr( $_GET["year"]);		
+				$year =esc_sql( $_GET["year"]);		
 			}
 			
 			//get total				
@@ -644,7 +670,7 @@ class BookingUltraOrder
 	public function get_order_pending ($id)
 	{
 		global $wpdb,  $bookingultrapro;
-		
+		$id = esc_sql($id);
 		$orders = $wpdb->get_results( 'SELECT * FROM ' . $wpdb->prefix . 'bup_orders WHERE order_key = "'.$id.'"  AND order_status="pending" ' );
 		
 		if ( empty( $orders ) )
@@ -667,6 +693,7 @@ class BookingUltraOrder
 	public function get_orders_by_status ($status)
 	{
 		global $wpdb,  $bookingultrapro;
+		$status = esc_sql($status);
 		
 		//$sql = 'SELECT count(*) as total FROM ' . $wpdb->prefix . 'bup_orders WHERE order_status="'.$status.'" ';
 		
@@ -699,6 +726,7 @@ class BookingUltraOrder
 	public function get_order_confirmed ($id)
 	{
 		global $wpdb,  $bookingultrapro;
+		$id = esc_sql($id);
 		
 		$orders = $wpdb->get_results( 'SELECT * FROM ' . $wpdb->prefix . 'bup_orders WHERE order_key = "'.$id.'"  AND order_status="confirmed" ' );
 		
@@ -723,7 +751,10 @@ class BookingUltraOrder
 	/*Get Latest*/
 	public function get_latest_user ($user_id, $howmany)
 	{
+
 		global $wpdb,  $bookingultrapro;
+		$user_id = esc_sql($user_id);
+		$howmany = esc_sql($howmany);
 		
 		$sql = 'SELECT ord.*, usu.*	 FROM ' . $wpdb->prefix . 'bup_orders ord  ' ;		
 		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = ord.order_user_id)";		

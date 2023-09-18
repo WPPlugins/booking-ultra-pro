@@ -177,6 +177,8 @@ class BookingUltraUser
     {
 		
 		global $wpdb, $bookingultrapro;
+		//$start_date =esc_attr($start_date);
+		//$end_date = esc_attr($end_date);
 				
 		$appointments_re = array();
 		$staff_service_details = array();
@@ -184,7 +186,7 @@ class BookingUltraUser
 		$time_format =  $bookingultrapro->service->get_time_format();
 		
 		$what_display_in_calendar =  $bookingultrapro->get_option('what_display_in_admin_calendar');
-       		
+		$staff_id=esc_sql($staff_id);
 		$sql =  'SELECT appo.*, usu.*, serv.*	 FROM ' . $wpdb->prefix . 'bup_bookings appo  ' ;				
 		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";	
 		$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_services serv ON (serv.service_id = appo.booking_service_id)";		
@@ -300,7 +302,7 @@ class BookingUltraUser
 	{
 		global $wpdb, $bookingultrapro;
 		$hourly = array();
-		
+		$staff_id = esc_sql($staff_id);
 		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_staff_availability  WHERE avail_staff_id = "'.$staff_id.'" ' ;
 		$rows = $wpdb->get_results($sql);
 		if ( !empty( $rows ) )
@@ -647,7 +649,7 @@ class BookingUltraUser
 		$html = '';		
 		
 		//close
-		$user_to_delete = esc_attr($_POST["staff_id"]);
+		$user_to_delete = esc_sql($_POST["staff_id"]);
 		
 		if(!is_super_admin( $user_to_delete ))
 		{
@@ -1227,7 +1229,8 @@ class BookingUltraUser
 	function get_staff_service_rate( $staff_id, $service_id )
 	{
 		global $wpdb, $bookingultrapro;
-		
+		$staff_id = esc_sql($staff_id);
+		$service_id = esc_sql($service_id);
 		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_service_rates WHERE rate_service_id =  "'.$service_id.'" AND	rate_staff_id= "'.$staff_id.'" ' ;			
 				
 		$res = $wpdb->get_results($sql);
@@ -1261,7 +1264,8 @@ class BookingUltraUser
 	function staff_offer_service( $staff_id, $service_id )
 	{
 		global $wpdb, $bookingultrapro;
-		
+		$staff_id = esc_sql($staff_id);
+		$service_id = esc_sql($service_id);
 		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_service_rates WHERE rate_service_id =  "'.$service_id.'" AND	rate_staff_id= "'.$staff_id.'" ' ;			
 				
 		$res = $wpdb->get_results($sql);
@@ -1286,7 +1290,8 @@ class BookingUltraUser
 	function staff_offer_this_category( $staff_id, $category_id )
 	{
 		global $wpdb, $bookingultrapro;
-		
+		$staff_id = esc_sql($staff_id);
+		$category_id = esc_sql($category_id);
 			
 		$sql = ' SELECT cate.*,sercvate.*, servrate.*  FROM ' . $wpdb->prefix.$this->sys_prefix.'_categories cate ' ;		
 		$sql .= "RIGHT JOIN ".$wpdb->prefix .$this->sys_prefix."_services sercvate ON (sercvate.service_category_id = '".$category_id."')";
@@ -1320,7 +1325,9 @@ class BookingUltraUser
 	function staff_works_in_location( $staff_id, $location_id )
 	{
 		global $wpdb, $bookingultrapro;
-		
+		$staff_id = esc_sql($staff_id);
+		$location_id = esc_sql($location);
+
 		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_filter_staff WHERE fstaff_location_id =  "'.$location_id.'" AND	fstaff_staff_id= "'.$staff_id.'" ' ;			
 				
 		$res = $wpdb->get_results($sql);
@@ -1537,7 +1544,8 @@ class BookingUltraUser
 	function get_staff_list_fc($location_id = NULL)
 	{
 		 global $wpdb,$blog_id, $wp_query;	
-		 
+		 $location_id = esc_sql($location);
+
 		 
 		if($location_id=='' || $location_id=='undefined' )
 		{
@@ -1774,7 +1782,7 @@ class BookingUltraUser
 	{
 		 global $wpdb,$blog_id, $wp_query;	
 		 
-		
+		$location_id = esc_sql($location);
 		if($location_id=='')
 		{
 			$args = array( 	
@@ -2979,7 +2987,7 @@ class BookingUltraUser
 		global $wpdb, $bookingultrapro;
 		
 		$term     = sanitize_text_field( $_GET['term'] );
-		
+		$term = esc_sql($term);
 		// Initialise suggestions array
     	$suggestions=array();
 		

@@ -185,7 +185,7 @@ class BookingUltraPayment
 							$bookingultrapro->order->update_order_payment_response($order_id,$txn_id);
 													
 							 /*Update Appointment*/						
-							$bookingultrapro->appointment->update_appointment_status($booking_id,1);							
+							$bookingultrapro->appointment->update_appointment_status($booking_id,1,0);							
 							
 							/*Send Notifications*/
 							$bookingultrapro->messaging->send_payment_confirmed($staff_member, $client, $service, $appointment,$rowOrder );				
@@ -209,7 +209,7 @@ class BookingUltraPayment
 						$bookingultrapro->order->update_order_payment_response($order_id,$txn_id);	
 						
 						/*Update Appointment*/						
-						$bookingultrapro->appointment->update_appointment_status($booking_id,1);												
+						$bookingultrapro->appointment->update_appointment_status($booking_id,1,0);												
 										
 						//get user				
 						$staff_member = get_user_by( 'id', $staff_id );

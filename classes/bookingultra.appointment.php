@@ -90,6 +90,9 @@ class BookingUltraAppointment
 	public function is_my_appointment($booking_id, $staff_id)
 	{
 		global  $bookingultrapro , $wpdb;
+		$booking_id =esc_sql($booking_id);
+		$staff_id = esc_sql($staff_id);
+		$value = esc_sql($value);
 		
 		$sql =  'SELECT appo.*, usu.*	 FROM ' . $wpdb->prefix . 'bup_bookings appo  ' ;				
 		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";	
@@ -139,7 +142,7 @@ class BookingUltraAppointment
 		$service_id = $appointment->booking_service_id;
 		
 		/*Update Appointment*/						
-		$bookingultrapro->appointment->update_appointment_status($appointment->booking_id,1);
+        $bookingultrapro->appointment->update_appointment_status($appointment->booking_id, 1, 0);
 		
 		/*Get Service*/			
 		$service = $bookingultrapro->service->get_one_service($service_id);		
@@ -215,7 +218,7 @@ class BookingUltraAppointment
 		$service_id = $appointment->booking_service_id;
 		
 		/*Update Appointment*/						
-		$bookingultrapro->appointment->update_appointment_status($appointment->booking_id,2);		
+		$bookingultrapro->appointment->update_appointment_status($appointment->booking_id,2,0);		
 		
 		/*Get Service*/			
 		$service = $bookingultrapro->service->get_one_service($service_id);		
@@ -636,7 +639,9 @@ class BookingUltraAppointment
 	{
 		
 		global $wpdb, $bookingultrapro;
-		
+		$booking_id =esc_sql($booking_id);
+		$key = esc_sql($key);
+		$value = esc_sql($value);
 		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_bookings_meta  WHERE meta_booking_id = "'.$booking_id.'"  AND meta_booking_name= "'.$key.'" ' ;				
 		$rows = $wpdb->get_results($sql);	
 		
@@ -661,8 +666,8 @@ class BookingUltraAppointment
 		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;
 		
-		$payment_id = esc_attr($_POST['payment_id']);	
-		$appointment_id = esc_attr($_POST['appointment_id']);			
+		$payment_id = esc_sql($_POST['payment_id']);	
+		$appointment_id = esc_sql($_POST['appointment_id']);			
 		
 		$query = "DELETE FROM " . $wpdb->prefix ."bup_orders WHERE order_booking_id = '".$appointment_id."' AND order_id = '".$payment_id."' ";
 		$wpdb->query( $query );		
@@ -677,6 +682,8 @@ class BookingUltraAppointment
 	{
 		
 		global $wpdb, $bookingultrapro;
+		$booking_id =esc_sql($booking_id);
+		$key = esc_sql($key);
 		
 		$html='';
 		
@@ -742,12 +749,12 @@ class BookingUltraAppointment
 		
 		$html='';	
 		
-		$bup_payment_amount = esc_attr($_POST['bup_payment_amount']);
-		$bup_payment_transaction = esc_attr($_POST['bup_payment_transaction']);		
-		$bup_payment_date = esc_attr($_POST['bup_payment_date']);
-		$bup_booking_id = esc_attr($_POST['bup_booking_id']);	
-		$bup_payment_id = esc_attr($_POST['bup_payment_id']);
-		$bup_payment_status = esc_attr($_POST['bup_payment_status']);	
+		$bup_payment_amount = esc_sql($_POST['bup_payment_amount']);
+		$bup_payment_transaction = esc_sql($_POST['bup_payment_transaction']);		
+		$bup_payment_date = esc_sql($_POST['bup_payment_date']);
+		$bup_booking_id = esc_sql($_POST['bup_booking_id']);	
+		$bup_payment_id = esc_sql($_POST['bup_payment_id']);
+		$bup_payment_status = esc_sql($_POST['bup_payment_status']);	
 		
 		if($bup_booking_id!='' && $bup_payment_amount!='' && $bup_payment_date!='' && $bup_payment_id=='')		
 		{
@@ -1133,7 +1140,7 @@ class BookingUltraAppointment
 		$rowOrder = $bookingultrapro->order->get_order_pending($transaction_key);								
 	
 		/*Update Appointment*/						
-		$bookingultrapro->appointment->update_appointment_status($booking_id,1);
+		$bookingultrapro->appointment->update_appointment_status($booking_id,1,0);
 		
 		//get appointment			
 		$appointment = $bookingultrapro->appointment->get_one($booking_id);
@@ -1240,9 +1247,13 @@ class BookingUltraAppointment
 	}
 	
 	
-	public function update_appointment_status ($id,$status)
+	public function update_appointment_status ($id,$status, $remote=1)
 	{
-		check_ajax_referer("ajax-bup_calendar");
+		$id = esc_sql($id);
+		$status = esc_sql($status);
+		$remote = esc_sql($remote);
+		if($remote)
+        check_ajax_referer("ajax-bup_calendar");
 		global $wpdb,  $bookingultrapro;
 		
 		$query = "UPDATE " . $wpdb->prefix ."bup_bookings SET booking_status = '$status' WHERE booking_id = '$id' ";
@@ -1308,6 +1319,7 @@ class BookingUltraAppointment
 	public function get_one ($booking_id) 
 	{
 		global $wpdb, $bookingultrapro;
+		$booking_id=esc_sql($booking_id);
 		
 		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_bookings  ' ;		
 		$sql .= " WHERE booking_id = '".$booking_id."'" ;			
@@ -1334,7 +1346,7 @@ class BookingUltraAppointment
 		
 		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_bookings  ' ;		
 		$sql .= " WHERE order_key = '".$key."'" ;			
-					
+		$key = esc_sql($key);			
 				
 		$res = $wpdb->get_results($sql);
 		
@@ -1354,7 +1366,7 @@ class BookingUltraAppointment
 	public function get_all_with_cart ($cart_id) 
 	{
 		global $wpdb, $bookingultrapro;
-		
+		$cart_id=esc_sql($cart_id);
 		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_bookings  ' ;		
 		$sql .= " WHERE booking_cart_id = '".$cart_id."'" ;			
 					
@@ -1524,7 +1536,8 @@ class BookingUltraAppointment
 	{
 		
 		global $wpdb, $bookingultrapro;
-		
+		$status = esc_sql($status);
+		$staff_id = esc_sql($staff_id);
 		// 0 pending, 1 approved, 2 cancelled
 		
 		$total = 0;
@@ -1566,13 +1579,15 @@ class BookingUltraAppointment
 		if($when=='today')
 		{
 			 $date = date( 'Y-m-d ', current_time( 'timestamp', 0 ) );
-			 		
+			 $date=esc_sql($date);	 		
 		}elseif($when=='tomorrow'){
 			
 			$ini_date = date( 'Y-m-d ', current_time( 'timestamp', 0 ) );
 			$date=  date("Y-m-d", strtotime("$ini_date + 1 day"));
-		
-		}					
+			$ini_date=esc_sql($ini_date);
+			$date=esc_sql($date);	
+		}
+					
        		
 		if($when=='week')
 		{
@@ -1583,7 +1598,8 @@ class BookingUltraAppointment
 			$date_from =$dt_min->format('Y-m-d');
 			$date_to =$dt_max->format('Y-m-d');
 			
-
+			$date_from=esc_sql($date_from);
+			$date_to=esc_sql($date_to);	
 			
 			$sql =  'SELECT count(*) as total, appo.*, usu.* FROM ' . $wpdb->prefix . 'bup_bookings appo  ' ;				
 			$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";					
@@ -1622,6 +1638,7 @@ class BookingUltraAppointment
 	{
 		
 		global $wpdb, $bookingultrapro;
+		$date=esc_sql($date);
 		
 		$total = 0;
 		
@@ -1841,7 +1858,7 @@ class BookingUltraAppointment
 		$staff_service_details = array();
 		
 		$time_format =  $bookingultrapro->service->get_time_format();
-       		
+		$status=esc_sql($status);
 		$sql =  'SELECT appo.*, usu.*, serv.*	 FROM ' . $wpdb->prefix . 'bup_bookings appo  ' ;				
 		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";	
 		$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_services serv ON (serv.service_id = appo.booking_service_id)";		
@@ -1976,7 +1993,7 @@ class BookingUltraAppointment
 	{
 		
 		global $wpdb, $bookingultrapro;
-				
+		$how_many=(int)$how_many;
 		$appointments_re = array();
 		$staff_service_details = array();
 		
@@ -2001,7 +2018,7 @@ class BookingUltraAppointment
 		
 		global $wpdb, $bookingultrapro;
 			
-       	
+		$key=esc_sql($key);
 		$sql =  'SELECT appo.*, usu.*, serv.*	 FROM ' . $wpdb->prefix . 'bup_bookings appo  ' ;				
 		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";	
 		$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_services serv ON (serv.service_id = appo.booking_service_id)";		
@@ -2030,7 +2047,7 @@ class BookingUltraAppointment
 	{
 		
 		global $wpdb, $bookingultrapro;
-			
+		$key=esc_sql($key);
        	
 		$sql =  'SELECT appo.*, usu.*, serv.*	 FROM ' . $wpdb->prefix . 'bup_bookings appo  ' ;				
 		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";	
@@ -2063,7 +2080,7 @@ class BookingUltraAppointment
 		
 		global $wpdb, $bookingultrapro;
 			
-       	
+		$key=esc_sql($key);
 		$sql =  'SELECT appo.*, usu.*, serv.*	 FROM ' . $wpdb->prefix . 'bup_bookings appo  ' ;				
 		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";	
 		$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_services serv ON (serv.service_id = appo.booking_service_id)";		
@@ -2093,6 +2110,7 @@ class BookingUltraAppointment
 	public function get_upcoming_app_list($how_many = 20)
 	{
 		global $wpdb, $bookingultrapro;
+		$how_many=(int)$how_many;
 		
 		$appointments = $this->get_upcoming_appointments($how_many);
 		
@@ -2137,7 +2155,7 @@ class BookingUltraAppointment
 	public function get_booking_location ($filter_id) 
 	{
 		global $wpdb, $bookingultrapro;
-		
+		$filter_id=esc_sql($filter_id);
 		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_filters  ' ;
 		$sql .= ' WHERE filter_id = "'.$filter_id.'"' ;			
 				
@@ -2180,22 +2198,22 @@ class BookingUltraAppointment
 		
 		if(isset($_GET["month"]))
 		{
-			$month = esc_attr($_GET["month"]);		
+			$month = esc_sql($_GET["month"]);		
 		}
 		
 		if(isset($_GET["day"]))
 		{
-			$day = esc_attr($_GET["day"]);		
+			$day = esc_sql($_GET["day"]);		
 		}
 		
 		if(isset($_GET["year"]))
 		{
-			$year = esc_attr($_GET["year"]);		
+			$year = esc_sql($_GET["year"]);		
 		}
 		
 		if(isset($_GET["howmany"]))
 		{
-			$howmany = esc_attr($_GET["howmany"]);		
+			$howmany = (int)$_GET["howmany"];		
 		}
 		
 		if(isset($_GET["special_filter"]))
@@ -2210,7 +2228,7 @@ class BookingUltraAppointment
 
 		if(isset($_GET["paged"])) // deepak
 		{
-			$bup_paged = esc_attr($_GET["paged"]);		
+			$bup_paged = (int)$_GET["paged"];		
 		}
 		else
 		{
@@ -2303,17 +2321,17 @@ class BookingUltraAppointment
 			
 			if(isset($_GET["month"]))
 			{
-				$month = esc_attr($_GET["month"]);		
+				$month = esc_sql($_GET["month"]);		
 			}
 			
 			if(isset($_GET["day"]))
 			{
-				$day = esc_attr($_GET["day"]);		
+				$day = esc_sql($_GET["day"]);		
 			}
 			
 			if(isset($_GET["year"]))
 			{
-				$year = esc_attr($_GET["year"]);		
+				$year = esc_sql($_GET["year"]);		
 			}
 			if(isset($_GET["special_filter"]))
 			{

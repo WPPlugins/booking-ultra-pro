@@ -1160,7 +1160,7 @@ class BookingUltraUserRegister {
 		}
 		
 		/*Update Appointment*/						
-		$bookingultrapro->appointment->update_appointment_status($booking_id,$status);
+		$bookingultrapro->appointment->update_appointment_status($booking_id,$status,0);
 	
 	}
 	//this is the custom redirecton when not using payments

@@ -282,7 +282,7 @@ if($service_id!='' && $auto_display_slots=='no' && isset($bupcomplement)){?>
 						 
  <?php if(isset($_GET['bup_order_key']) && $_GET['bup_order_key']!=''){ //load step 4, order completed?>
 			  
-	  bup_load_step_4("<?php echo $_GET['bup_payment_method']?>");			  
+	  bup_load_step_4("<?php echo esc_attr($_GET['bup_payment_method'])?>");			  
 			  
  <?php }?>
 			  

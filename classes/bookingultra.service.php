@@ -925,7 +925,9 @@ class BookingUltraService
 	{
 		
 		global  $wpdb, $bookingultrapro;
-		
+		$service_id=esc_sql($service_id);
+		$b_qty=esc_sql($b_qty);
+
 		$total = 0;
 		
 		if($sum_all) //this is used on variable pricing depending on how many persons the client selects
@@ -2985,23 +2987,23 @@ class BookingUltraService
 		check_ajax_referer('ajax-new_appointment' );
 		global $wpdb, $bookingultrapro;
 		
-		$service_id = esc_attr($_POST['service_id']);
-		$service_title = esc_attr($_POST['service_title']);
-		$service_duration = esc_attr($_POST['service_duration']);
-		$service_price = esc_attr($_POST['service_price']);
-		$service_price_2 = esc_attr($_POST['service_price_2']);		
-		$service_capacity = esc_attr($_POST['service_capacity']);
-		$service_category = esc_attr($_POST['service_category']);
-		$service_color = esc_attr($_POST['service_color']);
-		$service_font_color = esc_attr($_POST['service_font_color']);
+		$service_id = esc_sql($_POST['service_id']);
+		$service_title = esc_sql($_POST['service_title']);
+		$service_duration = esc_sql($_POST['service_duration']);
+		$service_price = esc_sql($_POST['service_price']);
+		$service_price_2 = esc_sql($_POST['service_price_2']);		
+		$service_capacity = esc_sql($_POST['service_capacity']);
+		$service_category = esc_sql($_POST['service_category']);
+		$service_color = esc_sql($_POST['service_color']);
+		$service_font_color = esc_sql($_POST['service_font_color']);
 		
-		$service_padding_before = esc_attr($_POST['service_padding_before']);
-		$service_padding_after = esc_attr($_POST['service_padding_after']);
+		$service_padding_before = esc_sql($_POST['service_padding_before']);
+		$service_padding_after = esc_sql($_POST['service_padding_after']);
 		
-		$service_groups = esc_attr($_POST['service_groups']);		
-		$service_calculation = esc_attr($_POST['service_calculation']);
-		$service_pending_color = esc_attr($_POST['service_pending_color']);
-		$service_pending_font_color = esc_attr($_POST['service_pending_font_color']);
+		$service_groups = esc_sql($_POST['service_groups']);		
+		$service_calculation = esc_sql($_POST['service_calculation']);
+		$service_pending_color = esc_sql($_POST['service_pending_color']);
+		$service_pending_font_color = esc_sql($_POST['service_pending_font_color']);
 		
 		if($service_calculation==''){$service_calculation=1;}			
 		if($service_groups==''){$service_groups=0;}		
@@ -3477,7 +3479,8 @@ class BookingUltraService
 	public function get_hourly_for_staf($staff_id, $day)
 	{
 		global $wpdb, $bookingultrapro;
-		
+		$staff_id = esc_sql($staff_id);
+		$day = esc_sql($day);
 		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_staff_availability  WHERE avail_staff_id = "'.$staff_id.'"  AND avail_day= "'.$day.'" ' ;
 		$rows = $wpdb->get_results($sql);
 		
@@ -3803,7 +3806,9 @@ class BookingUltraService
 	public function get_price_for_person ($service_id, $person_number) 
 	{
 		global $wpdb, $bookingultrapro;
-		
+		$service_id = esc_sql($service_id);
+		$person_number = esc_sql($person_number);
+
 		$sql ="SELECT * FROM " . $wpdb->prefix . "bup_service_variable_pricing  
 			WHERE rate_service_id = '".$service_id."' AND rate_person = '".$person_number."' ;";
 		
@@ -3977,10 +3982,10 @@ class BookingUltraService
 	function get_staff_offering_service($service_id)
 	{
 		global  $bookingultrapro, $wpdb;
-		
+		$service_id = esc_sql($service_id);
 		$html = array();
 		
-		$category_id = esc_attr($_POST['b_category']);		
+		$category_id = esc_sql($_POST['b_category']);		
 		
 		$sql = ' SELECT serv.*,user.*  FROM ' . $wpdb->users . '  user ' ;		
 		$sql .= "RIGHT JOIN ".$wpdb->prefix ."bup_service_rates serv ON (serv.rate_service_id = '".$service_id.
@@ -4024,13 +4029,13 @@ class BookingUltraService
 		$appointment_id = '';
 		if(isset($_POST['b_category']))
 		{
-			$category_id = esc_attr($_POST['b_category']);
+			$category_id = esc_sql($_POST['b_category']);
 			
 		}
 		
 		if(isset($_POST['appointment_id']))
 		{
-			$appointment_id = esc_attr($_POST['appointment_id']);	
+			$appointment_id = esc_sql($_POST['appointment_id']);	
 			
 		}
 		
@@ -4094,7 +4099,8 @@ class BookingUltraService
 	function get_cate_list_front($category_id, $template_id)
 	{
 		global  $bookingultrapro, $wpdb;
-		
+		$category_id = esc_sql($category_id);
+		$template_id = esc_sql($template_id);
 		$html = '';
 		
 		$currency_symbol = $bookingultrapro->get_currency_symbol();
@@ -4183,7 +4189,8 @@ class BookingUltraService
 		
 		$staff_id = '';
 		$staff_members = array();
-		
+		$filter_id = esc_sql($filter_id);
+		$service_id = esc_sql($service_id);
 	
 		$sql = ' SELECT serv.*, user.*, staff_location.*  FROM ' . $wpdb->users . '  user ' ;		
 		$sql .= "RIGHT JOIN ".$wpdb->prefix ."bup_service_rates serv ON (serv.rate_service_id = '".$service_id.
@@ -4222,7 +4229,7 @@ class BookingUltraService
 		$price_label = '';
 		
 		$category_id = esc_attr($_POST['b_category']);
-		$filter_id = esc_attr($_POST['filter_id']);
+		$filter_id = esc_sql($_POST['filter_id']);
 		$template_id = esc_attr($_POST['template_id']);
 		
 		if($template_id!='')
@@ -4553,6 +4560,7 @@ class BookingUltraService
 	public function get_one_category ($category_id) 
 	{
 		global $wpdb, $bookingultrapro;
+		$category_id = esc_sql($category_id);
 		
 		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_categories  ' ;
 		$sql .= ' WHERE cate_id = "'.$category_id.'"' ;			
