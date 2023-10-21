@@ -190,8 +190,12 @@ class BookingUltraUser
 		$sql =  'SELECT appo.*, usu.*, serv.*	 FROM ' . $wpdb->prefix . 'bup_bookings appo  ' ;				
 		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";	
 		$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_services serv ON (serv.service_id = appo.booking_service_id)";		
-		$sql .= " WHERE (DATE(appo.booking_time_from) BETWEEN '".$start_date->format( 'Y-m-d' )."' AND  '".$end_date->format( 'Y-m-d' )."' ) AND appo.booking_staff_id = '".$staff_id."' AND serv.service_id = appo.booking_service_id AND  appo.booking_status IN('0','1')  ORDER BY appo.booking_id desc ";	
-			
+		$sql .= $wpdb->prepare("WHERE (DATE(appo.booking_time_from) BETWEEN %s AND %s) AND appo.booking_staff_id = %s AND serv.service_id = appo.booking_service_id AND appo.booking_status IN ('0', '1') ORDER BY appo.booking_id DESC",
+		$start_date->format('Y-m-d'),
+		$end_date->format('Y-m-d'),
+		$staff_id
+	);
+				
 		$appointments = $wpdb->get_results($sql );
 			
 		
@@ -303,7 +307,7 @@ class BookingUltraUser
 		global $wpdb, $bookingultrapro;
 		$hourly = array();
 		$staff_id = esc_sql($staff_id);
-		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_staff_availability  WHERE avail_staff_id = "'.$staff_id.'" ' ;
+		$sql = $wpdb->prepare("SELECT * FROM {$wpdb->prefix}bup_staff_availability WHERE avail_staff_id = %d", $staff_id);
 		$rows = $wpdb->get_results($sql);
 		if ( !empty( $rows ) )
 		{
@@ -397,8 +401,7 @@ class BookingUltraUser
 	public function ubp_delete_staff_services($staff_id)
 	{
 		global $wpdb;
-		
-		$sql = 'DELETE FROM ' . $wpdb->prefix . 'bup_service_rates  WHERE rate_staff_id="'.(int)$staff_id.'" ';
+		$sql = $wpdb->prepare("DELETE FROM' . $wpdb->prefix . 'bup_service_rates WHERE rate_staff_id = %d", $staff_id);
 		$wpdb->query($sql);		
 	}
 	
@@ -656,19 +659,19 @@ class BookingUltraUser
 			if ( current_user_can( 'manage_options' ) ) 
 			{
 				//delete meta data		
-				$sql = 'DELETE FROM ' . $wpdb->prefix . 'usermeta WHERE user_id = "'.$user_to_delete.'" ' ;			
+				$sql = $wpdb->prepare('DELETE FROM ' . $wpdb->prefix . 'usermeta WHERE user_id = %d ' ,$user_to_delete);			
 				$wpdb->query( $sql );
 				
 				//delete availability
-				$sql = 'DELETE FROM ' . $wpdb->prefix . 'bup_staff_availability WHERE avail_staff_id = "'.$user_to_delete.'" ' ;			
+				$sql = $wpdb->prepare('DELETE FROM ' . $wpdb->prefix . 'bup_staff_availability WHERE avail_staff_id = %d ',$user_to_delete) ;			
 				$wpdb->query( $sql );
 							
 				//delete breaks
-				$sql = 'DELETE FROM ' . $wpdb->prefix . 'bup_staff_availability_breaks WHERE break_staff_id = "'.$user_to_delete.'" ' ;			
+				$sql = $wpdb->prepare('DELETE FROM ' . $wpdb->prefix . 'bup_staff_availability_breaks WHERE break_staff_id = %d ',$user_to_delete) ;			
 				$wpdb->query( $sql );
 				
 				//delete rates
-				$sql = 'DELETE FROM ' . $wpdb->prefix . 'bup_service_rates WHERE rate_staff_id = "'.$user_to_delete.'" ' ;			
+				$sql = $wpdb->prepare('DELETE FROM ' . $wpdb->prefix . 'bup_service_rates WHERE rate_staff_id = %d ', $user_to_delete) ;			
 				$wpdb->query( $sql );
 				
 				//delete user					
@@ -1231,7 +1234,7 @@ class BookingUltraUser
 		global $wpdb, $bookingultrapro;
 		$staff_id = esc_sql($staff_id);
 		$service_id = esc_sql($service_id);
-		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_service_rates WHERE rate_service_id =  "'.$service_id.'" AND	rate_staff_id= "'.$staff_id.'" ' ;			
+		$sql = $wpdb->prepare(' SELECT * FROM ' . $wpdb->prefix . 'bup_service_rates WHERE rate_service_id =  %d AND	rate_staff_id= %d ',$service_id, $staff_id );			
 				
 		$res = $wpdb->get_results($sql);
 		
@@ -1266,7 +1269,7 @@ class BookingUltraUser
 		global $wpdb, $bookingultrapro;
 		$staff_id = esc_sql($staff_id);
 		$service_id = esc_sql($service_id);
-		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_service_rates WHERE rate_service_id =  "'.$service_id.'" AND	rate_staff_id= "'.$staff_id.'" ' ;			
+		$sql = $wpdb->prepare(' SELECT * FROM ' . $wpdb->prefix . 'bup_service_rates WHERE rate_service_id =  %d AND	rate_staff_id= %d ' ,$service_id, $staff_id);			
 				
 		$res = $wpdb->get_results($sql);
 		
@@ -1294,12 +1297,12 @@ class BookingUltraUser
 		$category_id = esc_sql($category_id);
 			
 		$sql = ' SELECT cate.*,sercvate.*, servrate.*  FROM ' . $wpdb->prefix.$this->sys_prefix.'_categories cate ' ;		
-		$sql .= "RIGHT JOIN ".$wpdb->prefix .$this->sys_prefix."_services sercvate ON (sercvate.service_category_id = '".$category_id."')";
+		$sql .= $wpdb->prepare("RIGHT JOIN ".$wpdb->prefix .$this->sys_prefix."_services sercvate ON (sercvate.service_category_id = %d)",$category_id);
 		
 		$sql .= "RIGHT JOIN ".$wpdb->prefix ."bup_service_rates servrate ON (servrate.rate_service_id = sercvate.service_id )";
 		
 		
-		$sql .= ' WHERE servrate.rate_service_id = sercvate.service_id AND servrate.rate_staff_id = "'.$staff_id.'" AND sercvate.service_category_id = "'.$category_id.'"' ;	
+		$sql .= $wpdb->prepare(' WHERE servrate.rate_service_id = sercvate.service_id AND servrate.rate_staff_id = %d AND sercvate.service_category_id = %d',$staff_id, $category_id );	
 		//echo $sql;				
 					
 				
@@ -1328,7 +1331,7 @@ class BookingUltraUser
 		$staff_id = esc_sql($staff_id);
 		$location_id = esc_sql($location);
 
-		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_filter_staff WHERE fstaff_location_id =  "'.$location_id.'" AND	fstaff_staff_id= "'.$staff_id.'" ' ;			
+		$sql = $wpdb->prepare(' SELECT * FROM ' . $wpdb->prefix . 'bup_filter_staff WHERE fstaff_location_id =  %d AND	fstaff_staff_id= %d ',$location_id, $staff_id) ;			
 				
 		$res = $wpdb->get_results($sql);
 		
@@ -1570,7 +1573,7 @@ class BookingUltraUser
 			$sql .= " FROM " . $wpdb->users . " usu ";				
 			$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_filter_staff staff_location ON (staff_location.	fstaff_staff_id = usu.ID)";		
 					
-			$sql .= " WHERE staff_location.	fstaff_staff_id = usu.ID AND  staff_location.		fstaff_location_id  = '".$location_id."'  ";
+			$sql .= $wpdb->prepare(" WHERE staff_location.	fstaff_staff_id = usu.ID AND  staff_location.		fstaff_location_id  = %d ",$location_id);
 			
 			$users = $wpdb->get_results($sql);		
 		
@@ -1807,7 +1810,7 @@ class BookingUltraUser
 			
 			$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_filter_staff staff_location ON (staff_location.fstaff_staff_id = user.ID)";
 			
-			$sql .= " WHERE staff_location.fstaff_staff_id = user.ID AND  staff_location.fstaff_location_id = '".$location_id."' " ;					
+			$sql .= $wpdb->prepare(" WHERE staff_location.fstaff_staff_id = user.ID AND  staff_location.fstaff_location_id = %d ",$location_id) ;					
 			$sql .= ' ORDER BY user.display_name ASC  ' ;
 			$users = $wpdb->get_results($sql);
 			
@@ -2991,7 +2994,7 @@ class BookingUltraUser
 		// Initialise suggestions array
     	$suggestions=array();
 		
-		$sql = ' SELECT * FROM ' . $wpdb->users . ' WHERE display_name LIKE  "%'.$term.'%" OR user_email LIKE "%'.$term.'%" LIMIT 12' ;			
+		$sql = $wpdb->prepare('SELECT * FROM ' . $wpdb->users . ' WHERE display_name LIKE %s OR user_email LIKE %s LIMIT 12', '%' . $wpdb->esc_like($term) . '%', '%' . $wpdb->esc_like($term) . '%');
 				
 		$res = $wpdb->get_results($sql);
 		

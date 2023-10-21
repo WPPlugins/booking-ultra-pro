@@ -2,8 +2,8 @@
 Contributors: deetronix
 Tags: appointments, availability, availability calendar, booking, booking calendar, booking form, booking system, bookings, calendar, online booking calendar, reservation plugin, schedule, scheduling, paypal, stripe, reservations, reservation, group bookings, flexible pricing, google calendar, room bookings, time slots, shopping cart, multiple services
 Requires at least: 4.0
-Tested up to: 6.3.1
-Stable tag: 1.1.10
+Tested up to: 6.3.2
+Stable tag: 1.1.11
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -169,8 +169,11 @@ Initial release.
 
 
 == Changelog ==
+= 1.1.11 (21-10-2023) =
+* Fix -  security vulnerabilities Patched. 
+
 = 1.1.10 (18-09-2023) =
-* Fix - , security vulnerabilities Patched. 
+* Fix - security vulnerabilities Patched. 
 * Bug- Setting not shaving properly, fixed.
 * Bug- Display of -1 post Booking completion fixed.  
 

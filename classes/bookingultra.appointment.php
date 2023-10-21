@@ -94,10 +94,17 @@ class BookingUltraAppointment
 		$staff_id = esc_sql($staff_id);
 		$value = esc_sql($value);
 		
-		$sql =  'SELECT appo.*, usu.*	 FROM ' . $wpdb->prefix . 'bup_bookings appo  ' ;				
-		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";	
-		$sql .= " WHERE  appo.booking_id = '".$booking_id."' AND appo.booking_staff_id = '".$staff_id."'  ";	
-			
+		// Prepare the SQL query
+		$sql = $wpdb->prepare(
+			"
+			SELECT appo.*, usu.*
+			FROM {$wpdb->prefix}bup_bookings AS appo
+			RIGHT JOIN {$wpdb->users} AS usu ON (usu.ID = appo.booking_staff_id)
+			WHERE appo.booking_id = %d AND appo.booking_staff_id = %d
+			",
+			$booking_id,
+			$staff_id
+		);
 		$appointments = $wpdb->get_results($sql );	
 		
 		if ( !empty( $appointments ) )
@@ -642,19 +649,45 @@ class BookingUltraAppointment
 		$booking_id =esc_sql($booking_id);
 		$key = esc_sql($key);
 		$value = esc_sql($value);
-		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_bookings_meta  WHERE meta_booking_id = "'.$booking_id.'"  AND meta_booking_name= "'.$key.'" ' ;				
+		$sql = $wpdb->prepare(
+			"SELECT *
+			FROM {$wpdb->prefix}bup_bookings_meta
+			WHERE meta_booking_id = %d AND meta_booking_name = %s",
+			$booking_id,
+			$key
+		);
+		
 		$rows = $wpdb->get_results($sql);	
 		
 		
 		if ( !empty( $rows ))
 		{
-			$query = "UPDATE " . $wpdb->prefix ."bup_bookings_meta SET meta_booking_value = '$value' WHERE meta_booking_name = '$key' AND meta_booking_id = '$booking_id' ";
-			$wpdb->query( $query );		
+			// Prepare the SQL query using $wpdb->prepare
+			$query = $wpdb->prepare(
+				"UPDATE {$wpdb->prefix}bup_bookings_meta
+				SET meta_booking_value = %s
+				WHERE meta_booking_name = %s AND meta_booking_id = %d",
+				$value,
+				$key,
+				$booking_id
+			);
+
+			// Execute the prepared query
+			$wpdb->query($query);	
 		
 		}else{
 			
-			$query = "INSERT INTO " . $wpdb->prefix ."bup_bookings_meta ( meta_booking_value, meta_booking_name ,meta_booking_id ) VALUES('".$value."' , '".$key."', '".$booking_id."') ";
-			$wpdb->query( $query );
+			// Prepare the SQL query using $wpdb->prepare
+			$query = $wpdb->prepare(
+				"INSERT INTO {$wpdb->prefix}bup_bookings_meta (meta_booking_value, meta_booking_name, meta_booking_id)
+				VALUES (%s, %s, %d)",
+				$value,
+				$key,
+				$booking_id
+			);
+
+			// Execute the prepared query
+			$wpdb->query($query);
 		
 		}
 		
@@ -669,8 +702,16 @@ class BookingUltraAppointment
 		$payment_id = esc_sql($_POST['payment_id']);	
 		$appointment_id = esc_sql($_POST['appointment_id']);			
 		
-		$query = "DELETE FROM " . $wpdb->prefix ."bup_orders WHERE order_booking_id = '".$appointment_id."' AND order_id = '".$payment_id."' ";
-		$wpdb->query( $query );		
+		// Prepare the SQL query using $wpdb->prepare
+		$query = $wpdb->prepare(
+			"DELETE FROM {$wpdb->prefix}bup_orders
+			WHERE order_booking_id = %d AND order_id = %d",
+			$appointment_id,
+			$payment_id
+		);
+
+		// Execute the prepared query
+		$wpdb->query($query);	
 		
 		die();
 	
@@ -687,7 +728,13 @@ class BookingUltraAppointment
 		
 		$html='';
 		
-		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_bookings_meta  WHERE meta_booking_id = "'.trim($booking_id).'"  AND meta_booking_name= "'.trim($key).'" ' ;				
+		$sql = $wpdb->prepare(
+			"SELECT *
+			FROM {$wpdb->prefix}bup_bookings_meta
+			WHERE meta_booking_id = %d AND meta_booking_name = %s",
+			$booking_id,
+			$key
+		);		
 		$rows = $wpdb->get_results($sql);
 		
 	//	echo $sql ;
@@ -759,16 +806,32 @@ class BookingUltraAppointment
 		if($bup_booking_id!='' && $bup_payment_amount!='' && $bup_payment_date!='' && $bup_payment_id=='')		
 		{
 					
-			$query = "INSERT INTO " . $wpdb->prefix ."bup_orders (`order_booking_id`,`order_txt_id`, `order_method_name`, `order_status` ,`order_amount` , `order_date`) VALUES ('$bup_booking_id','".$bup_payment_transaction."','local','".$bup_payment_status."', '$bup_payment_amount',  
-			'".date('Y-m-d',strtotime($bup_payment_date)) ."')";
+			$query = $wpdb->prepare(
+				"INSERT INTO {$wpdb->prefix}bup_orders (order_booking_id, order_txt_id, order_method_name, order_status, order_amount, order_date)
+				VALUES (%d, %s, 'local', %s, %s, %s)",
+				$bup_booking_id,
+				$bup_payment_transaction,
+				$bup_payment_status,
+				$bup_payment_amount,
+				date('Y-m-d', strtotime($bup_payment_date))
+			);
 			
 			$wpdb->query( $query );
 			$html ='OK';
 		
 	    }else{
 			
-			$query = "UPDATE " . $wpdb->prefix ."bup_orders  SET `order_txt_id` = '".$bup_payment_transaction."',  `order_status` = '".$bup_payment_status."' ,`order_amount` = '$bup_payment_amount' , `order_date` = '".date('Y-m-d',strtotime($bup_payment_date)) ."' WHERE  `order_booking_id` = '$bup_booking_id' AND `order_ID` = '$bup_payment_id' ";
-			
+			$query = $wpdb->prepare(
+				"UPDATE {$wpdb->prefix}bup_orders
+				SET order_txt_id = %s, order_status = %s, order_amount = %s, order_date = %s
+				WHERE order_booking_id = %d AND order_ID = %d",
+				$bup_payment_transaction,
+				$bup_payment_status,
+				$bup_payment_amount,
+				date('Y-m-d', strtotime($bup_payment_date)),
+				$bup_booking_id,
+				$bup_payment_id
+			);			
 			$wpdb->query( $query );
 			$html ='OK';
 			
@@ -1256,8 +1319,14 @@ class BookingUltraAppointment
         check_ajax_referer("ajax-bup_calendar");
 		global $wpdb,  $bookingultrapro;
 		
-		$query = "UPDATE " . $wpdb->prefix ."bup_bookings SET booking_status = '$status' WHERE booking_id = '$id' ";
-		$wpdb->query( $query );
+		$query = $wpdb->prepare(
+			"UPDATE {$wpdb->prefix}bup_bookings
+			SET booking_status = %s
+			WHERE booking_id = %d",
+			$status,
+			$id
+		);
+				$wpdb->query( $query );
 	
 	}
 	
@@ -1296,10 +1365,15 @@ class BookingUltraAppointment
 	{
 		global $wpdb, $bookingultrapro;
 		
-		$sql = ' SELECT serv.*, cate.* FROM ' . $wpdb->prefix . 'bup_services  serv ' ;		
-		$sql .= " RIGHT JOIN ".$wpdb->prefix ."bup_categories cate ON (cate.cate_id = serv.service_category_id)";
-		$sql .= ' WHERE cate.cate_id = serv.service_category_id' ;			
-		$sql .= ' AND serv.service_id = "'.(int)$service_id.'"  ' ;					
+		$sql = $wpdb->prepare(
+			"
+			SELECT serv.*, cate.*
+			FROM {$wpdb->prefix}bup_services serv
+			RIGHT JOIN {$wpdb->prefix}bup_categories cate ON (cate.cate_id = serv.service_category_id)
+			WHERE serv.service_id = %d
+			",
+			$service_id
+		);			
 				
 		$res = $wpdb->get_results($sql);
 		
@@ -1321,8 +1395,12 @@ class BookingUltraAppointment
 		global $wpdb, $bookingultrapro;
 		$booking_id=esc_sql($booking_id);
 		
-		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_bookings  ' ;		
-		$sql .= " WHERE booking_id = '".$booking_id."'" ;			
+		$sql = $wpdb->prepare(
+			"SELECT *
+			FROM {$wpdb->prefix}bup_bookings
+			WHERE booking_id = %d",
+			$booking_id
+		);			
 					
 				
 		$res = $wpdb->get_results($sql);
@@ -1343,10 +1421,15 @@ class BookingUltraAppointment
 	public function get_one_with_key ($key) 
 	{
 		global $wpdb, $bookingultrapro;
-		
-		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_bookings  ' ;		
-		$sql .= " WHERE order_key = '".$key."'" ;			
 		$key = esc_sql($key);			
+
+		
+		$sql = $wpdb->prepare(
+			"SELECT *
+			FROM {$wpdb->prefix}bup_bookings
+			WHERE order_key = %s",
+			$key
+		);		
 				
 		$res = $wpdb->get_results($sql);
 		
@@ -1367,8 +1450,12 @@ class BookingUltraAppointment
 	{
 		global $wpdb, $bookingultrapro;
 		$cart_id=esc_sql($cart_id);
-		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_bookings  ' ;		
-		$sql .= " WHERE booking_cart_id = '".$cart_id."'" ;			
+		$sql = $wpdb->prepare(
+			"SELECT *
+			FROM {$wpdb->prefix}bup_bookings
+			WHERE booking_cart_id = %s",
+			$cart_id
+		);		
 					
 				
 		$res = $wpdb->get_results($sql);
@@ -1544,11 +1631,11 @@ class BookingUltraAppointment
 		
 		$sql =  'SELECT count(*) as total FROM ' . $wpdb->prefix . 'bup_bookings   ' ;	
 		//if($status!='') //deepak						
-		$sql .= " WHERE  booking_status = '".$status."' ";
+		$sql .= $wpdb->prepare(" WHERE  booking_status = %s ",$status);
 		
 		if($staff_id!='')	
 		{
-			$sql .= " AND  booking_staff_id = '".$staff_id."' ";
+			$sql .= $wpdb->prepare(" AND  booking_staff_id = s ",$staff_id);
 			
 		}
 			
@@ -1603,7 +1690,7 @@ class BookingUltraAppointment
 			
 			$sql =  'SELECT count(*) as total, appo.*, usu.* FROM ' . $wpdb->prefix . 'bup_bookings appo  ' ;				
 			$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";					
-			$sql .= " WHERE DATE(appo.booking_time_from) >= '".$date_from."' AND DATE(appo.booking_time_to) <= '".$date_to."' AND usu.ID = appo.booking_staff_id AND appo.booking_status = '1' ";
+			$sql .= $wpdb->prepare(" WHERE DATE(appo.booking_time_from) >= %s AND DATE(appo.booking_time_to) <= %s AND usu.ID = appo.booking_staff_id AND appo.booking_status = '1' ",$date_from,$date_to);
 		}elseif($when=='all'){
 			
 			
@@ -1615,7 +1702,7 @@ class BookingUltraAppointment
 			
 			$sql =  'SELECT count(*) as total, appo.*, usu.* FROM ' . $wpdb->prefix . 'bup_bookings appo  ' ;				
 			$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";					
-			$sql .= " WHERE DATE(appo.booking_time_from) = '".$date."' AND usu.ID = appo.booking_staff_id AND  appo.booking_status = '1' ";
+			$sql .= $wpdb->prepare(" WHERE DATE(appo.booking_time_from) = %s AND usu.ID = appo.booking_staff_id AND  appo.booking_status = '1' ",$date);
 			
 		
 		}	
@@ -1644,7 +1731,7 @@ class BookingUltraAppointment
 		
 		$sql =  'SELECT count(*) as total, appo.*, usu.* FROM ' . $wpdb->prefix . 'bup_bookings appo  ' ;				
 		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";					
-		$sql .= " WHERE DATE(appo.booking_time_from) = '".$date."' AND usu.ID = appo.booking_staff_id AND  appo.booking_status = '1' ";
+		$sql .= $wpdb->prepare(" WHERE DATE(appo.booking_time_from) = %s AND usu.ID = appo.booking_staff_id AND  appo.booking_status = '1' ",$date);
 			
 		$appointments = $wpdb->get_results($sql );
 		
@@ -1862,7 +1949,7 @@ class BookingUltraAppointment
 		$sql =  'SELECT appo.*, usu.*, serv.*	 FROM ' . $wpdb->prefix . 'bup_bookings appo  ' ;				
 		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";	
 		$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_services serv ON (serv.service_id = appo.booking_service_id)";		
-		$sql .= " WHERE serv.service_id = appo.booking_service_id  AND  appo.booking_status = '".$status."'  ORDER BY appo.booking_time_from   asc ";	
+		$sql .= $wpdb->prepare(" WHERE serv.service_id = appo.booking_service_id  AND  appo.booking_status = %s  ORDER BY appo.booking_time_from   asc ",$status);	
 			
 		$appointments = $wpdb->get_results($sql );		
 		
@@ -2004,7 +2091,7 @@ class BookingUltraAppointment
 		$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_services serv ON (serv.service_id = appo.booking_service_id)";		
 		$sql .= " WHERE DATE(appo.booking_time_from) >= '".date('Y-m-d')."' AND serv.service_id = appo.booking_service_id  ORDER BY appo.booking_time_from asc ";
         
-        $sql .= " LIMIT $how_many ";
+        $sql .= $wpdb->prepare( " LIMIT %d ",$how_many);
 			
 		$appointments = $wpdb->get_results($sql );		
 		
@@ -2022,7 +2109,7 @@ class BookingUltraAppointment
 		$sql =  'SELECT appo.*, usu.*, serv.*	 FROM ' . $wpdb->prefix . 'bup_bookings appo  ' ;				
 		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";	
 		$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_services serv ON (serv.service_id = appo.booking_service_id)";		
-		$sql .= " WHERE  appo.booking_key = '".$key."'  AND appo.booking_status = '0' AND usu.ID = appo.booking_staff_id AND serv.service_id = appo.booking_service_id ";	
+		$sql .= $wpdb->prepare(" WHERE  appo.booking_key = %s  AND appo.booking_status = '0' AND usu.ID = appo.booking_staff_id AND serv.service_id = appo.booking_service_id ",$key);	
 			
 		$appointments = $wpdb->get_results($sql );	
 		
@@ -2052,7 +2139,7 @@ class BookingUltraAppointment
 		$sql =  'SELECT appo.*, usu.*, serv.*	 FROM ' . $wpdb->prefix . 'bup_bookings appo  ' ;				
 		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";	
 		$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_services serv ON (serv.service_id = appo.booking_service_id)";		
-		$sql .= " WHERE  appo.booking_key = '".$key."'  AND appo.booking_status <> '2' AND usu.ID = appo.booking_staff_id AND serv.service_id = appo.booking_service_id ";	
+		$sql .= $wpdb->prepare(" WHERE  appo.booking_key = %s  AND appo.booking_status <> '2' AND usu.ID = appo.booking_staff_id AND serv.service_id = appo.booking_service_id ",$key);	
 		
 		//echo $sql;
 			
@@ -2084,7 +2171,7 @@ class BookingUltraAppointment
 		$sql =  'SELECT appo.*, usu.*, serv.*	 FROM ' . $wpdb->prefix . 'bup_bookings appo  ' ;				
 		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";	
 		$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_services serv ON (serv.service_id = appo.booking_service_id)";		
-		$sql .= " WHERE  appo.booking_key = '".$key."'  ";	
+		$sql .= $wpdb->prepare(" WHERE  appo.booking_key = %s  ",$key);	
 			
 		$appointments = $wpdb->get_results($sql );	
 		
@@ -2157,7 +2244,7 @@ class BookingUltraAppointment
 		global $wpdb, $bookingultrapro;
 		$filter_id=esc_sql($filter_id);
 		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_filters  ' ;
-		$sql .= ' WHERE filter_id = "'.$filter_id.'"' ;			
+		$sql .= $wpdb->prepare(' WHERE filter_id = %d',$filter_id) ;			
 				
 		$res = $wpdb->get_results($sql);
 		
@@ -2276,27 +2363,27 @@ class BookingUltraAppointment
 			
 		$sql .= " WHERE serv.service_id = appo.booking_service_id    ";	
 		
-		if($special_filter!=""){$sql .= " AND bookmeta.meta_booking_id = appo.booking_id AND bookfilter.filter_id = bookmeta.meta_booking_value AND bookmeta.meta_booking_value='$special_filter' AND bookmeta.meta_booking_name='filter_id' ";	}
+		if($special_filter!=""){$sql .= $wpdb->prepare(" AND bookmeta.meta_booking_id = appo.booking_id AND bookfilter.filter_id = bookmeta.meta_booking_value AND bookmeta.meta_booking_value= %s AND bookmeta.meta_booking_name='filter_id' ",$special_filter);	}
 
 		if($keyword!="")
 		{
-			$sql .= " AND (ord.order_txt_id LIKE '%".$keyword."%' OR usu.display_name LIKE '%".$keyword."%' OR usu.user_email LIKE '%".$keyword."%' OR usu.user_login LIKE '%".$keyword."%'  )  ";
+			$sql .= $wpdb->prepare("AND (ord.order_txt_id LIKE %s OR usu.display_name LIKE %s OR usu.user_email LIKE %s OR usu.user_login LIKE %s)", '%' . $wpdb->esc_like($keyword) . '%', '%' . $wpdb->esc_like($keyword) . '%', '%' . $wpdb->esc_like($keyword) . '%', '%' . $wpdb->esc_like($keyword) . '%');
 		}
 		
 		if($bup_staff_calendar!="")
 		{
-			$sql .= " AND  appo.booking_staff_id = '".$bup_staff_calendar."'";
+			$sql .= $wpdb->prepare(" AND  appo.booking_staff_id = %s ",$bup_staff_calendar);
 			
 		}
 		
-		if($day!=""){$sql .= " AND DAY(appo.booking_time_from) = '$day'  ";	}
-		if($month!=""){	$sql .= " AND MONTH(appo.booking_time_from) = '$month'  ";	}		
-		if($year!=""){$sql .= " AND YEAR(appo.booking_time_from) = '$year'";}	
+		if($day!=""){$sql .= $wpdb->prepare(" AND DAY(appo.booking_time_from) = %d  ",$day);	}
+		if($month!=""){	$sql .= $wpdb->prepare(" AND MONTH(appo.booking_time_from) = %d  ",$month);	}		
+		if($year!=""){$sql .= $wpdb->prepare(" AND YEAR(appo.booking_time_from) = %d ",$year);}	
 		
 		$sql .= " ORDER BY appo.booking_id DESC";	
 		$from=($bup_paged-1)*$howmany;	//deepak
 		$to = $how_many_per_page + $from;
-		$sql .= " LIMIT $from,$to";					
+		$sql .= $wpdb->prepare(" LIMIT %d,%d",$from,$to);					
 		$appointments = $wpdb->get_results($sql );		
 		return $appointments ;			
 	}
@@ -2367,24 +2454,26 @@ class BookingUltraAppointment
 			$sql .= " WHERE serv.service_id = appo.booking_service_id  ";
 			
 			
-			if($special_filter!=""){$sql .= " AND bookmeta.meta_booking_id = appo.booking_id AND bookfilter.filter_id = bookmeta.meta_booking_value AND bookmeta.meta_booking_value='$special_filter' AND bookmeta.meta_booking_name='filter_id' ";	}
+			if($special_filter!=""){$sql .= $wpdb->prepare(" AND bookmeta.meta_booking_id = appo.booking_id AND bookfilter.filter_id = bookmeta.meta_booking_value AND bookmeta.meta_booking_value=%s AND bookmeta.meta_booking_name='filter_id' ",$special_filter);	}
 				
 			if($keyword!="")
 			{
-				$sql .= " AND (ord.order_txt_id LIKE '%".$keyword."%' OR usu.display_name LIKE '%".$keyword."%' OR usu.user_email LIKE '%".$keyword."%' OR usu.user_login LIKE '%".$keyword."%'  )  ";
-				
+				$keyword = '%' . $keyword . '%';
+				$sql.=$wpdb->prepare(" AND (ord.order_txt_id LIKE %s OR usu.display_name LIKE %s OR usu.user_email LIKE %s OR usu.user_login LIKE %s )", $keyword, $keyword, $keyword, $keyword);
+
+			
 			}
 			
 			if($bup_staff_calendar!="")
 			{
-				$sql .= " AND  appo.booking_staff_id = '".$bup_staff_calendar."'";
+				$sql .= $wpdb->prepare(" AND  appo.booking_staff_id = %s ",$bup_staff_calendar);
 				
 			}	
 			
 			
-			if($day!=""){$sql .= " AND DAY(appo.booking_time_from) = '$day'  ";	}
-			if($month!=""){	$sql .= " AND MONTH(appo.booking_time_from) = '$month'  ";	}		
-			if($year!=""){$sql .= " AND YEAR(appo.booking_time_from) = '$year'";}	
+			if($day!=""){$sql .= $wpdb->prepare(" AND DAY(appo.booking_time_from) = %d  ",$day);	}
+			if($month!=""){	$sql .= $wpdb->prepare(" AND MONTH(appo.booking_time_from) = %d  ",$month);	}		
+			if($year!=""){$sql .= $wpdb->prepare(" AND YEAR(appo.booking_time_from) = %d",$year);}	
 			
 			$appointments = $wpdb->get_results($sql );
 			$appointments_total = $this->fetch_result($appointments);

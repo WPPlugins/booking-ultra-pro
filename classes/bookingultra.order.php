@@ -146,7 +146,11 @@ class BookingUltraOrder
 		global $wpdb,  $bookingultrapro;
 		$amount = esc_sql($amount);
 		$cart_id = esc_sql($cart_id);
-		$query = "UPDATE " . $wpdb->prefix ."bup_carts SET cart_amount = '$amount' WHERE cart_id = '$cart_id' ";
+		$query = $wpdb->prepare(
+			"UPDATE {$wpdb->prefix}bup_carts SET cart_amount = %s WHERE cart_id = %d",
+			$amount,
+			$cart_id
+		);		
 		$wpdb->query( $query );
 	
 	}
@@ -164,7 +168,33 @@ class BookingUltraOrder
 		$amount = esc_sql($amount);
 		$quantity = esc_sql($quantity);
 		//update database
-		$query = "INSERT INTO " . $wpdb->prefix ."bup_orders (`order_booking_id`,`order_key`, `order_method_name`, `order_status` ,`order_amount` , `order_qty`, `order_date`) VALUES ('$booking_id','$transaction_key','$method','$status', '$amount', '$quantity',  '".date('Y-m-d')."')";
+		// Define the data to be inserted
+		$data = array(
+			'order_booking_id' => $booking_id,
+			'order_key' => $transaction_key,
+			'order_method_name' => $method,
+			'order_status' => $status,
+			'order_amount' => $amount,
+			'order_qty' => $quantity,
+			'order_date' => date('Y-m-d')
+		);
+
+		// Define the format for the data
+		$data_format = array('%d', '%s', '%s', '%s', '%s', '%d', '%s');
+
+		// Generate the prepared SQL statement
+		$query = $wpdb->prepare(
+			"INSERT INTO {$wpdb->prefix}bup_orders (`order_booking_id`, `order_key`, `order_method_name`, `order_status`, `order_amount`, `order_qty`, `order_date`) VALUES (%d, %s, %s, %s, %s, %d, %s)",
+			$data['order_booking_id'],
+			$data['order_key'],
+			$data['order_method_name'],
+			$data['order_status'],
+			$data['order_amount'],
+			$data['order_qty'],
+			$data['order_date']
+		);
+
+
 		
 		//echo $query;						
 		$wpdb->query( $query );	
@@ -178,7 +208,23 @@ class BookingUltraOrder
 		global $wpdb,  $bookingultrapro;
 		$transaction_key = esc_sql($transaction_key);
 		//update database
-		$query = "INSERT INTO " . $wpdb->prefix ."bup_carts (`cart_key`,`cart_date`) VALUES ('$transaction_key',  '".date('Y-m-d')."')";		
+// Define the data to be inserted
+$data = array(
+    'cart_key' => $transaction_key,
+    'cart_date' => date('Y-m-d')
+);
+
+// Define the format for the data
+$data_format = array('%s', '%s');
+
+// Generate the prepared SQL statement
+$query = $wpdb->prepare(
+    "INSERT INTO {$wpdb->prefix}bup_carts (`cart_key`, `cart_date`) VALUES (%s, %s)",
+    $data['cart_key'],
+    $data['cart_date']
+);
+
+// Insert the data into the table using prepared statement
 		$wpdb->query( $query );	
 		return $wpdb->insert_id;					
 						
@@ -197,7 +243,41 @@ class BookingUltraOrder
 		$service_id = esc_sql($service_id);
 		$staff_id = esc_sql($staff_id);
 		//update database
-		$query = "INSERT INTO " . $wpdb->prefix ."bup_bookings (`booking_user_id`,`booking_service_id`, `booking_staff_id`, `booking_date` ,`booking_time_from` ,`booking_time_to`  , `booking_amount`, `booking_key`, `booking_qty`,  `booking_template_id`,  `booking_cart_id`) VALUES ('$user_id','$service_id','$staff_id','".date('Y-m-d')."','$start', '$ends', '$amount', '$transaction_key',  '$quantity', '$template_id' , '$cart_id')";
+		// Define the data to be inserted
+		$data = array(
+			'booking_user_id' => $user_id,
+			'booking_service_id' => $service_id,
+			'booking_staff_id' => $staff_id,
+			'booking_date' => date('Y-m-d'),
+			'booking_time_from' => $start,
+			'booking_time_to' => $ends,
+			'booking_amount' => $amount,
+			'booking_key' => $transaction_key,
+			'booking_qty' => $quantity,
+			'booking_template_id' => $template_id,
+			'booking_cart_id' => $cart_id
+		);
+
+		// Define the format for the data
+		$data_format = array('%d', '%d', '%d', '%s', '%s', '%s', '%s', '%s', '%d', '%d', '%d');
+
+		// Generate the prepared SQL statement
+		$query = $wpdb->prepare(
+			"INSERT INTO {$wpdb->prefix}bup_bookings (`booking_user_id`, `booking_service_id`, `booking_staff_id`, `booking_date`, `booking_time_from`, `booking_time_to`, `booking_amount`, `booking_key`, `booking_qty`, `booking_template_id`, `booking_cart_id`) VALUES (%d, %d, %d, %s, %s, %s, %s, %s, %d, %d, %d)",
+			$data['booking_user_id'],
+			$data['booking_service_id'],
+			$data['booking_staff_id'],
+			$data['booking_date'],
+			$data['booking_time_from'],
+			$data['booking_time_to'],
+			$data['booking_amount'],
+			$data['booking_key'],
+			$data['booking_qty'],
+			$data['booking_template_id'],
+			$data['booking_cart_id']
+		);
+
+		// Insert the data into the table using a prepared statement
 		
 		//echo $query;						
 		$wpdb->query( $query );		
@@ -219,7 +299,31 @@ class BookingUltraOrder
 		$booking_id = esc_sql($booking_id);
 		$day = esc_sql($day);
 		//update database
-		$query = "UPDATE " . $wpdb->prefix ."bup_bookings SET `booking_service_id` = '$service_id', `booking_staff_id` = '$staff_id' , `booking_time_from` = '$start' ,`booking_time_to` = '$ends'  , `booking_amount` = '$amount' WHERE `booking_id` = '$booking_id' ";
+		// Define the data to be updated
+		$data = array(
+			'booking_service_id' => $service_id,
+			'booking_staff_id' => $staff_id,
+			'booking_time_from' => $start,
+			'booking_time_to' => $ends,
+			'booking_amount' => $amount,
+			'booking_id' => $booking_id
+		);
+
+		// Define the format for the data
+		$data_format = array('%d', '%d', '%s', '%s', '%s', '%d');
+
+		// Generate the prepared SQL statement
+		$query = $wpdb->prepare(
+			"UPDATE {$wpdb->prefix}bup_bookings SET `booking_service_id` = %d, `booking_staff_id` = %d, `booking_time_from` = %s, `booking_time_to` = %s, `booking_amount` = %s WHERE `booking_id` = %d",
+			$data['booking_service_id'],
+			$data['booking_staff_id'],
+			$data['booking_time_from'],
+			$data['booking_time_to'],
+			$data['booking_amount'],
+			$data['booking_id']
+		);
+
+		// Execute the prepared statement to update the data
 		
 		//echo $query;						
 		$wpdb->query( $query );		
@@ -234,8 +338,24 @@ class BookingUltraOrder
 		$id = esc_sql($id);
 		$status = esc_sql($status);
 		//update database
-		$query = "UPDATE " . $wpdb->prefix ."bup_orders SET order_status = '$status' WHERE order_id = '$id' ";
-		$wpdb->query( $query );
+		// Define the data to be updated
+		$data = array(
+			'order_status' => $status,
+			'order_id' => $id
+		);
+
+		// Define the format for the data
+		$data_format = array('%s', '%d');
+
+		// Generate the prepared SQL statement
+		$query = $wpdb->prepare(
+			"UPDATE {$wpdb->prefix}bup_orders SET order_status = %s WHERE order_id = %d",
+			$data['order_status'],
+			$data['order_id']
+		);
+
+		// Execute the prepared statement to update the data
+		$wpdb->query($query);
 	
 	}
 	
@@ -246,8 +366,24 @@ class BookingUltraOrder
 		$status = esc_sql($status);
 
 		//update database
-		$query = "UPDATE " . $wpdb->prefix ."bup_carts SET cart_status = '$status' WHERE cart_id = '$id' ";
-		$wpdb->query( $query );
+		// Define the data to be updated
+		$data = array(
+			'cart_status' => $status,
+			'cart_id' => $id
+		);
+
+		// Define the format for the data
+		$data_format = array('%s', '%d');
+
+		// Generate the prepared SQL statement
+		$query = $wpdb->prepare(
+			"UPDATE {$wpdb->prefix}bup_carts SET cart_status = %s WHERE cart_id = %d",
+			$data['cart_status'],
+			$data['cart_id']
+		);
+
+		// Execute the prepared statement to update the data
+		$wpdb->query($query);
 	
 	}
 	
@@ -259,8 +395,24 @@ class BookingUltraOrder
 
 
 		//update database
-		$query = "UPDATE " . $wpdb->prefix ."bup_orders SET order_expiration = '$expiration_date' WHERE order_id = '$id' ";
-		$wpdb->query( $query );
+		// Define the data to be updated
+		$data = array(
+			'order_expiration' => $expiration_date,
+			'order_id' => $id
+		);
+
+		// Define the format for the data
+		$data_format = array('%s', '%d');
+
+		// Generate the prepared SQL statement
+		$query = $wpdb->prepare(
+			"UPDATE {$wpdb->prefix}bup_orders SET order_expiration = %s WHERE order_id = %d",
+			$data['order_expiration'],
+			$data['order_id']
+		);
+
+		// Execute the prepared statement to update the data
+		$wpdb->query($query);
 	
 	}
 	
@@ -271,8 +423,24 @@ class BookingUltraOrder
 		$order_txt_id = esc_sql($order_txt_id);
 
 		//update database
-		$query = "UPDATE " . $wpdb->prefix ."bup_orders SET order_txt_id = '$order_txt_id' WHERE order_id = '$id' ";
-		$wpdb->query( $query );
+		// Define the data to be updated
+		$data = array(
+			'order_txt_id' => $order_txt_id,
+			'order_id' => $id
+		);
+
+		// Define the format for the data
+		$data_format = array('%s', '%d');
+
+		// Generate the prepared SQL statement
+		$query = $wpdb->prepare(
+			"UPDATE {$wpdb->prefix}bup_orders SET order_txt_id = %s WHERE order_id = %d",
+			$data['order_txt_id'],
+			$data['order_id']
+		);
+
+		// Execute the prepared statement to update the data
+		$wpdb->query($query);
 	
 	}
 	
@@ -283,8 +451,13 @@ class BookingUltraOrder
 		global $wpdb,  $bookingultrapro;
 		$booking_id = esc_sql($booking_id);
 
-		$orders = $wpdb->get_results( 'SELECT * FROM ' . $wpdb->prefix . 'bup_orders WHERE order_booking_id = "'.$booking_id.'" ' );
-		
+		$orders = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT * FROM ' . $wpdb->prefix . 'bup_orders WHERE order_booking_id = %d',
+				$booking_id
+			)
+		);
+				
 		if ( empty( $orders ) )
 		{
 		
@@ -311,8 +484,14 @@ class BookingUltraOrder
 		$key = esc_sql($key);
 		$status = esc_sql($status);
 
-		$orders = $wpdb->get_results( 'SELECT * FROM ' . $wpdb->prefix . 'bup_carts WHERE cart_key = "'.$key.'" AND cart_status = "'.$status.'" ' );
-		
+		$orders = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT * FROM ' . $wpdb->prefix . 'bup_carts WHERE cart_key = %s AND cart_status = %s',
+				$key,
+				$status
+			)
+		);
+				
 		if ( empty( $orders ) )
 		{
 		
@@ -339,8 +518,13 @@ class BookingUltraOrder
 		global $wpdb,  $bookingultrapro;
 		$id = esc_sql($id);
 
-		$orders = $wpdb->get_results( 'SELECT * FROM ' . $wpdb->prefix . 'bup_orders WHERE order_key = "'.$id.'" ' );
-		
+		$orders = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT * FROM {$wpdb->prefix}bup_orders WHERE order_key = %s",
+				$id
+			)
+		);
+				
 		if ( empty( $orders ) )
 		{
 		
@@ -368,8 +552,14 @@ class BookingUltraOrder
 		$booking_id = esc_sql($booking_id);
 
 
-		$orders = $wpdb->get_results( 'SELECT * FROM ' . $wpdb->prefix . 'bup_orders WHERE order_id = "'.$order_id.'" AND order_booking_id = "'.$booking_id.'" ' );
-		
+		$orders = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT * FROM {$wpdb->prefix}bup_orders WHERE order_id = %d AND order_booking_id = %d",
+				$order_id,
+				$booking_id
+			)
+		);
+				
 		if ( empty( $orders ) )
 		{		
 		
@@ -392,12 +582,16 @@ class BookingUltraOrder
 	public function get_latest ($howmany)
 	{
 		global $wpdb,  $bookingultrapro;
-		$howmany = esc_sql($howmany);
-		$sql = 'SELECT ord.*, usu.*	 FROM ' . $wpdb->prefix . 'bup_orders ord  ' ;		
-		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = ord.order_user_id)";		
-		$sql .= " WHERE ord.order_id <> 0 AND usu.ID = ord.order_user_id ORDER BY ord.order_id desc  LIMIT $howmany";	
-			
-		$orders = $wpdb->get_results($sql );
+		$howmany = absint($howmany); // Assuming you want a positive integer limit.
+
+		$sql = "SELECT ord.*, usu.* FROM {$wpdb->prefix}bup_orders AS ord";
+		$sql .= " RIGHT JOIN {$wpdb->users} AS usu ON (usu.ID = ord.order_user_id)";
+		$sql .= " WHERE ord.order_id <> 0 AND usu.ID = ord.order_user_id";
+		$sql .= " ORDER BY ord.order_id DESC LIMIT %d";
+		
+		$prepared_sql = $wpdb->prepare($sql, $howmany);
+		
+		$orders = $wpdb->get_results($prepared_sql);
 		
 		return $orders ;		
 	
@@ -407,11 +601,16 @@ class BookingUltraOrder
 	public function get_booking_payments ($appointment_id)
 	{
 		global $wpdb,  $bookingultrapro;
-		$appointment_id = esc_sql($appointment_id);
-		$sql = 'SELECT ord.*	 FROM ' . $wpdb->prefix . 'bup_orders ord  ' ;					
-		$sql .= " WHERE ord.order_id <> 0 AND ord.order_booking_id = '".$appointment_id."' ORDER BY ord.order_date DESC  ";		
+		$appointment_id = esc_sql($appointment_id); 
+
+		$sql = "SELECT ord.* FROM {$wpdb->prefix}bup_orders AS ord";
+		$sql .= " WHERE ord.order_id <> 0 AND ord.order_booking_id = %d";
+		$sql .= " ORDER BY ord.order_date DESC";
 		
-		$orders = $wpdb->get_results($sql );		
+		$prepared_sql = $wpdb->prepare($sql, $appointment_id);
+		
+		$orders = $wpdb->get_results($prepared_sql);
+				
 		return $orders ;		
 	
 	}
@@ -427,9 +626,14 @@ class BookingUltraOrder
 		$balance = 0;		
 		$booking_cost = 0;
 		
-		$sql = 'SELECT SUM(order_amount) as total FROM ' . $wpdb->prefix . 'bup_orders   ' ;					
-		$sql .= " WHERE order_booking_id = '".$appointment_id."' AND order_status = 'confirmed' ";			
-		$orders = $wpdb->get_results($sql );
+
+		$sql = "SELECT SUM(order_amount) as total FROM {$wpdb->prefix}bup_orders";
+		$sql .= " WHERE order_booking_id = %d AND order_status = 'confirmed'";
+		
+		$prepared_sql = $wpdb->prepare($sql, $appointment_id);
+		
+		$orders = $wpdb->get_results($prepared_sql);
+		
 		
 		foreach ( $orders as $order )
 		{
@@ -437,9 +641,15 @@ class BookingUltraOrder
 			
 		}
 		
-		$sql = 'SELECT SUM(order_amount) as total FROM ' . $wpdb->prefix . 'bup_orders   ' ;					
-		$sql .= " WHERE order_booking_id = '".$appointment_id."' AND order_status = 'pending' ";			
-		$orders = $wpdb->get_results($sql );
+		$appointment_id = esc_sql($appointment_id); 
+
+		$sql = "SELECT SUM(order_amount) as total FROM {$wpdb->prefix}bup_orders";
+		$sql .= " WHERE order_booking_id = %d AND order_status = 'pending'";
+		
+		$prepared_sql = $wpdb->prepare($sql, $appointment_id);
+		
+		$orders = $wpdb->get_results($prepared_sql);
+		
 		
 		foreach ( $orders as $order )
 		{
@@ -447,9 +657,15 @@ class BookingUltraOrder
 			
 		}
 		
-		$sql = 'SELECT booking_amount as total FROM ' . $wpdb->prefix . 'bup_bookings   ' ;					
-		$sql .= " WHERE booking_id = '".$appointment_id."'  ";			
-		$orders = $wpdb->get_results($sql );
+		$appointment_id = esc_sql($appointment_id); // Assuming $appointment_id is a string.
+
+		$sql = "SELECT booking_amount as total FROM {$wpdb->prefix}bup_bookings";
+		$sql .= " WHERE booking_id = %d";
+
+		$prepared_sql = $wpdb->prepare($sql, $appointment_id);
+
+		$orders = $wpdb->get_results($prepared_sql);
+
 		
 		foreach ( $orders as $order )
 		{
@@ -536,33 +752,42 @@ class BookingUltraOrder
 		$target_page =  site_url()."/wp-admin/admin.php?page=bookingultra-orders";
 		
 		$how_many_per_page =  $howmany;
+		$from=($bup_paged-1)*$howmany;	//deepak
+		$to = $how_many_per_page + $from;
 
 		//get all			
 		
-		$sql =  'SELECT ord.*,  usu.*, serv.* , appo.*	 FROM ' . $wpdb->prefix . 'bup_orders ord  ' ;
-		$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_bookings appo ON (ord.order_booking_id = appo.booking_id)";				
-		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";	
-		$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_services serv ON (serv.service_id = appo.booking_service_id)";	
-			
-		$sql .= " WHERE serv.service_id = appo.booking_service_id  AND  ord.order_booking_id = appo.booking_id  ";	
+		$sql = 'SELECT ord.*, usu.*, serv.*, appo.* FROM ' . $wpdb->prefix . 'bup_orders ord';
+		$sql .= " RIGHT JOIN " . $wpdb->prefix . 'bup_bookings appo ON (ord.order_booking_id = appo.booking_id)';
+		$sql .= " RIGHT JOIN " . $wpdb->users . ' usu ON (usu.ID = appo.booking_staff_id)';
+		$sql .= " RIGHT JOIN " . $wpdb->prefix . 'bup_services serv ON (serv.service_id = appo.booking_service_id)';
+		$sql .= " WHERE serv.service_id = appo.booking_service_id AND ord.order_booking_id = appo.booking_id";
 		
-		
-			
-		if($keyword!="")
-		{
-			$sql .= " AND (ord.order_txt_id LIKE '%".$keyword."%' OR usu.display_name LIKE '%".$keyword."%' OR usu.user_email LIKE '%".$keyword."%' OR usu.user_login LIKE '%".$keyword."%'  )  ";
+		if (!empty($keyword)) {
+			$keyword = '%' . esc_sql($keyword) . '%';
+			$sql .= $wpdb->prepare(" AND (ord.order_txt_id LIKE %s OR usu.display_name LIKE %s OR usu.user_email LIKE %s OR usu.user_login LIKE %s)", $keyword, $keyword, $keyword, $keyword);
 		}
 		
-		if($day!=""){$sql .= " AND DAY(ord.order_date) = '$day'  ";	}
-		if($month!=""){	$sql .= " AND MONTH(ord.order_date) = '$month'  ";	}		
-		if($year!=""){$sql .= " AND YEAR(ord.order_date) = '$year'";}	
+		if (!empty($day)) {
+			$sql .= $wpdb->prepare(" AND DAY(ord.order_date) = %d", $day);
+		}
 		
-		$sql .= " ORDER BY ord.order_id DESC";		
-		$from=($bup_paged-1)*$howmany;	//deepak
-		$to = $how_many_per_page + $from;
-		$sql .= " LIMIT $from,$to";	
+		if (!empty($month)) {
+			$sql .= $wpdb->prepare(" AND MONTH(ord.order_date) = %d", $month);
+		}
+		
+		if (!empty($year)) {
+			$sql .= $wpdb->prepare(" AND YEAR(ord.order_date) = %d", $year);
+		}
+		
+		$sql .= " ORDER BY ord.order_id DESC";
+		
+		if (!empty($from) && !empty($to)) {
+			$sql .= $wpdb->prepare(" LIMIT %d, %d", $from, $to);
+		}
+		
 					
-		$orders = $wpdb->get_results($sql );
+		$orders = $wpdb->get_results($sql);
 		
 		return $orders ;
 		
@@ -602,24 +827,33 @@ class BookingUltraOrder
 			
 			//get total				
 					
-			$sql =  'SELECT count(*) as total, ord.*,  usu.*, serv.* , appo.*	 FROM ' . $wpdb->prefix . 'bup_orders ord  ' ;
-			$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_bookings appo ON (ord.order_booking_id = appo.booking_id)";				
-			$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";	
-			$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_services serv ON (serv.service_id = appo.booking_service_id)";	
-				
-			$sql .= " WHERE serv.service_id = appo.booking_service_id  AND  ord.order_booking_id = appo.booking_id ";
-				
-			if($keyword!="")
-			{
-				$sql .= " AND (ord.order_txt_id LIKE '%".$keyword."%' OR usu.display_name LIKE '%".$keyword."%' OR usu.user_email LIKE '%".$keyword."%' OR usu.user_login LIKE '%".$keyword."%'  )  ";
+			$sql = 'SELECT count(*) as total, ord.*, usu.*, serv.*, appo.* FROM ' . $wpdb->prefix . 'bup_orders ord';
+			$sql .= " RIGHT JOIN " . $wpdb->prefix . 'bup_bookings appo ON (ord.order_booking_id = appo.booking_id)';
+			$sql .= " RIGHT JOIN " . $wpdb->users . ' usu ON (usu.ID = appo.booking_staff_id)';
+			$sql .= " RIGHT JOIN " . $wpdb->prefix . 'bup_services serv ON (serv.service_id = appo.booking_service_id)';
+			$sql .= " WHERE serv.service_id = appo.booking_service_id AND ord.order_booking_id = appo.booking_id";
+
+			if (!empty($keyword)) {
+				$keyword = '%' . esc_sql($keyword) . '%';
+				$sql .= " AND (ord.order_txt_id LIKE %s OR usu.display_name LIKE %s OR usu.user_email LIKE %s OR usu.user_login LIKE %s)";
 			}
-			
-			if($day!=""){$sql .= " AND DAY(ord.order_date) = '$day'  ";	}
-			if($month!=""){	$sql .= " AND MONTH(ord.order_date) = '$month'  ";	}		
-			if($year!=""){$sql .= " AND YEAR(ord.order_date) = '$year'";}	
-			$sql.= "ORDER BY appo.booking_time_from";
-	
-			$orders = $wpdb->get_results($sql );
+
+			if (!empty($day)) {
+				$sql .= $wpdb->prepare(" AND DAY(ord.order_date) = %d", $day);
+			}
+
+			if (!empty($month)) {
+				$sql .= $wpdb->prepare(" AND MONTH(ord.order_date) = %d", $month);
+			}
+
+			if (!empty($year)) {
+				$sql .= $wpdb->prepare(" AND YEAR(ord.order_date) = %d", $year);
+			}
+
+			$sql .= " ORDER BY appo.booking_time_from";
+
+			$orders = $wpdb->get_results($sql);
+
 			$orders_total = $this->fetch_result($orders);
 			$order_total = $orders_total->total;
 			return $order_total ;
@@ -671,8 +905,15 @@ class BookingUltraOrder
 	{
 		global $wpdb,  $bookingultrapro;
 		$id = esc_sql($id);
-		$orders = $wpdb->get_results( 'SELECT * FROM ' . $wpdb->prefix . 'bup_orders WHERE order_key = "'.$id.'"  AND order_status="pending" ' );
-		
+		$id = esc_sql($id); // Assuming $id is a string.
+
+		$orders = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT * FROM {$wpdb->prefix}bup_orders WHERE order_key = %s AND order_status = 'pending'",
+				$id
+			)
+		);
+				
 		if ( empty( $orders ) )
 		{
 		
@@ -698,15 +939,16 @@ class BookingUltraOrder
 		//$sql = 'SELECT count(*) as total FROM ' . $wpdb->prefix . 'bup_orders WHERE order_status="'.$status.'" ';
 		
 		
-		$sql =  'SELECT count(*) as total, ord.*,  usu.*, serv.* , appo.*	 FROM ' . $wpdb->prefix . 'bup_orders ord  ' ;
-		$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_bookings appo ON (ord.order_booking_id = appo.booking_id)";				
-		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = appo.booking_staff_id)";	
-		$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_services serv ON (serv.service_id = appo.booking_service_id)";	
-			
-		$sql .= " WHERE serv.service_id = appo.booking_service_id  AND  ord.order_booking_id = appo.booking_id    ";
-		$sql .= " AND ord.order_status = '".$status."'  ";
 
-		$rows = $wpdb->get_results( $sql );	
+		$sql = 'SELECT count(*) as total, ord.*, usu.*, serv.*, appo.* FROM ' . $wpdb->prefix . 'bup_orders ord';
+		$sql .= " RIGHT JOIN " . $wpdb->prefix . 'bup_bookings appo ON (ord.order_booking_id = appo.booking_id)';
+		$sql .= " RIGHT JOIN " . $wpdb->users . ' usu ON (usu.ID = appo.booking_staff_id)';
+		$sql .= " RIGHT JOIN " . $wpdb->prefix . 'bup_services serv ON (serv.service_id = appo.booking_service_id)';
+		$sql .= " WHERE serv.service_id = appo.booking_service_id AND ord.order_booking_id = appo.booking_id";
+		$sql .= $wpdb->prepare(" AND ord.order_status = %s", $status);
+
+		$rows = $wpdb->get_results($sql);
+
 		
 		
 		if ( empty( $rows ) )
@@ -728,8 +970,13 @@ class BookingUltraOrder
 		global $wpdb,  $bookingultrapro;
 		$id = esc_sql($id);
 		
-		$orders = $wpdb->get_results( 'SELECT * FROM ' . $wpdb->prefix . 'bup_orders WHERE order_key = "'.$id.'"  AND order_status="confirmed" ' );
-		
+		$orders = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT * FROM {$wpdb->prefix}bup_orders WHERE order_key = %s AND order_status = 'confirmed'",
+				$id
+			)
+		);
+				
 		if ( empty( $orders ) )
 		{
 		
@@ -756,11 +1003,16 @@ class BookingUltraOrder
 		$user_id = esc_sql($user_id);
 		$howmany = esc_sql($howmany);
 		
-		$sql = 'SELECT ord.*, usu.*	 FROM ' . $wpdb->prefix . 'bup_orders ord  ' ;		
-		$sql .= " RIGHT JOIN ".$wpdb->users ." usu ON (usu.ID = ord.order_user_id)";		
-		$sql .= " WHERE ord.order_id <> 0 AND usu.ID = '".$user_id."' ORDER BY ord.order_id desc  LIMIT $howmany";	
-			
-		$orders = $wpdb->get_results($sql );
+
+		$sql = "SELECT ord.*, usu.* FROM {$wpdb->prefix}bup_orders ord";
+		$sql .= " RIGHT JOIN $wpdb->users usu ON (usu.ID = ord.order_user_id)";
+		$sql .= " WHERE ord.order_id <> 0 AND usu.ID = %s";
+		$sql .= " ORDER BY ord.order_id DESC LIMIT %d";
+
+		$prepared_sql = $wpdb->prepare($sql, $user_id, $howmany);
+
+		$orders = $wpdb->get_results($prepared_sql);
+
 		
 		return $orders ;		
 	

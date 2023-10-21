@@ -930,18 +930,25 @@ class BookingUltraService
 
 		$total = 0;
 		
-		if($sum_all) //this is used on variable pricing depending on how many persons the client selects
-		{
-			
-			$sql ="SELECT * FROM " . $wpdb->prefix . "bup_service_variable_pricing  
-			WHERE rate_service_id='".$service_id."' AND rate_person <= '".$b_qty."';";
-		
-		}else{ //this will apply a unique price depending on how many persons the client selects
-			
-			$sql ="SELECT * FROM " . $wpdb->prefix . "bup_service_variable_pricing  
-			WHERE rate_service_id='".$service_id."' AND rate_person = '".$b_qty."';";
-			
+		$service_id = esc_sql($service_id); // Assuming $service_id is a string.
+		$b_qty = intval($b_qty); // Assuming $b_qty is an integer.
+
+		if ($sum_all) {
+			$sql = $wpdb->prepare(
+				"SELECT * FROM {$wpdb->prefix}bup_service_variable_pricing
+				WHERE rate_service_id = %d AND rate_person <= %d",
+				$service_id,
+				$b_qty
+			);
+		} else {
+			$sql = $wpdb->prepare(
+				"SELECT * FROM {$wpdb->prefix}bup_service_variable_pricing
+				WHERE rate_service_id = %d AND rate_person = %d",
+				$service_id,
+				$b_qty
+			);
 		}
+
 		
 		$rates = $wpdb->get_results($sql);		
 		
@@ -3016,22 +3023,42 @@ class BookingUltraService
 		
 		if($service_id!='')
 		{			
-			$sql = 'UPDATE ' . $wpdb->prefix . 'bup_services  SET service_title = "'.$service_title.'",			
-			service_duration = "'.$service_duration.'",
-			service_price = "'.$service_price.'",
-			service_price_2 = "'.$service_price_2.'", 
-			service_allow_multiple = "'.$service_groups.'", 
-			service_pricing_calculation_type = "'.$service_calculation.'", 
-			service_capacity = "'.$service_capacity.'", 
-			service_category_id = "'.$service_category.'", 
-			service_color = "'.$service_color.'",
-			service_font_color = "'.$service_font_color.'",
-			service_padding_before = "'.$service_padding_before.'",
-			service_padding_after = "'.$service_padding_after.'",		
-			service_pending_color = "'.$service_pending_color.'"
+			$service_id = intval($service_id); 
+
+			$sql = $wpdb->prepare(
+				"UPDATE {$wpdb->prefix}bup_services 
+				SET service_title = %s,
+				service_duration = %s,
+				service_price = %s,
+				service_price_2 = %s,
+				service_allow_multiple = %s,
+				service_pricing_calculation_type = %s,
+				service_capacity = %d,
+				service_category_id = %d,
+				service_color = %s,
+				service_font_color = %s,
+				service_padding_before = %s,
+				service_padding_after = %s,
+				service_pending_color = %s
+				WHERE service_id = %d",
+				$service_title,
+				$service_duration,
+				$service_price,
+				$service_price_2,
+				$service_groups,
+				$service_calculation,
+				$service_capacity,
+				$service_category,
+				$service_color,
+				$service_font_color,
+				$service_padding_before,
+				$service_padding_after,
+				$service_pending_color,
+				$service_id
+			);
 			
-			WHERE service_id="'.(int)$service_id.'" ';
 			$wpdb->query($sql);
+			
 		
 		
 		}else{ //this is a new service
@@ -3481,8 +3508,16 @@ class BookingUltraService
 		global $wpdb, $bookingultrapro;
 		$staff_id = esc_sql($staff_id);
 		$day = esc_sql($day);
-		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_staff_availability  WHERE avail_staff_id = "'.$staff_id.'"  AND avail_day= "'.$day.'" ' ;
+		$staff_id = esc_sql($staff_id); // Assuming $staff_id is a string.
+
+		$sql = $wpdb->prepare(
+			"SELECT * FROM {$wpdb->prefix}bup_staff_availability WHERE avail_staff_id = %d AND avail_day = %d",
+			$staff_id,
+			$day
+		);
+
 		$rows = $wpdb->get_results($sql);
+
 		
 		if ( !empty( $rows ) )
 		{
@@ -3809,11 +3844,15 @@ class BookingUltraService
 		$service_id = esc_sql($service_id);
 		$person_number = esc_sql($person_number);
 
-		$sql ="SELECT * FROM " . $wpdb->prefix . "bup_service_variable_pricing  
-			WHERE rate_service_id = '".$service_id."' AND rate_person = '".$person_number."' ;";
 		
+		$sql = $wpdb->prepare(
+			"SELECT * FROM {$wpdb->prefix}bup_service_variable_pricing WHERE rate_service_id = %d AND rate_person = %d",
+			$service_id,
+			$person_number
+		);
 		
 		$res = $wpdb->get_results($sql);
+		
 		
 		if (!empty($res))
 		{
@@ -3933,8 +3972,15 @@ class BookingUltraService
 	{
 		global  $wpdb, $bookingultrapro;
 		
-		$sql = 'DELETE FROM ' . $wpdb->prefix . 'bup_service_variable_pricing  WHERE rate_service_id="'.(int)$service_id.'" ';
+		$service_id = intval($service_id); // Cast to an integer.
+
+		$sql = $wpdb->prepare(
+			"DELETE FROM {$wpdb->prefix}bup_service_variable_pricing WHERE rate_service_id = %d",
+			$service_id
+		);
 		
+		$wpdb->query($sql);
+				
 		$wpdb->query($sql);	
 		
 	}
@@ -3987,13 +4033,17 @@ class BookingUltraService
 		
 		$category_id = esc_sql($_POST['b_category']);		
 		
-		$sql = ' SELECT serv.*,user.*  FROM ' . $wpdb->users . '  user ' ;		
-		$sql .= "RIGHT JOIN ".$wpdb->prefix ."bup_service_rates serv ON (serv.rate_service_id = '".$service_id.
-		"')";
-		$sql .= ' WHERE user.ID = serv.rate_staff_id' ;					
-		$sql .= ' ORDER BY user.display_name ASC  ' ;
+		$service_id = esc_sql($service_id); // Assuming $service_id is a string.
+
+		$sql = "SELECT serv.*, user.* FROM {$wpdb->users} user";
+		$sql .= " RIGHT JOIN {$wpdb->prefix}bup_service_rates serv ON (serv.rate_service_id = %d)";
+		$sql .= " WHERE user.ID = serv.rate_staff_id";
+		$sql .= " ORDER BY user.display_name ASC";
 		
-		$users = $wpdb->get_results($sql);		
+		$sql = $wpdb->prepare($sql, $service_id);
+		
+		$users = $wpdb->get_results($sql);
+				
 		
 		if (!empty($users))
 		{
@@ -4045,15 +4095,18 @@ class BookingUltraService
 		$appointment = $bookingultrapro->appointment->get_one($appointment_id);
 		$staff_id = $appointment->booking_staff_id;	
 		
-		$sql = ' SELECT serv.*,user.*  FROM ' . $wpdb->users . '  user ' ;		
-		$sql .= "RIGHT JOIN ".$wpdb->prefix ."bup_service_rates serv ON (serv.rate_service_id = '".$category_id.
-		"')";
-		$sql .= ' WHERE user.ID = serv.rate_staff_id' ;		
-		$sql .= ' GROUP BY user.ID	  ' ;
-					
-		$sql .= ' ORDER BY user.display_name ASC  ' ;
+		$category_id = esc_sql($category_id); // Assuming $category_id is a string.
+
+		$sql = "SELECT serv.*, user.* FROM {$wpdb->users} user";
+		$sql .= " RIGHT JOIN {$wpdb->prefix}bup_service_rates serv ON (serv.rate_service_id = %d)";
+		$sql .= " WHERE user.ID = serv.rate_staff_id";
+		$sql .= " GROUP BY user.ID";
+		$sql .= " ORDER BY user.display_name ASC";
+		
+		$sql = $wpdb->prepare($sql, $category_id);
 		
 		$users = $wpdb->get_results($sql);
+		
 
 	
 		$html = '';
@@ -4125,8 +4178,7 @@ class BookingUltraService
 		{
 			
 			$sql = ' SELECT serv.*,user.*  FROM ' . $wpdb->users . '  user ' ;		
-			$sql .= "RIGHT JOIN ".$wpdb->prefix ."bup_service_rates serv ON (serv.rate_service_id = '".$category_id.
-			"')";
+			$sql .= $wpdb->prepare("RIGHT JOIN ".$wpdb->prefix ."bup_service_rates serv ON (serv.rate_service_id = %d )",$category_id);
 			$sql .= ' WHERE user.ID = serv.rate_staff_id' ;	
 			$sql .= ' GROUP BY user.ID	  ' ;				
 			$sql .= ' ORDER BY user.display_name ASC  ' ;
@@ -4134,11 +4186,9 @@ class BookingUltraService
 		}else{
 			
 			$sql = ' SELECT serv.*, user.*, staff_location.*  FROM ' . $wpdb->prefix . 'users  user ' ;		
-			$sql .= "RIGHT JOIN ".$wpdb->prefix ."bup_service_rates serv ON (serv.rate_service_id = '".$category_id.
-			"')";
-			$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_filter_staff staff_location ON (staff_location.fstaff_staff_id = user.ID)";
-			
-			$sql .= " WHERE user.ID = serv.rate_staff_id AND staff_location.fstaff_staff_id = user.ID AND  staff_location.fstaff_location_id = '".$filter_id."' " ;
+			$sql .= $wpdb->prepare("RIGHT JOIN ".$wpdb->prefix ."bup_service_rates serv ON (serv.rate_service_id = %d )",$category_id);
+			$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_filter_staff staff_location ON (staff_location.fstaff_staff_id = user.ID)";			
+			$sql .= $wpdb->prepare(" WHERE user.ID = serv.rate_staff_id AND staff_location.fstaff_staff_id = user.ID AND  staff_location.fstaff_location_id = %d " ,$filter_id);
 			
 			$sql .= ' GROUP BY user.ID	  ' ;
 								
@@ -4193,11 +4243,9 @@ class BookingUltraService
 		$service_id = esc_sql($service_id);
 	
 		$sql = ' SELECT serv.*, user.*, staff_location.*  FROM ' . $wpdb->users . '  user ' ;		
-		$sql .= "RIGHT JOIN ".$wpdb->prefix ."bup_service_rates serv ON (serv.rate_service_id = '".$service_id.
-			"')";
+		$sql .= $wpdb->prepare("RIGHT JOIN ".$wpdb->prefix ."bup_service_rates serv ON (serv.rate_service_id = %d )",$service_id);
 		$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_filter_staff staff_location ON (staff_location.fstaff_staff_id = user.ID)";
-			
-		$sql .= " WHERE user.ID = serv.rate_staff_id AND staff_location.fstaff_staff_id = user.ID AND  staff_location.fstaff_location_id = '".$filter_id."' " ;					
+		$sql .= $wpdb->prepare(" WHERE user.ID = serv.rate_staff_id AND staff_location.fstaff_staff_id = user.ID AND  staff_location.fstaff_location_id = %d " ,$filter_id);
 		$sql .= ' ORDER BY user.display_name ASC  ' ;
 		
 		$users = $wpdb->get_results($sql);
@@ -4248,9 +4296,9 @@ class BookingUltraService
 		{
 			
 			$sql = ' SELECT serv.*,  user.*  FROM ' . $wpdb->users . '  user ' ;		
-			$sql .= "RIGHT JOIN ".$wpdb->prefix ."bup_service_rates serv ON (serv.rate_service_id = '".$category_id."')";			
+			$sql .= $wpdb->prepare("RIGHT JOIN ".$wpdb->prefix ."bup_service_rates serv ON (serv.rate_service_id = %d )",$category_id);			
 					
-			$sql .= ' WHERE user.ID = serv.rate_staff_id AND serv.rate_service_id = "'.$category_id.'"' ;
+			$sql .= $wpdb->prepare(' WHERE user.ID = serv.rate_staff_id AND serv.rate_service_id = %d ',$category_id) ;
 			$sql .= ' GROUP BY user.ID	  ' ;		
 						
 			$sql .= ' ORDER BY user.display_name ASC  ' ;
@@ -4260,11 +4308,10 @@ class BookingUltraService
 		}else{
 			
 			$sql = ' SELECT serv.*, user.*, staff_location.*  FROM ' . $wpdb->users . '  user ' ;		
-			$sql .= "RIGHT JOIN ".$wpdb->prefix ."bup_service_rates serv ON (serv.rate_service_id = '".$category_id.
-			"')";
+			$sql .= $wpdb->prepare("RIGHT JOIN ".$wpdb->prefix ."bup_service_rates serv ON (serv.rate_service_id = %d )",$category_id);			
 			$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_filter_staff staff_location ON (staff_location.fstaff_staff_id = user.ID)";
 			
-			$sql .= " WHERE user.ID = serv.rate_staff_id AND staff_location.fstaff_staff_id = user.ID AND  staff_location.fstaff_location_id = '".$filter_id."' " ;	
+			$sql .= $wpdb->prepare(" WHERE user.ID = serv.rate_staff_id AND staff_location.fstaff_staff_id = user.ID AND  staff_location.fstaff_location_id = %d ",$filter_id) ;	
 			
 			$sql .= ' GROUP BY user.ID	  ' ;
 							
@@ -4540,7 +4587,7 @@ class BookingUltraService
 		
 		$sql .= " RIGHT JOIN ".$wpdb->prefix ."bup_categories cate ON (cate.cate_id = serv.service_category_id)";
 		$sql .= ' WHERE cate.cate_id = serv.service_category_id' ;			
-		$sql .= ' AND serv.service_id = "'.(int)$service_id.'"  ' ;					
+		$sql .= $wpdb->prepare(' AND serv.service_id = %d ',$service_id) ;					
 				
 		$res = $wpdb->get_results($sql);
 		
@@ -4563,7 +4610,7 @@ class BookingUltraService
 		$category_id = esc_sql($category_id);
 		
 		$sql = ' SELECT * FROM ' . $wpdb->prefix . 'bup_categories  ' ;
-		$sql .= ' WHERE cate_id = "'.$category_id.'"' ;			
+		$sql .= $wpdb->prepare(' WHERE cate_id = %d ' ,$category_id);			
 				
 		$res = $wpdb->get_results($sql);
 		
