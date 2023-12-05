@@ -825,7 +825,6 @@ class BookingUltraPro
 		
 		
 		
-		
 	}
 	
 	public function create_default_business_hours() 
@@ -1219,7 +1218,7 @@ class BookingUltraPro
 				wp_localize_script('bup-front_js', 'BUPDatePicker', $date_picker_array);
 				
 				/*custom days-limit-code*/
-
+				$days_limits=0;
 				$settings = get_option('bup_options');
 				foreach($settings as $key => $value){
 					if($key == 'limit_daysforbooking'){

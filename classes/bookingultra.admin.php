@@ -346,7 +346,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 				wp_localize_script('bup_admin', 'BUPDatePicker', $date_picker_array);
 
 				/*custom days-limit-code-for-admin*/
-
+				$days_limits=0;
 				$settings = get_option('bup_options');
 				foreach($settings as $key => $value){
 					if($key == 'limit_daysforbooking'){
@@ -1135,8 +1135,8 @@ class BookingUltraAdmin extends BookingUltraCommon
 	/* create new custom profile field */
     public function add_new_custom_profile_field() 
 	{				
-		
 		check_ajax_referer('ajax-new_appointment' );
+
 		if($_POST['_meta']!= "")
 		{
 			$meta = esc_attr($_POST['_meta']);
@@ -1148,7 +1148,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 		
 		//if custom fields
 		
-		
+
 		//multi fields		
 		$custom_form = esc_attr($_POST["bup_custom_form"]);
 		
@@ -1164,7 +1164,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 			$fields_set_to_update ='bup_profile_fields';
 		
 		}
-		
+
 		$min = min(array_keys($fields)); 
 		
 		$pos = $min-1;
@@ -1173,7 +1173,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 			  'position' => $pos,
 				'icon' => filter_var(esc_attr($_POST['_icon'])),
 				'type' => filter_var(esc_attr($_POST['_type'])),
-				'field' => filter_varesc_attr(($_POST['_field'])),
+				'field' => filter_var(esc_attr($_POST['_field'])),
 				'meta' => filter_var($meta),
 				'name' => filter_var(esc_attr($_POST['_name'])),				
 				'tooltip' => filter_var(esc_attr($_POST['_tooltip'])),
@@ -1186,11 +1186,10 @@ class BookingUltraAdmin extends BookingUltraCommon
 				'show_in_register' => filter_var(esc_attr($_POST['_show_in_register'])),
 				'predefined_options' => filter_var(esc_attr($_POST['_predefined_options'])),				
 				'choices' => filter_var(esc_attr($_POST['_choices'])),												
-				'deleted' => 0
+				'deleted' => 0,
 				
 
 			);
-			
 					
 			ksort($fields);
 			print_r($fields);
@@ -1679,7 +1678,6 @@ class BookingUltraAdmin extends BookingUltraCommon
 	function bup_reload_custom_fields_set ()	
 	{
 		check_ajax_referer('ajax-new_appointment' );
-		
 		global $bookingultrapro;
 		
 		$custom_form = esc_attr($_POST["bup_custom_form"]);		
@@ -1955,7 +1953,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 	}
 	
 	public function bup_vv_c_de_a() {
-		check_ajax_referer('ajax-new_appointment' );
+		//check_ajax_referer('ajax-new_appointment' );
 		global $bookingultrapro, $wpdb;
 		$p			 =esc_attr( $_POST["p_s_le"]);
 		//validate ulr
@@ -2072,7 +2070,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 	}
 
 	public function bup_deactivate_license() {
-		check_ajax_referer('ajax-new_appointment' );
+		//check_ajax_referer('ajax-new_appointment' );
 		global $bookingultrapro, $wpdb;
 		$license	 = get_option( 'bup_c_key' );
 		$url		 = "https://bookingultrapro.com/client/";

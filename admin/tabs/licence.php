@@ -65,7 +65,7 @@ $domain = $_SERVER['SERVER_NAME'];
        
    <?php }?> 
        
-       <p id='bup-validation-results'>
+       <p id='bup-vaalidation-results'>
        
        </p>
                      

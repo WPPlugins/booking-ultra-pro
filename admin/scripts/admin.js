@@ -371,11 +371,11 @@ jQuery(document).ready(function($) {
 							
 							jQuery("#loading-animation").slideUp();							
 						
-								jQuery("#bup-validation-results").html(data);
-								jQuery("#bup-validation-results").slideDown();								
-								setTimeout("hidde_noti('bup-validation-results')", 6000)
+								jQuery("#bup-vaalidation-results").html(data);
+								jQuery("#bup-vaalidation-results").slideDown();								
+								setTimeout("hidde_noti('bup-vaalidation-results')", 6000)
 								
-								window.location.reload();
+								//window.location.reload();
 							
 							}
 					});
@@ -618,7 +618,6 @@ jQuery(document).ready(function($) {
 	jQuery('#bup-btn-add-field-submit').on('click',function(e){
 		e.preventDefault();
 		
-		
 		var _position = $("#uultra_position").val();		
 		var _type =  $("#uultra_type").val();
 		var _field = $("#uultra_field").val();		
@@ -642,7 +641,6 @@ jQuery(document).ready(function($) {
 				
 		var _icon =  $('input:radio[name=uultra_icon]:checked').val();
 		
-				
 		jQuery.ajax({
 						type: 'POST',
 						url: ajaxurl,
@@ -667,7 +665,6 @@ jQuery(document).ready(function($) {
 						_ajax_nonce: bup_admin_v98.nonce, },
 						
 						success: function(data){		
-						
 													
 							jQuery("#bup-sucess-add-field").slideDown();
 							setTimeout("hidde_noti('bup-sucess-add-field')", 3000)		

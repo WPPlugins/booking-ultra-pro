@@ -34,12 +34,14 @@ class BookingUltraAppointment
 	
 	}
 	
-	public function bup_add_template_css_style ($template_id) 
+	public function bup_add_template_css_style ($arg) 
 	{
 		global $bookingultrapro;
 		$html = "";
 		$custom_css = '';
-		
+		$template_id = NULL;
+		if(!empty($arg))
+		$template_id=$arg[0];
 		$bg_color = 'background-color:'.$bookingultrapro->get_template_label("bup_cus_bg_color",$template_id).' !important';
 		
 		$custom_css .= '.bup-front-cont .bup-book-steps-cont .bup-cart-step-active{'.$bg_color.'}  ';
@@ -349,9 +351,7 @@ class BookingUltraAppointment
 	
 	function get_appointment_edition_form_fields ($booking_id) 
 	{
-		
 		global $wpdb, $bookingultrapro;
-		
 		$custom_form = $this->get_booking_meta($booking_id, 'custom_form');
 		
 		
@@ -1277,11 +1277,28 @@ class BookingUltraAppointment
 		if(isset($bupcomplement))
 		{
 			$wp_head = $bookingultrapro->get_option('wp_head_present');
+			$arg=array($template_id);
 			
 			if($wp_head!='0' && $template_id != NULL )	
 			{		
 				if(!is_admin()) {
-					do_action('wp_head', $template_id);	
+					//do_action('wp_head', $arg);	
+					$html = "";
+					$custom_css = '';
+					$bg_color = 'background-color:'.$bookingultrapro->get_template_label("bup_cus_bg_color",$template_id).' !important';
+					$custom_css .= '.bup-front-cont .bup-book-steps-cont .bup-cart-step-active{'.$bg_color.'}  ';
+					$custom_css .= 'ul.bup-time-slots-available-list .bup-button{'.$bg_color.'}  ';
+					$custom_css .= '.bup-button-submit{'.$bg_color.'}  ';	
+					
+					
+					if($custom_css!="" && $template_id!='' )
+					{
+						$html .= ' <style type="text/css">';
+						$html .= $custom_css;
+						$html .= ' </style>';			
+					}
+					
+					echo $html;	
 				}
 				
 			

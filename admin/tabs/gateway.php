@@ -4,6 +4,7 @@ global $bookingultrapro,   $bupcomplement;
 <h1><?php _e('Payment Gateways Settings','booking-ultra-pro'); ?></h1>
 <form method="post" action="">
 <input type="hidden" name="update_settings" />
+<?php wp_nonce_field( 'bup_setting_page' ); ?>
 
 
 <?php if(isset($bupcomplement))

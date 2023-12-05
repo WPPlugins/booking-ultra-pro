@@ -3,6 +3,7 @@ global $bookingultrapro,   $bupcomplement;
 ?>
 <h1><?php _e('Advanced Email Options','booking-ultra-pro'); ?></h1>
 <form method="post" action="" id="b_frm_settings" name="b_frm_settings">
+        <?php wp_nonce_field( 'bup_setting_page' ); ?>
 <input type="hidden" name="update_settings" />
 <input type="hidden" name="reset_email_template" id="reset_email_template" />
 <input type="hidden" name="email_template" id="email_template" />
