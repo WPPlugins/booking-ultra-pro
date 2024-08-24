@@ -46,7 +46,7 @@ global $bookingultrapro, $bupcomplement;
 
 $active_feature = false;
 
-
+print_r($_POST);
 
 if($active_feature){
 $this->create_plugin_setting(
@@ -225,6 +225,19 @@ $this->create_plugin_setting(
        );
 	   
 	   
+       $this->create_plugin_setting(
+	'select',
+	'gateway_free_success_active',
+	__('Custom Success Page Redirect ','booking-ultra-pro'),
+	array(
+		1 => __('YES','booking-ultra-pro'), 		
+		0=> __('NO','booking-ultra-pro')),
+		
+                 __('If checked, the users will be taken to this page. This option is used only when you have set Free Bookins as Regitration Type ','booking-ultra-pro'),
+                __('If checked, the users will be taken to this page ','booking-ultra-pro')
+       );
+	  
+/*	   
 $this->create_plugin_setting(
                 'checkbox',
                 'gateway_free_success_active',
@@ -234,6 +247,8 @@ $this->create_plugin_setting(
                 __('If checked, the users will be taken to this page ','booking-ultra-pro')
         ); 
 
+
+*/
 
 $this->create_plugin_setting(
             'select',
@@ -270,14 +285,27 @@ $this->create_plugin_setting(
 );
 
 
-$this->create_plugin_setting(
+	 $this->create_plugin_setting(
+	'select',
+	'appointment_cancellation_active',
+	__('Redirect Cancellation link? ','booking-ultra-pro'),
+	array(
+		1 => __('YES','booking-ultra-pro'), 		
+		0=> __('NO','booking-ultra-pro')),
+		
+                __('If selected Yes, the clients will be able to cancel the appointment by using the cancellation link displayed in the appointment details email and they will be redirected to your custom page specified above. ','booking-ultra-pro'),
+                __('If selected Yes, the clients will be able to cancel the appointment by using the cancellation link displayed in the appointment details email. ','booking-ultra-pro')
+       );
+	  
+/*$this->create_plugin_setting(
                 'checkbox',
                 'appointment_cancellation_active',
                 __('Redirect Cancellation link? ','booking-ultra-pro'),
                 '1',
                 __('If checked, the clients will be able to cancel the appointment by using the cancellation link displayed in the appointment details email and they will be redirected to your custom page specified above. ','booking-ultra-pro'),
                 __('If checked, the clients will be able to cancel the appointment by using the cancellation link displayed in the appointment details email. ','booking-ultra-pro')
-        );
+        );*/
+
 $this->create_plugin_setting(
             'select',
             'appointment_cancellation_redir_page',
@@ -288,7 +316,7 @@ $this->create_plugin_setting(
     );	
 	
 	
-	$this->create_plugin_setting(
+$this->create_plugin_setting(
             'select',
             'appointment_admin_approval_page',
             __('Appointment Approval Page','booking-ultra-pro'),

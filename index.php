@@ -4,7 +4,7 @@ Plugin Name: Booking Ultra Pro CORE
 Plugin URI: http://bookingultrapro.com
 Description: Booking Plugin for every service provider: dentists, medical services, hair & beauty salons, repair services, event planners, rental agencies, educational services, government agencies, school counsellors and more. This plugin allows you to manage your appointments easily.
 Tested up to: 6.4.1
-Version: 1.1.12
+Version: 1.1.13
 Author: Booking Ultra Pro
 Domain Path: /languages
 Text Domain: booking-ultra-pro
@@ -98,8 +98,14 @@ function bup_my_plugin_redirect()
 }
 
 function bup_admin_notice_for_appointment_page() {
-	$page_link = get_permalink(get_page_by_title( 'Appointment', 'OBJECT', 'page'));
 	
+	//$page_link = get_permalink(get_page_by_title( 'Appointment', 'OBJECT', 'page'));
+	$pages = get_posts( [
+		'title'     => 'Appointment',
+		'post_type' => 'page',
+	] );
+ $objPage= get_post( $pages[0]->ID, 'OBJECT');
+ $page_link= get_permalink($objPage);
     ?>
     
         <div class="notice notice-success">

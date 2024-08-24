@@ -208,13 +208,11 @@ class BookingUltraAppointment
 		$appointment_key= esc_attr($_GET['bupcancelappointment']);
 		
 		if(isset($_GET['bupid'])){
-			
 			$appointment_id= esc_attr($_GET['bupid']);
 		}		
 		
 		//change appointment status		
 		$appointment = $this->get_appointment_with_key_cancellation($appointment_key);
-		
 		if($appointment->booking_id=='')		
 		{
 			echo "error!";
@@ -1245,7 +1243,6 @@ class BookingUltraAppointment
 		
 		$response = array('booking_id' => $booking_id, 'content' => $html);
 		echo json_encode($response) ;			
-		
 		die();
 	
 	}

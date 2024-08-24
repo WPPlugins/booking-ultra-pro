@@ -722,7 +722,6 @@ class BookingUltraUserRegister {
 				}				
 				
 			} //end error link++
-			
 	}
 	
 	function kill_shopping_cart()

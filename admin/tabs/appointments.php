@@ -3,7 +3,6 @@ global $bookingultrapro , $bup_filter, $bupultimate, $bupcomplement;
 $currency_symbol =  $bookingultrapro->get_option('paid_membership_symbol');
 $date_format =  $bookingultrapro->get_int_date_format();
 $time_format =  $bookingultrapro->service->get_time_format();
-
 //$appointments = $bookingultrapro->appointment->get_all();
 //$total_filtered_appo = $bookingultrapro->appointment->get_all(1);//deepak
 

@@ -2,8 +2,8 @@
 Contributors: deetronix
 Tags: appointments, availability, availability calendar, booking, booking calendar, booking form, booking system, bookings, calendar, online booking calendar, reservation plugin, schedule, scheduling, paypal, stripe, reservations, reservation, group bookings, flexible pricing, google calendar, room bookings, time slots, shopping cart, multiple services
 Requires at least: 4.0
-Tested up to: 6.4.1
-Stable tag: 1.1.12
+Tested up to: 6.4.3
+Stable tag: 1.1.13
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -169,6 +169,15 @@ Initial release.
 
 
 == Changelog ==
+
+= 1.1.13 (10-03-2023) =
+* Fix - Security vulnerabilities Patched. 
+* Fix - Send Email Notifications to Admin not working, fixed. 
+* Fix - Custom Success Page Redirect/Redirect Cancellation link  options not working for php 8 and above, fixed. 
+* Fix - WordPress "site health" performance error w.r.t. session_start fixed.
+* Tested up to: 6.4.3
+
+
 = 1.1.12 (05-12-2023) =
 * Fix -  Notifications settings was not updating, fixed. 
 * Tested up to: 6.4.1

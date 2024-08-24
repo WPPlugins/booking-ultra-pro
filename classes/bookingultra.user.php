@@ -333,6 +333,10 @@ class BookingUltraUser
 	public function ubp_update_staff_services()
 	{
 		check_ajax_referer('ajax-new_appointment' );
+
+		if (!current_user_can('manage_options')) {
+            exit;
+        }
 		$staff_id = esc_attr($_POST['staff_id'])	;
 		
 		$service_list = array();
@@ -432,6 +436,9 @@ class BookingUltraUser
 	public function ubp_add_staff_confirm()
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if (!current_user_can('manage_options')) {
+            exit;
+        }
 		global $blog_id;
 		$staff_name = esc_attr($_POST['staff_name']);
 		$email = esc_attr($_POST['staff_email']);
@@ -516,6 +523,9 @@ class BookingUltraUser
 	public function ubp_add_client_confirm()
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if (!current_user_can('manage_options')) {
+            exit;
+        }
 		$user_id = '';
 		$client_name = esc_attr($_POST['client_name'])	;
 		$client_last_name = esc_attr($_POST['client_last_name']);
@@ -578,6 +588,10 @@ class BookingUltraUser
 	public function bup_update_staff_admin()
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if (!current_user_can('manage_options')) {
+            exit;
+        }
+	
 		$staff_id = esc_attr($_POST['staff_id'])	;
 		$staff_name = esc_attr($_POST['display_name'])	;
 		$reg_telephone = esc_attr($_POST['reg_telephone']);
@@ -645,6 +659,9 @@ class BookingUltraUser
 	public function bup_delete_staff_admin()
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if (!current_user_can('manage_options')) {
+            exit;
+        }
 		global $wpdb,  $bookingultrapro;
 		
 		require_once(ABSPATH. 'wp-admin/includes/user.php' );

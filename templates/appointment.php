@@ -12,7 +12,6 @@ $four_colums_class = '';
 if($show_location==1){ $four_colums_class = 'bup-four-cols-booking';}
 $show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
 
-
 //echo "date: " . date( $bookingultrapro->get_date_picker_date(), current_time( 'timestamp', 0 ) );
 ?>
 

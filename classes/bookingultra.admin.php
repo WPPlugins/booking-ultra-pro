@@ -453,7 +453,7 @@ class BookingUltraAdmin extends BookingUltraCommon
             }
         }
         $token = $_SESSION['token'];
-        
+        session_write_close(); 
         return  $token;
         
     }
@@ -697,11 +697,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 						'email_welcome_staff_link_message_subject' => __('Your Account Details','booking-ultra-pro'),
 						
 						'email_sms_body_reminder_customer_1' => $this->get_email_template('email_sms_body_reminder_customer_1'),
-						
-						
-						
-											
-						
+
 				);
 		
 	}
@@ -1899,7 +1895,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 		if($tab=="bookingultra-settings")
 		{				
 		
-		 $special_with_check = array('uultra_loggedin_activated', 'private_message_system','redirect_backend_profile','redirect_backend_registration', 'redirect_registration_when_social','redirect_backend_login', 'social_media_fb_active', 'social_media_linked_active', 'social_media_yahoo', 'social_media_google', 'twitter_connect', 'instagram_connect', 'gateway_free_success_active', 'mailchimp_active', 'mailchimp_auto_checked',  'aweber_active', 'aweber_auto_checked','aweber_auto_text','sendinblue_auto_checked');
+		 $special_with_check = array('uultra_loggedin_activated', 'private_message_system','redirect_backend_profile','redirect_backend_registration', 'redirect_registration_when_social','redirect_backend_login', 'social_media_fb_active', 'social_media_linked_active', 'social_media_yahoo', 'social_media_google', 'twitter_connect', 'instagram_connect', 'gateway_free_success_active',  'appointment_cancellation_active', 'mailchimp_active', 'mailchimp_auto_checked',  'aweber_active', 'aweber_auto_checked','aweber_auto_text','sendinblue_auto_checked');
 		 
 		}elseif($tab=="bookingultra-gateway"){
 			

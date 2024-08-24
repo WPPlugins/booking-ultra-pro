@@ -33,7 +33,7 @@ $this->create_plugin_setting(
 	__('This allows you to block email notifications that are sent to the admin.','booking-ultra-pro'),
   __('This allows you to block email notifications that are sent to the admin.','booking-ultra-pro')
        );
-	   
+       
 $this->create_plugin_setting(
 	'select',
 	'bup_noti_staff',

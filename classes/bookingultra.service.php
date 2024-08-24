@@ -263,7 +263,9 @@ class BookingUltraService
 	public function get_ajax_admin_services()
 	{
 		check_ajax_referer('ajax-new_appointment' );
-		
+		if (!current_user_can('manage_options')) {
+			exit;
+		}
 		if(isset($_POST['cate_id']))
 		{
 			$cate_id = esc_attr($_POST['cate_id']);
@@ -1322,6 +1324,9 @@ class BookingUltraService
 	public function ubp_check_adm_availability()
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if (!current_user_can('manage_options')) {
+			exit;
+		}
 		global  $bookingultrapro,$bupcomplement;
 		
 		$business_hours = get_option('bup_business_hours');
@@ -2476,6 +2481,9 @@ class BookingUltraService
 	function delete_category()
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if (!current_user_can('manage_options')) {
+			exit;
+		}
 		global  $wpdb, $bookingultrapro;
 		
 		$category = esc_attr($_POST['cate_id']);
@@ -2490,6 +2498,9 @@ class BookingUltraService
 	function delete_service()
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if (!current_user_can('manage_options')) {
+			exit;
+		}
 		global  $wpdb, $bookingultrapro;
 		
 		$service = esc_attr($_POST['service_id']);						
@@ -2992,6 +3003,9 @@ class BookingUltraService
 	public function ubp_update_service()
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if (!current_user_can('manage_options')) {
+			exit;
+		}
 		global $wpdb, $bookingultrapro;
 		
 		$service_id = esc_sql($_POST['service_id']);
@@ -3098,6 +3112,9 @@ class BookingUltraService
 	public function ubp_get_service()
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if (!current_user_can('manage_options')) {
+			exit;
+		}
 		global $wpdb, $bookingultrapro, $bupcomplement;
 		
 		$service_id = '';
@@ -3270,7 +3287,11 @@ class BookingUltraService
 	
 	public function add_category_confirm()
 	{
+		
 		check_ajax_referer('ajax-new_appointment' );
+		if (!current_user_can('manage_options')) {
+			exit;
+		}
 		global $wpdb, $bookingultrapro;	
 		
 		$html='';	

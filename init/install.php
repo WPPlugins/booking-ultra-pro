@@ -28,7 +28,13 @@ class BookingUltra_Install
    }
     public function create_page($title_of_the_page, $content, $parent_id = null)
    {
-      $objPage = get_page_by_title($title_of_the_page, 'OBJECT', 'page');
+     // $objPage = get_page_by_title($title_of_the_page, 'OBJECT', 'page');
+         $pages = get_posts( [
+             'title'     => $title_of_the_page,
+             'post_type' => 'page',
+         ] );
+      $objPage= get_post( $pages[0]->ID, 'OBJECT');
+
       if (!empty($objPage)) {
          return;
       }

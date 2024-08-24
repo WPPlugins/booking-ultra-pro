@@ -498,12 +498,9 @@ class BookingUltraProMessaging extends BookingUltraCommon
 			
 		}
 		
-		if( $this->get_option('bup_noti_admin')!='no')
-		{
-			//send to admin		
+			//send to admin
 			$this->send($admin_email, $subject_admin, $template_admin);
-		
-		}	
+
 					
 		
 	}
@@ -631,12 +628,11 @@ class BookingUltraProMessaging extends BookingUltraCommon
 			
 		}
 		
-		if( $this->get_option('bup_noti_admin')!='no')
-		{
+
 			//send to admin		
 			$this->send($admin_email, $subject_admin, $template_admin);
 		
-		}
+	
 		
 					
 		
@@ -717,12 +713,18 @@ class BookingUltraProMessaging extends BookingUltraCommon
 		//send to client
 		$this->send($client->user_email, $subject_client, $template_client);
 		
+		//send to staff member	
+		if( $this->get_option('bup_noti_staff')!='no')
+		{
 		//send to staff member
 		$this->send($staff_member->user_email, $subject_staff, $template_staff);
-		
+		}
+
+		if( $this->get_option('bup_noti_admin')!='no')
+		{
 		//send to admin		
 		$this->send($admin_email, $subject_admin, $template_admin);
-		
+		}
 					
 		
 	}
@@ -860,13 +862,11 @@ class BookingUltraProMessaging extends BookingUltraCommon
 			
 		}		
 		
-		if( $this->get_option('bup_noti_admin')!='no')
-		{
-		
+
 			//send to admin		
 			$this->send($admin_email, $subject_admin, $template_admin);
 		
-		}
+
 		
 					
 		
@@ -993,12 +993,18 @@ class BookingUltraProMessaging extends BookingUltraCommon
 		
 		}	
 		
+		//send to staff member	
+		if( $this->get_option('bup_noti_staff')!='no')
+		{
 		//send to staff member
 		$this->send($staff_member->user_email, $subject_staff, $template_staff);
+		}
 		
+		if( $this->get_option('bup_noti_admin')!='no')
+		{
 		//send to admin		
 		$this->send($admin_email, $subject_admin, $template_admin);
-					
+		}		
 		
 	}
 	
@@ -1100,13 +1106,19 @@ class BookingUltraProMessaging extends BookingUltraCommon
 			$this->send($client->user_email, $subject_client, $template_client);		
 		}	
 		
+		//send to staff member	
+		if( $this->get_option('bup_noti_staff')!='no')
+		{
 		//send to staff member
 		$this->send($staff_member->user_email, $subject_staff, $template_staff);
+		}
 		
+		if( $this->get_option('bup_noti_admin')!='no')
+		{
 		//send to admin		
 		$this->send($admin_email, $subject_admin, $template_admin);
 					
-		
+		}
 	}
 	
 	
