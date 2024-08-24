@@ -252,7 +252,6 @@ jQuery(document).ready(function($) {
 						   _ajax_nonce:bup_calendar.nonce},
 					
 					success: function(data){						
-						
 						var res = data;							
 						jQuery("#bup-steps-cont-res-edit").html(res);						
 						//$fullCalendar.fullCalendar( 'refetchEvents' );

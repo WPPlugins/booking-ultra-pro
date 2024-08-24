@@ -21,12 +21,10 @@ if(isset($_GET["edit"]) && $_GET["edit"]!=''){
 
 $load_staff_id = $bookingultrapro->userpanel->get_first_staff_on_list();
 
-
 if(isset($_GET["ui"]) && $_GET["ui"]!=''){
 	
 	$load_staff_id=esc_attr($_GET["ui"]);
 }
-
 if(isset($_GET["code"]) && $_GET["code"] !='' && isset($bupcomplement->googlecalendar))
 {
 	if(session_id() == '') { 
@@ -53,7 +51,6 @@ if(isset($_GET["code"]) && $_GET["code"] !='' && isset($bupcomplement->googlecal
 	$_SESSION["current_staff_id"] = $load_staff_id;
 	//$_SESSION["current_staff_id"] = NULL;
 }
-
 
 ?>
 
@@ -82,12 +79,16 @@ if(isset($_GET["code"]) && $_GET["code"] !='' && isset($bupcomplement->googlecal
             <?php }else{ //upload avatar?>
             
            <?php  
-		   
-		   $crop_image = esc_attr($_POST['crop_image']);
+		   if(isset( $_POST['crop_image'])){
+		   $crop_image = $_POST['crop_image'];
+		   }else{
+			$crop_image =null;
+		   }
+
 		   if( $crop_image=='crop_image') //displays image cropper
 			{
 			
-			 $image_to_crop = esc_attr($_POST['image_to_crop']);
+			 $image_to_crop = $_POST['image_to_crop'];
 			 
 			
 			 ?>
@@ -112,7 +113,7 @@ if(isset($_GET["code"]) && $_GET["code"] !='' && isset($bupcomplement->googlecal
            
                    <div class="bup-avatar-drag-drop-sector"  id="bup-drag-avatar-section">
                    
-                   <h3> <?php echo $user->display_name?><?php _e("'s Picture",'booking-ultra-pro')?></h3>
+                   <h3> <?php echo esc_html($user->display_name)?><?php esc_html_e("'s Picture",'booking-ultra-pro')?></h3>
                         
                              <?php echo $bookingultrapro->userpanel->get_user_pic( $avatar, 80, 'avatar', 'rounded', 'dynamic')?>
 
@@ -136,10 +137,10 @@ if(isset($_GET["code"]) && $_GET["code"] !='' && isset($bupcomplement->googlecal
         </div>        
         </div>
         
-        <div id="bup-breaks-new-box" title="<?php _e('Add Breaks','booking-ultra-pro')?>"></div>
+        <div id="bup-breaks-new-box" title="<?php esc_html_e('Add Breaks','booking-ultra-pro')?>"></div>
         
         <div id="bup-spinner" class="bup-spinner" style="display:">
-            <span> <img src="<?php echo BOOKINGUP_URL?>admin/images/loaderB16.gif" width="16" height="16" /></span>&nbsp; <?php echo __('Please wait ...','booking-ultra-pro')?>
+            <span> <img src="<?php echo esc_url(BOOKINGUP_URL)?>admin/images/loaderB16.gif" width="16" height="16" /></span>&nbsp; <?php echo esc_html__('Please wait ...','booking-ultra-pro')?>
 	</div>
         
          <div id="bup-staff-editor-box"></div>
@@ -149,7 +150,7 @@ if(isset($_GET["code"]) && $_GET["code"] !='' && isset($bupcomplement->googlecal
  <script type="text/javascript">
 	
 			
-			 var message_wait_availability ='<img src="<?php echo BOOKINGUP_URL?>admin/images/loaderB16.gif" width="16" height="16" /></span>&nbsp; <?php echo __("Please wait ...","bookingup")?>'; 
+			 var message_wait_availability ='<img src="<?php echo esc_url(BOOKINGUP_URL)?>admin/images/loaderB16.gif" width="16" height="16" /></span>&nbsp; <?php echo esc_html__("Please wait ...","bookingup")?>'; 
 			 
 			 jQuery("#bup-spinner").hide();		 
 			  
@@ -161,7 +162,7 @@ if(isset($_GET["code"]) && $_GET["code"] !='' && isset($bupcomplement->googlecal
 			   
 				   <?php if($load_staff_id!=''){?>		  
 				  
-					setTimeout("bup_load_staff_details(<?php echo $load_staff_id?>)", 1000);
+					setTimeout("bup_load_staff_details(<?php echo esc_attr($load_staff_id)?>)", 1000);
 				  
 				  <?php }?>
 			  

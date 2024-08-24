@@ -15,11 +15,11 @@
 			  
 					   
 			 ?>
-			  <h3><?php echo date('l, j F, Y', strtotime($date_from))?> - <?php echo  $day_num_of_week?></h3>
+			  <h3><?php echo escape_with_custom_html(date('l, j F, Y', strtotime($date_from)))?> - <?php echo  esc_attr($day_num_of_week)?></h3>
 			  
 			  ?>
               
-			  <div class="bup-time-slots-divisor" id="bup-time-sl-div-<?php echo $cdiv?>">
+			  <div class="bup-time-slots-divisor" id="bup-time-sl-div-<?php echo esc_attr($cdiv)?>">
 			  
 			 <?php  //get available slots for this date
 			 
@@ -33,15 +33,15 @@
 				  $cdiv_range++;				 
 				 ?>
 				
-				<li id="bup-time-slot-hour-range-<?php echo $cdiv?>-<?php echo $cdiv_range?>">
+				<li id="bup-time-slot-hour-range-<?php echo esc_attr($cdiv)?>-<?php echo esc_attr($cdiv_range)?>">
 				
-				<span class="bup-timeslot-time"><i class="fa fa-clock-o"></i>&nbsp;&nbsp;<?php echo $slot['from'].' &ndash; '.$slot['to']?></span>
+				<span class="bup-timeslot-time"><i class="fa fa-clock-o"></i>&nbsp;&nbsp;<?php echo escape_with_custom_html($slot['from'].' &ndash; '.$slot['to'])?></span>
 				<span class="bup-timeslot-count"><span class="spots-available">1 time slot available</span></span>
 				<span class="bup-timeslot-people">
-                <button class="new-appt bup-button bup-btn-book-app" bup-data-date="<?php echo date('Y-m-d', strtotime($date_from))?>" bup-data-timeslot="<?php echo $b_category.'-'.$staff_id?>">
+                <button class="new-appt bup-button bup-btn-book-app" bup-data-date="<?php echo escape_with_custom_html(date('Y-m-d', strtotime($date_from)))?>" bup-data-timeslot="<?php echo escape_with_custom_html($b_category.'-'.$staff_id)?>">
                 
 				<span class="button-timeslot"></span><span class="bup-button-text">
-				<?php _e('Book Appointment','booking-ultra-pro')?></span></button>
+				<?php esc_html_e('Book Appointment','booking-ultra-pro')?></span></button>
                  </span>
 				
 				</li>	

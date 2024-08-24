@@ -56,7 +56,7 @@ class BookingUltraAppointment
 			$html .= ' </style>';			
 		}
 		
-		echo $html;		
+		echo escape_with_custom_html($html);		
 		
 	}
 
@@ -294,7 +294,6 @@ class BookingUltraAppointment
 	{
 		check_ajax_referer('ajax-new_appointment' );
 		$appointment_id = esc_attr($_POST['appointment_id']);
-		
 		//turn on output buffering to capture script output
         ob_start();		
 		include(BOOKINGUP_PATH."admin/templates/edit_appointment.php");
@@ -695,6 +694,8 @@ class BookingUltraAppointment
 	public function bup_delete_payment()
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if ( !current_user_can( 'manage_options' ) ) 
+		die();
 		global $wpdb, $bookingultrapro;
 		
 		$payment_id = esc_sql($_POST['payment_id']);	
@@ -755,12 +756,15 @@ class BookingUltraAppointment
 	
 	public function bup_update_booking_info()
 	{
+		
 		check_ajax_referer('ajax-new_appointment' );
+		if ( !current_user_can( 'manage_options' ) ) 
+		die();
 		global $wpdb, $bookingultrapro;	
 		
 		$html='';	
 			
-		$bup_custom_fields = esc_attr($_POST['custom_fields']);
+		$bup_custom_fields = $_POST['custom_fields'];
 		$booking_id = esc_attr($_POST['booking_id']);	
 		
 		$exploded = array();
@@ -790,6 +794,8 @@ class BookingUltraAppointment
 	public function bup_admin_payment_confirm()
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if ( !current_user_can( 'manage_options' ) ) 
+		die();
 		global $wpdb, $bookingultrapro;	
 		
 		$html='';	
@@ -836,7 +842,7 @@ class BookingUltraAppointment
 			
 		}
 		
-		echo $html;
+		echo escape_with_custom_html($html);
 		die();
 		
 				
@@ -895,7 +901,7 @@ class BookingUltraAppointment
 				</select>' ;
 		
 				
-		echo $html;		
+		echo escape_with_custom_html($html);		
 		die();
 	
 	}
@@ -972,11 +978,44 @@ class BookingUltraAppointment
 		$html .= '<p><strong>'.__('Done!. The appointment has been rescheduled. Below are the new details.','booking-ultra-pro').'</strong></p>';		
 		$html .= '<p>'.__('Appointment Details.','booking-ultra-pro').'</p>';
 		
-		$html .= '<p>'.__('Service: '.$service->service_title.'','booking-ultra-pro').'</p>' ;	
-		$html .= '<p>'.__('Date: '.$booking_day.'','booking-ultra-pro').'</p>' ;
-		$html .= '<p>'.__('Time: '.$booking_time.'','booking-ultra-pro').'</p>' ;
-		$html .= '<p>'.__('With: '.$staff_member->display_name.'','booking-ultra-pro').'</p>' ;
-		$html .= '<p>'.__('Cost: '.$currency.$amount.'','booking-ultra-pro').'</p>';
+// Translators: %s will be replaced with the service title. This string displays the name of the service being booked.
+$service_text = __('Service: %s', 'booking-ultra-pro');
+
+// Translators: %s will be replaced with the booking date. This string displays the date of the booking.
+$date_text = __('Date: %s', 'booking-ultra-pro');
+
+// Translators: %s will be replaced with the booking time. This string displays the time of the booking.
+$time_text = __('Time: %s', 'booking-ultra-pro');
+
+// Translators: %s will be replaced with the staff member's display name. This string shows the name of the staff member with whom the booking is made.
+$with_text = __('With: %s', 'booking-ultra-pro');
+
+// Translators: %1$s will be replaced with the currency symbol and %2$s with the amount. This string shows the cost of the booking.
+$cost_text = __('Cost: %1$s%2$s', 'booking-ultra-pro');
+
+// Dynamic content
+$service_title = $service->service_title; // Example dynamic content
+$booking_day = '2024-07-26'; // Example dynamic content
+$booking_time = '10:00 AM'; // Example dynamic content
+$staff_member_name = $staff_member->display_name; // Example dynamic content
+$currency = '$'; // Example dynamic content
+$amount = '100'; // Example dynamic content
+
+// Format the translatable strings with the dynamic content
+$formatted_service = sprintf($service_text, $service_title);
+$formatted_date = sprintf($date_text, $booking_day);
+$formatted_time = sprintf($time_text, $booking_time);
+$formatted_with = sprintf($with_text, $staff_member_name);
+$formatted_cost = sprintf($cost_text, $currency, $amount);
+
+// Append the formatted strings to $html with HTML tags
+$html .= '<p>' . $formatted_service . '</p>';
+$html .= '<p>' . $formatted_date . '</p>';
+$html .= '<p>' . $formatted_time . '</p>';
+$html .= '<p>' . $formatted_with . '</p>';
+$html .= '<p>' . $formatted_cost . '</p>';
+
+
 				
 		echo $html;		
 		die();
@@ -1029,7 +1068,7 @@ class BookingUltraAppointment
 		$html .= '<p>'.__('With: ','booking-ultra-pro').$staff_member->display_name.'</p>' ;
 		$html .= '<p>'.__('Cost: ','booking-ultra-pro').$currency.$amount.'</p>';
 				
-		echo $html;		
+		echo escape_with_custom_html($html);		
 		die();
 	
 	}
@@ -1126,7 +1165,7 @@ class BookingUltraAppointment
         </table>';
         
 				
-		echo $html;		
+		echo escape_with_custom_html($html);		
 		die();
 	
 	}
@@ -1235,11 +1274,44 @@ class BookingUltraAppointment
 		$html .= '<p>'.__('The appointment has been created.','booking-ultra-pro').'</p>';
 		$html .= '<p><strong>'.__('Appointment Details.','booking-ultra-pro').'</strong></p>';
 		
-		$html .= '<p>'.__('Service: '.$service->service_title.'','booking-ultra-pro').'</p>' ;	
-		$html .= '<p>'.__('Date: '.$booking_day.'','booking-ultra-pro').'</p>' ;
-		$html .= '<p>'.__('Time: '.$booking_time.'','booking-ultra-pro').'</p>' ;
-		$html .= '<p>'.__('With: '.$staff_member->display_name.'','booking-ultra-pro').'</p>' ;
-		$html .= '<p>'.__('Cost: '.$currency.$rowOrder->order_amount.'','booking-ultra-pro').'</p>';
+// Translators: %s will be replaced with the service title. This string displays the name of the service being booked.
+$service_text = __('Service: %s', 'booking-ultra-pro');
+
+// Translators: %s will be replaced with the booking date. This string displays the date of the booking.
+$date_text = __('Date: %s', 'booking-ultra-pro');
+
+// Translators: %s will be replaced with the booking time. This string displays the time of the booking.
+$time_text = __('Time: %s', 'booking-ultra-pro');
+
+// Translators: %s will be replaced with the staff member's display name. This string shows the name of the staff member with whom the booking is made.
+$with_text = __('With: %s', 'booking-ultra-pro');
+
+// Translators: %1$s will be replaced with the currency symbol and %2$s with the order amount. This string shows the cost of the booking.
+$cost_text = __('Cost: %1$s%2$s', 'booking-ultra-pro');
+
+// Dynamic content
+$service_title = $service->service_title; // Example dynamic content
+$booking_day = '2024-07-26'; // Example dynamic content
+$booking_time = '10:00 AM'; // Example dynamic content
+$staff_member_name = $staff_member->display_name; // Example dynamic content
+$currency = '$'; // Example dynamic content
+$order_amount = $rowOrder->order_amount; // Example dynamic content
+
+// Format the translatable strings with the dynamic content
+$formatted_service = sprintf($service_text, $service_title);
+$formatted_date = sprintf($date_text, $booking_day);
+$formatted_time = sprintf($time_text, $booking_time);
+$formatted_with = sprintf($with_text, $staff_member_name);
+$formatted_cost = sprintf($cost_text, $currency, $order_amount);
+
+// Append the formatted strings to $html with HTML tags
+$html .= '<p>' . $formatted_service . '</p>';
+$html .= '<p>' . $formatted_date . '</p>';
+$html .= '<p>' . $formatted_time . '</p>';
+$html .= '<p>' . $formatted_with . '</p>';
+$html .= '<p>' . $formatted_cost . '</p>';
+
+
 		
 		$response = array('booking_id' => $booking_id, 'content' => $html);
 		echo json_encode($response) ;			
@@ -1295,7 +1367,7 @@ class BookingUltraAppointment
 						$html .= ' </style>';			
 					}
 					
-					echo $html;	
+					echo escape_with_custom_html($html);	
 				}
 				
 			
@@ -1813,7 +1885,7 @@ class BookingUltraAppointment
 		$html .='</div>';
 				
 				
-		echo $html;
+		echo escape_with_custom_html($html);
 		die();
 	
 	}
@@ -1844,7 +1916,7 @@ class BookingUltraAppointment
 		
 		}
 		
-		echo $html;
+		echo escape_with_custom_html($html);
 		die();
 	
 	}
@@ -1913,7 +1985,7 @@ class BookingUltraAppointment
 		
 		$appointment = $this->get_one($appointment_id);		
 		$html = $this->get_status_legend($appointment->booking_status);
-		echo $html;
+		echo escape_with_custom_html($html);
 		die();
 		
 	}

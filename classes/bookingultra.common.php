@@ -107,7 +107,7 @@ class BookingUltraCommon
 		$qtip_style = '';
 
         $field_holder_id= $id.'_holder';
-        echo  "<tr valign=\"top\" id=\"$field_holder_id\">
+        echo "<tr valign=\"top\" id=\"$field_holder_id\">
         <th scope=\"row\"><label for=\"$id\">$label</label></th>
         <td>";
         $input_html = '';
@@ -144,12 +144,12 @@ class BookingUltraCommon
                         $v = $v['name'];
                     }
 
-                    echo '<option value="'.$k.'"';
+                    echo '<option value="'.esc_attr($k).'"';
                     if (isset($this->options[$id]) && $k == $this->options[$id]) {
                         echo ' selected="selected"';
                     }
                     echo '>';
-                    echo $v;
+                    echo esc_attr($v);
                     echo '</option>';
 
                 }
@@ -176,13 +176,13 @@ class BookingUltraCommon
                 
                 foreach ($pairs as $role_key => $role) {
                     if($default_role == $role_key){
-                        echo $this->check_box(array('name' => $id.'[]', 'id' => $id, 'value' => $role_key,'checked'=>'checked','disabled'=>'disabled')).$role.'<br/>';            
+                        echo esc_attr($this->check_box(array('name' => $id.'[]', 'id' => $id, 'value' => $role_key,'checked'=>'checked','disabled'=>'disabled')).$role.'<br/>');            
                     }else{
                         $checked_value = '';
                         if(is_array($selected_roles) && in_array($role_key,$selected_roles)){
                             $checked_value = $role_key;
                         }
-                        echo $this->check_box(array('name' => $id.'[]', 'id' => $id, 'value' => $role_key),$checked_value).$role.'<br/>';            
+                        echo esc_attr($this->check_box(array('name' => $id.'[]', 'id' => $id, 'value' => $role_key),$checked_value).$role.'<br/>');            
                     }
                     
                 }
@@ -194,7 +194,7 @@ class BookingUltraCommon
 
         if($inline_help!='')
         {
-            echo '<a class="'.$qtip_classes.' uultra-tooltip" title="' . $inline_help . '" '.$qtip_style.'><i class="fa fa-info-circle reg_tooltip"></i></a>';
+            echo '<a class="'.$qtip_classes.' uultra-tooltip" title="' . $inline_help . '" '.esc_attr($qtip_style).'><i class="fa fa-info-circle reg_tooltip"></i></a>';
         }
 
 
@@ -204,7 +204,7 @@ class BookingUltraCommon
         if (is_array($extra)) {
             echo "<div class=\"helper-wrap\">";
             foreach ($extra as $a) {
-                echo $a;
+                echo esc_attr($a);
             }
             echo "</div>";
         }

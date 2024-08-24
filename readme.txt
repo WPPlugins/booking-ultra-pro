@@ -1,9 +1,9 @@
 === Booking Ultra Pro Appointments Booking Calendar Plugin===
 Contributors: deetronix
-Tags: appointments, availability, availability calendar, booking, booking calendar, booking form, booking system, bookings, calendar, online booking calendar, reservation plugin, schedule, scheduling, paypal, stripe, reservations, reservation, group bookings, flexible pricing, google calendar, room bookings, time slots, shopping cart, multiple services
+Tags: appointments, online booking calendar,  scheduling, reservation, group bookings
 Requires at least: 4.0
-Tested up to: 6.4.3
-Stable tag: 1.1.13
+Tested up to: 6.6.1
+Stable tag: 1.1.14
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -170,7 +170,11 @@ Initial release.
 
 == Changelog ==
 
-= 1.1.13 (10-03-2023) =
+= 1.1.14 (21-08-2024) =
+* Fix - Security vulnerabilities Patched. 
+* Tested up to: 6.6.1
+
+= 1.1.13 (10-03-2024) =
 * Fix - Security vulnerabilities Patched. 
 * Fix - Send Email Notifications to Admin not working, fixed. 
 * Fix - Custom Success Page Redirect/Redirect Cancellation link  options not working for php 8 and above, fixed. 

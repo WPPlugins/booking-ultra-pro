@@ -150,6 +150,8 @@ class BookingUltraMaintenance {
 		
 		if ($pending_count > 0)
 		{
+			// Translators: %s will be replaced with HTML markup displaying the count of pending updates. This string is used for the maintenance label in the menu.
+
 			$menu_label = sprintf( __( 'Maintenance %s','bookingup' ), "<span class='update-plugins count-$pending_count' title='$pending_title'><span class='update-count'>" . number_format_i18n($pending_count) . "</span></span>" );
 			
 		} else {
@@ -158,7 +160,8 @@ class BookingUltraMaintenance {
 		}
 		
 		
-	
+	// Translators: %d will be replaced with the number of pending bookings. This string is used to display the number of bookings that are pending.
+
 		$pending_title = esc_attr( sprintf(__( '%d  pending bookings','booking-ultra-pro'), $pending_count ) );
 		
 		add_submenu_page( 'bookingultra', __('Maintenance','booking-ultra-pro'), $menu_label, 'manage_options', 'bup-maintenance', array(&$this, 'admin_page') );
@@ -194,14 +197,14 @@ class BookingUltraMaintenance {
 				endif;
 			endforeach;
 			foreach ( $links as $link )
-				echo $link;
+				echo escape_with_custom_html($link);
 	}
 
 	function get_tab_content() {
 		$screen = get_current_screen();
 		if( strstr($screen->id, $this->subslug ) ) {
 			if ( isset ( $_GET['tab'] ) ) {
-				$tab = esc_attr($_GET['tab']);
+				$tab = sanitize_file_name($_GET['tab']);
 			} else {
 				$tab = $this->default_tab;
 			}
@@ -225,16 +228,16 @@ class BookingUltraMaintenance {
 				
 	?>
 	
-		<div class="wrap <?php echo $this->slug; ?>-admin">
+		<div class="wrap <?php echo esc_attr($this->slug); ?>-admin">
         
-           <h2>BOOKING ULTRA PRO - <?php _e('Maintenance','booking-ultra-pro'); ?></h2>
+           <h2>BOOKING ULTRA PRO - <?php esc_html_e('Maintenance','booking-ultra-pro'); ?></h2>
            
            <div id="icon-users" class="icon32"></div>
 			
 						
 			<h2 class="nav-tab-wrapper"><?php $this->admin_tabs(); ?></h2>
 
-			<div class="<?php echo $this->slug; ?>-admin-contain">
+			<div class="<?php echo esc_attr($this->slug); ?>-admin-contain">
 				
 				<?php $this->get_tab_content(); ?>
 				

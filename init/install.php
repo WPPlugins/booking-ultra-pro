@@ -14,7 +14,7 @@ class BookingUltra_Install
 
       global $wpdb, $bookingultrapro;
       $table  = $wpdb->prefix . "bup_categories";
-      $query  = "SELECT cate_name FROM $table";
+    $query = $wpdb->prepare("SELECT cate_name FROM %s", $table);
       $result = $wpdb->get_results($query, ARRAY_A);      
       if ( $wpdb->num_rows == 0 ) {
 

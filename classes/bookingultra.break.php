@@ -43,6 +43,8 @@ class BookingUltraBreak
 	public function break_add_confirm()
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if ( !current_user_can( 'manage_options' ) ) 
+		die();
 		global  $bookingultrapro , $wpdb;
 		
 		$staff_id = esc_attr($_POST['staff_id']);
@@ -68,11 +70,11 @@ class BookingUltraBreak
 			$wpdb->insert( $wpdb->prefix . 'bup_staff_availability_breaks', $new_record, array( '%d', '%d', '%d', '%s', '%s'));
 			
 			
-			$html = __('Done!', 'booking-ultra-pro')	;
+			$html = esc_html__('Done!', 'booking-ultra-pro')	;
 			
 		}else{
 			
-			$html = __('ERROR. Duplicated Break!', 'booking-ultra-pro')	;
+			$html = esc_html__('ERROR. Duplicated Break!', 'booking-ultra-pro')	;
 			
 		
 		}
@@ -282,6 +284,8 @@ class BookingUltraBreak
 	public function delete_break()
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if ( !current_user_can( 'manage_options' ) ) 
+		die();
 		global  $bookingultrapro , $wpdb;
 		
 		$staff_id = esc_attr($_POST['staff_id']);

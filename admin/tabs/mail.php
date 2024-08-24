@@ -1,7 +1,7 @@
 <?php 
 global $bookingultrapro,   $bupcomplement;
 ?>
-<h1><?php _e('Advanced Email Options','booking-ultra-pro'); ?></h1>
+<h1><?php esc_html_e('Advanced Email Options','booking-ultra-pro'); ?></h1>
 <form method="post" action="" id="b_frm_settings" name="b_frm_settings">
         <?php wp_nonce_field( 'bup_setting_page' ); ?>
 <input type="hidden" name="update_settings" />
@@ -9,11 +9,11 @@ global $bookingultrapro,   $bupcomplement;
 <input type="hidden" name="email_template" id="email_template" />
 
 
-  <p><?php _e('Here you can control how Booking Ultra Pro will send the notification to your users.','booking-ultra-pro'); ?></p>
+  <p><?php esc_html_e('Here you can control how Booking Ultra Pro will send the notification to your users.','booking-ultra-pro'); ?></p>
 
 
 
- <h3><?php _e('Privacy','booking-ultra-pro'); ?></h3>
+ <h3><?php esc_html_e('Privacy','booking-ultra-pro'); ?></h3>
  
  <div class="bup-sect  ">  
    <table class="form-table">
@@ -120,10 +120,10 @@ $this->create_plugin_setting(
  
  </div>
  
- <h3><?php _e('SMTP Settings','booking-ultra-pro'); ?></h3>
+ <h3><?php esc_html_e('SMTP Settings','booking-ultra-pro'); ?></h3>
  
  <div class="bup-sect  ">
-  <p> <strong><?php _e('This options should be set only if you have chosen to send email via SMTP','booking-ultra-pro'); ?></strong></p>
+  <p> <strong><?php esc_html_e('This options should be set only if you have chosen to send email via SMTP','booking-ultra-pro'); ?></strong></p>
  
   <table class="form-table">
  <?php
@@ -196,7 +196,7 @@ $this->create_plugin_setting(
  
  <?php if(isset($bupcomplement))
 {?>
- <p><strong><?php _e('This options should be set only if you have chosen to send email via Mandrill','booking-ultra-pro'); ?></strong></p>
+ <p><strong><?php esc_html_e('This options should be set only if you have chosen to send email via Mandrill','booking-ultra-pro'); ?></strong></p>
 
 </div>
 
@@ -218,9 +218,9 @@ $this->create_plugin_setting(
 
 <?php }?>
 <div class="bup-sect bup-sect-border  ">
-  <h3><?php _e('Admin Message New Booking','booking-ultra-pro'); ?> <span class="bup-main-close-open-tab"><a href="#" title="<?php _e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="1"><i class="fa fa-sort-desc" id="bup-close-open-icon-1"></i></a></span></h3>
+  <h3><?php esc_html_e('Admin Message New Booking','booking-ultra-pro'); ?> <span class="bup-main-close-open-tab"><a href="#" title="<?php esc_html_e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="1"><i class="fa fa-sort-desc" id="bup-close-open-icon-1"></i></a></span></h3>
   
-  <p><?php _e('This is the welcome email that is sent to the admin when a new booking is generated.','booking-ultra-pro'); ?></p>
+  <p><?php esc_html_e('This is the welcome email that is sent to the admin when a new booking is generated.','booking-ultra-pro'); ?></p>
 <div class="bup-sect bp-messaging-hidden" id="bup-main-cont-home-1">  
    <table class="form-table">
 
@@ -249,7 +249,7 @@ $this->create_plugin_setting(
 <tr>
 
 <th></th>
-<td><input type="button" value="<?php _e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_new_booking_admin'></td>
+<td><input type="button" value="<?php esc_html_e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_new_booking_admin'></td>
 
 </tr>	
 
@@ -260,9 +260,9 @@ $this->create_plugin_setting(
 </div>
 
 <div class="bup-sect  bup-sect-border">
-  <h3><?php _e('Staff Message New Booking','booking-ultra-pro'); ?><span class="bup-main-close-open-tab"><a href="#" title="<?php _e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="2"><i class="fa fa-sort-desc" id="bup-close-open-icon-2"></i></a></span></h3>
+  <h3><?php esc_html_e('Staff Message New Booking','booking-ultra-pro'); ?><span class="bup-main-close-open-tab"><a href="#" title="<?php esc_html_e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="2"><i class="fa fa-sort-desc" id="bup-close-open-icon-2"></i></a></span></h3>
   
-  <p><?php _e('This is the welcome email that is sent to the staff member when a new booking is generated.','booking-ultra-pro'); ?></p>
+  <p><?php esc_html_e('This is the welcome email that is sent to the staff member when a new booking is generated.','booking-ultra-pro'); ?></p>
 <div class="bup-sect bp-messaging-hidden" id="bup-main-cont-home-2">  
   
    <table class="form-table">
@@ -292,7 +292,7 @@ $this->create_plugin_setting(
 <tr>
 
 <th></th>
-<td><input type="button" value="<?php _e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_new_booking_staff'></td>
+<td><input type="button" value="<?php esc_html_e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_new_booking_staff'></td>
 
 </tr>	
 </table> 
@@ -302,9 +302,9 @@ $this->create_plugin_setting(
 
 
 <div class="bup-sect  bup-sect-border">
-  <h3><?php _e('Client Message New Booking','booking-ultra-pro'); ?> <span class="bup-main-close-open-tab"><a href="#" title="<?php _e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="3"><i class="fa fa-sort-desc" id="bup-close-open-icon-3"></i></a></span></h3>
+  <h3><?php esc_html_e('Client Message New Booking','booking-ultra-pro'); ?> <span class="bup-main-close-open-tab"><a href="#" title="<?php esc_html_e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="3"><i class="fa fa-sort-desc" id="bup-close-open-icon-3"></i></a></span></h3>
   
-  <p><?php _e('This is the welcome email that is sent to the client when a new booking is generated.','booking-ultra-pro'); ?></p>
+  <p><?php esc_html_e('This is the welcome email that is sent to the client when a new booking is generated.','booking-ultra-pro'); ?></p>
 <div class="bup-sect bp-messaging-hidden" id="bup-main-cont-home-3">  
   
    <table class="form-table">
@@ -336,7 +336,7 @@ $this->create_plugin_setting(
 <tr>
 
 <th></th>
-<td><input type="button" value="<?php _e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_new_booking_client'></td>
+<td><input type="button" value="<?php esc_html_e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_new_booking_client'></td>
 
 </tr>	
 </table> 
@@ -344,9 +344,9 @@ $this->create_plugin_setting(
 </div>
 
 <div class="bup-sect  bup-sect-border">
-  <h3><?php _e('Reschedule Message For Clients','booking-ultra-pro'); ?> <span class="bup-main-close-open-tab"><a href="#" title="<?php _e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="4"><i class="fa fa-sort-desc" id="bup-close-open-icon-4"></i></a></span></h3>
+  <h3><?php esc_html_e('Reschedule Message For Clients','booking-ultra-pro'); ?> <span class="bup-main-close-open-tab"><a href="#" title="<?php esc_html_e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="4"><i class="fa fa-sort-desc" id="bup-close-open-icon-4"></i></a></span></h3>
   
-  <p><?php _e('This message is sent to the CLIENT when an appointment is rescheduled.','booking-ultra-pro'); ?></p>
+  <p><?php esc_html_e('This message is sent to the CLIENT when an appointment is rescheduled.','booking-ultra-pro'); ?></p>
  <div class="bup-sect bp-messaging-hidden" id="bup-main-cont-home-4">  
  
    <table class="form-table">
@@ -378,7 +378,7 @@ $this->create_plugin_setting(
 <tr>
 
 <th></th>
-<td><input type="button" value="<?php _e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_reschedule'></td>
+<td><input type="button" value="<?php esc_html_e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_reschedule'></td>
 
 </tr>	
 </table> 
@@ -387,9 +387,9 @@ $this->create_plugin_setting(
 </div>
 
 <div class="bup-sect  bup-sect-border">
-  <h3><?php _e('Reschedule Message For Staff Member','booking-ultra-pro'); ?><span class="bup-main-close-open-tab"><a href="#" title="<?php _e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="5"><i class="fa fa-sort-desc" id="bup-close-open-icon-5"></i></a></span></h3>
+  <h3><?php esc_html_e('Reschedule Message For Staff Member','booking-ultra-pro'); ?><span class="bup-main-close-open-tab"><a href="#" title="<?php esc_html_e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="5"><i class="fa fa-sort-desc" id="bup-close-open-icon-5"></i></a></span></h3>
   
-  <p><?php _e('This message is sent to the STAFF MEMBER when an appointment is rescheduled.','booking-ultra-pro'); ?></p>
+  <p><?php esc_html_e('This message is sent to the STAFF MEMBER when an appointment is rescheduled.','booking-ultra-pro'); ?></p>
 <div class="bup-sect bp-messaging-hidden" id="bup-main-cont-home-5">  
   
    <table class="form-table">
@@ -421,7 +421,7 @@ $this->create_plugin_setting(
 <tr>
 
 <th></th>
-<td><input type="button" value="<?php _e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_reschedule_staff'></td>
+<td><input type="button" value="<?php esc_html_e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_reschedule_staff'></td>
 
 </tr>	
 </table> 
@@ -431,9 +431,9 @@ $this->create_plugin_setting(
 
 
 <div class="bup-sect  bup-sect-border">
-  <h3><?php _e('Reschedule Message For The Admin','booking-ultra-pro'); ?> <span class="bup-main-close-open-tab"><a href="#" title="<?php _e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="6"><i class="fa fa-sort-desc" id="bup-close-open-icon-6"></i></a></span></h3>
+  <h3><?php esc_html_e('Reschedule Message For The Admin','booking-ultra-pro'); ?> <span class="bup-main-close-open-tab"><a href="#" title="<?php esc_html_e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="6"><i class="fa fa-sort-desc" id="bup-close-open-icon-6"></i></a></span></h3>
   
-  <p><?php _e('This message is sent to the ADMIN when an appointment is rescheduled.','booking-ultra-pro'); ?></p>
+  <p><?php esc_html_e('This message is sent to the ADMIN when an appointment is rescheduled.','booking-ultra-pro'); ?></p>
 <div class="bup-sect bp-messaging-hidden" id="bup-main-cont-home-6">  
   
    <table class="form-table">
@@ -465,7 +465,7 @@ $this->create_plugin_setting(
 <tr>
 
 <th></th>
-<td><input type="button" value="<?php _e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_reschedule_admin'></td>
+<td><input type="button" value="<?php esc_html_e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_reschedule_admin'></td>
 
 </tr>	
 </table> 
@@ -476,9 +476,9 @@ $this->create_plugin_setting(
 
 
 <div class="bup-sect  bup-sect-border">
-  <h3><?php _e('Bank Payment Message For the Client','booking-ultra-pro'); ?> <span class="bup-main-close-open-tab"><a href="#" title="<?php _e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="7"><i class="fa fa-sort-desc" id="bup-close-open-icon-7"></i></a></span></h3>
+  <h3><?php esc_html_e('Bank Payment Message For the Client','booking-ultra-pro'); ?> <span class="bup-main-close-open-tab"><a href="#" title="<?php esc_html_e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="7"><i class="fa fa-sort-desc" id="bup-close-open-icon-7"></i></a></span></h3>
   
-  <p><?php _e('This message will be sent to the client when the selected payment method is bank.','booking-ultra-pro'); ?></p>
+  <p><?php esc_html_e('This message will be sent to the client when the selected payment method is bank.','booking-ultra-pro'); ?></p>
 <div class="bup-sect bp-messaging-hidden" id="bup-main-cont-home-7">  
   
    <table class="form-table">
@@ -510,7 +510,7 @@ $this->create_plugin_setting(
 <tr>
 
 <th></th>
-<td><input type="button" value="<?php _e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_bank_payment'></td>
+<td><input type="button" value="<?php esc_html_e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_bank_payment'></td>
 
 </tr>	
 </table> 
@@ -520,9 +520,9 @@ $this->create_plugin_setting(
 
 
 <div class="bup-sect bup-sect-border ">
-  <h3><?php _e('Bank Payment Message For the Admin','booking-ultra-pro'); ?><span class="bup-main-close-open-tab"><a href="#" title="<?php _e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="8"><i class="fa fa-sort-desc" id="bup-close-open-icon-8"></i></a></span></h3>
+  <h3><?php esc_html_e('Bank Payment Message For the Admin','booking-ultra-pro'); ?><span class="bup-main-close-open-tab"><a href="#" title="<?php esc_html_e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="8"><i class="fa fa-sort-desc" id="bup-close-open-icon-8"></i></a></span></h3>
   
-  <p><?php _e('This message will be sent to the admin when the selected payment method is bank.','booking-ultra-pro'); ?></p>
+  <p><?php esc_html_e('This message will be sent to the admin when the selected payment method is bank.','booking-ultra-pro'); ?></p>
 <div class="bup-sect bp-messaging-hidden" id="bup-main-cont-home-8">  
   
    <table class="form-table">
@@ -554,7 +554,7 @@ $this->create_plugin_setting(
 <tr>
 
 <th></th>
-<td><input type="button" value="<?php _e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_bank_payment_admin'></td>
+<td><input type="button" value="<?php esc_html_e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_bank_payment_admin'></td>
 
 </tr>	
 </table> 
@@ -563,9 +563,9 @@ $this->create_plugin_setting(
 </div>
 
 <div class="bup-sect  bup-sect-border">
-  <h3><?php _e('Bank Payment Message For the Staff','booking-ultra-pro'); ?><span class="bup-main-close-open-tab"><a href="#" title="<?php _e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="88"><i class="fa fa-sort-desc" id="bup-close-open-icon-88"></i></a></span></h3>
+  <h3><?php esc_html_e('Bank Payment Message For the Staff','booking-ultra-pro'); ?><span class="bup-main-close-open-tab"><a href="#" title="<?php esc_html_e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="88"><i class="fa fa-sort-desc" id="bup-close-open-icon-88"></i></a></span></h3>
   
-  <p><?php _e('This message will be sent to the staff member when the selected payment method is bank.','booking-ultra-pro'); ?></p>
+  <p><?php esc_html_e('This message will be sent to the staff member when the selected payment method is bank.','booking-ultra-pro'); ?></p>
 <div class="bup-sect bp-messaging-hidden" id="bup-main-cont-home-88">  
   
    <table class="form-table">
@@ -597,7 +597,7 @@ $this->create_plugin_setting(
 <tr>
 
 <th></th>
-<td><input type="button" value="<?php _e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_bank_payment_staff'></td>
+<td><input type="button" value="<?php esc_html_e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_bank_payment_staff'></td>
 
 </tr>	
 </table> 
@@ -607,9 +607,9 @@ $this->create_plugin_setting(
 
 
 <div class="bup-sect  bup-sect-border">
-  <h3><?php _e('Appointment Status Changed Admin Email','booking-ultra-pro'); ?><span class="bup-main-close-open-tab"><a href="#" title="<?php _e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="9"><i class="fa fa-sort-desc" id="bup-close-open-icon-9"></i></a></span></h3>
+  <h3><?php esc_html_e('Appointment Status Changed Admin Email','booking-ultra-pro'); ?><span class="bup-main-close-open-tab"><a href="#" title="<?php esc_html_e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="9"><i class="fa fa-sort-desc" id="bup-close-open-icon-9"></i></a></span></h3>
   
-  <p><?php _e('This message will be sent to the admin when status of an appointment changes.','booking-ultra-pro'); ?></p>
+  <p><?php esc_html_e('This message will be sent to the admin when status of an appointment changes.','booking-ultra-pro'); ?></p>
 <div class="bup-sect bp-messaging-hidden" id="bup-main-cont-home-9">  
   
    <table class="form-table">
@@ -641,7 +641,7 @@ $this->create_plugin_setting(
 <tr>
 
 <th></th>
-<td><input type="button" value="<?php _e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_appo_status_changed_admin'></td>
+<td><input type="button" value="<?php esc_html_e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_appo_status_changed_admin'></td>
 
 </tr>	
 </table> 
@@ -650,9 +650,9 @@ $this->create_plugin_setting(
 </div>
 
 <div class="bup-sect  bup-sect-border">
-  <h3><?php _e('Appointment Status Changed Staff Email','booking-ultra-pro'); ?> <span class="bup-main-close-open-tab"><a href="#" title="<?php _e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="10"><i class="fa fa-sort-desc" id="bup-close-open-icon-10"></i></a></span></h3>
+  <h3><?php esc_html_e('Appointment Status Changed Staff Email','booking-ultra-pro'); ?> <span class="bup-main-close-open-tab"><a href="#" title="<?php esc_html_e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="10"><i class="fa fa-sort-desc" id="bup-close-open-icon-10"></i></a></span></h3>
   
-  <p><?php _e('This message will be sent to the staff member when status of an appointment changes.','booking-ultra-pro'); ?></p>
+  <p><?php esc_html_e('This message will be sent to the staff member when status of an appointment changes.','booking-ultra-pro'); ?></p>
  <div class="bup-sect bp-messaging-hidden" id="bup-main-cont-home-10">  
  
    <table class="form-table">
@@ -684,7 +684,7 @@ $this->create_plugin_setting(
 <tr>
 
 <th></th>
-<td><input type="button" value="<?php _e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_appo_status_changed_staff'></td>
+<td><input type="button" value="<?php esc_html_e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_appo_status_changed_staff'></td>
 
 </tr>	
 </table> 
@@ -693,9 +693,9 @@ $this->create_plugin_setting(
 </div>
 
 <div class="bup-sect bup-sect-border ">
-  <h3><?php _e('Appointment Status Changed Client Email','booking-ultra-pro'); ?><span class="bup-main-close-open-tab"><a href="#" title="<?php _e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="11"><i class="fa fa-sort-desc" id="bup-close-open-icon-11"></i></a></span></h3>
+  <h3><?php esc_html_e('Appointment Status Changed Client Email','booking-ultra-pro'); ?><span class="bup-main-close-open-tab"><a href="#" title="<?php esc_html_e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="11"><i class="fa fa-sort-desc" id="bup-close-open-icon-11"></i></a></span></h3>
   
-  <p><?php _e('This message will be sent to the client when status of an appointment changes.','booking-ultra-pro'); ?></p>
+  <p><?php esc_html_e('This message will be sent to the client when status of an appointment changes.','booking-ultra-pro'); ?></p>
 <div class="bup-sect bp-messaging-hidden" id="bup-main-cont-home-11">  
   
    <table class="form-table">
@@ -727,7 +727,7 @@ $this->create_plugin_setting(
 <tr>
 
 <th></th>
-<td><input type="button" value="<?php _e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_appo_status_changed_client'></td>
+<td><input type="button" value="<?php esc_html_e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_appo_status_changed_client'></td>
 
 </tr>	
 </table> 
@@ -737,9 +737,9 @@ $this->create_plugin_setting(
 <?php if(isset($bupcomplement))
 {?>
 <div class="bup-sect  bup-sect-border">
-  <h3><?php _e('Staff Password Change','booking-ultra-pro'); ?> <span class="bup-main-close-open-tab"><a href="#" title="<?php _e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="12"><i class="fa fa-sort-desc" id="bup-close-open-icon-12"></i></a></span></h3>
+  <h3><?php esc_html_e('Staff Password Change','booking-ultra-pro'); ?> <span class="bup-main-close-open-tab"><a href="#" title="<?php esc_html_e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="12"><i class="fa fa-sort-desc" id="bup-close-open-icon-12"></i></a></span></h3>
   
-  <p><?php _e('This message will be sent to the staff member every time the password is changed in the staff account.','booking-ultra-pro'); ?></p>
+  <p><?php esc_html_e('This message will be sent to the staff member every time the password is changed in the staff account.','booking-ultra-pro'); ?></p>
 <div class="bup-sect bp-messaging-hidden" id="bup-main-cont-home-12">  
   
    <table class="form-table">
@@ -771,7 +771,7 @@ $this->create_plugin_setting(
 <tr>
 
 <th></th>
-<td><input type="button" value="<?php _e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_password_change_staff'></td>
+<td><input type="button" value="<?php esc_html_e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_password_change_staff'></td>
 
 </tr>	
 </table> 
@@ -781,9 +781,9 @@ $this->create_plugin_setting(
 
 
 <div class="bup-sect  bup-sect-border">
-  <h3><?php _e('Password Reset Link','booking-ultra-pro'); ?>  <span class="bup-main-close-open-tab"><a href="#" title="<?php _e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="13"><i class="fa fa-sort-desc" id="bup-close-open-icon-13"></i></a></span></h3>
+  <h3><?php esc_html_e('Password Reset Link','booking-ultra-pro'); ?>  <span class="bup-main-close-open-tab"><a href="#" title="<?php esc_html_e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="13"><i class="fa fa-sort-desc" id="bup-close-open-icon-13"></i></a></span></h3>
   
-  <p><?php _e('This message will be sent to the staff member every time the password is changed in the staff account.','booking-ultra-pro'); ?></p>
+  <p><?php esc_html_e('This message will be sent to the staff member every time the password is changed in the staff account.','booking-ultra-pro'); ?></p>
 <div class="bup-sect bp-messaging-hidden" id="bup-main-cont-home-13">  
   
    <table class="form-table">
@@ -815,7 +815,7 @@ $this->create_plugin_setting(
 <tr>
 
 <th></th>
-<td><input type="button" value="<?php _e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_password_change_staff'></td>
+<td><input type="button" value="<?php esc_html_e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_password_change_staff'></td>
 
 </tr>	
 </table> 
@@ -825,9 +825,9 @@ $this->create_plugin_setting(
 
 
 <div class="bup-sect bup-sect-border ">
-  <h3><?php _e('Welcome Email For Staff Members','booking-ultra-pro'); ?>  <span class="bup-main-close-open-tab"><a href="#" title="<?php _e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="14"><i class="fa fa-sort-desc" id="bup-close-open-icon-14"></i></a></span></h3>
+  <h3><?php esc_html_e('Welcome Email For Staff Members','booking-ultra-pro'); ?>  <span class="bup-main-close-open-tab"><a href="#" title="<?php esc_html_e('Close','booking-ultra-pro'); ?>" class="bup-widget-home-colapsable" widget-id="14"><i class="fa fa-sort-desc" id="bup-close-open-icon-14"></i></a></span></h3>
   
-  <p><?php _e('This message will be sent to the staff member and it includes a welcome message along with a reset link, this will allow the staff members to manage their appointments','booking-ultra-pro'); ?></p>
+  <p><?php esc_html_e('This message will be sent to the staff member and it includes a welcome message along with a reset link, this will allow the staff members to manage their appointments','booking-ultra-pro'); ?></p>
 <div class="bup-sect bp-messaging-hidden" id="bup-main-cont-home-14">  
   
    <table class="form-table">
@@ -856,7 +856,7 @@ $this->create_plugin_setting(
 <tr>
 
 <th></th>
-<td><input type="button" value="<?php _e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_welcome_staff_link_message_body'></td>
+<td><input type="button" value="<?php esc_html_e('RESTORE DEFAULT TEMPLATE','booking-ultra-pro'); ?>" class="bup_restore_template button" b-template-id='email_welcome_staff_link_message_body'></td>
 
 </tr>	
 </table> 
@@ -869,7 +869,7 @@ $this->create_plugin_setting(
 <?php }?>
 
 <p class="submit">
-	<input type="submit" name="mail_setting_submit" id="mail_setting_submit" class="button button-primary" value="<?php _e('Save Changes','booking-ultra-pro'); ?>"  />
+	<input type="submit" name="mail_setting_submit" id="mail_setting_submit" class="button button-primary" value="<?php esc_html_e('Save Changes','booking-ultra-pro'); ?>"  />
 
 </p>
 

@@ -1040,7 +1040,7 @@ $query = $wpdb->prepare(
 		
 		if (  empty( $drOr) )
 		{
-			echo '<p>', __( 'You have no orders.', 'bookingup' ), '</p>';
+			echo esc_attr('<p>', __( 'You have no orders.', 'bookingup' ), '</p>');
 		}
 		else
 		{
@@ -1059,11 +1059,11 @@ $query = $wpdb->prepare(
 					<tr>
 						
                        
-						<th class="manage-column" ><?php _e( 'Order #', 'bookingup' ); ?></th>
-                        <th class="manage-column"><?php _e( 'Total', 'bookingup' ); ?></th>
-						<th class="manage-column"><?php _e( 'Date', 'bookingup' ); ?></th>
-						<th class="manage-column" ><?php _e( 'Package', 'bookingup' ); ?></th>
-                        <th class="manage-column" ><?php _e( 'Status', 'bookingup' ); ?></th>
+						<th class="manage-column" ><?php echo esc_html_e( 'Order #', 'bookingup' ); ?></th>
+                        <th class="manage-column"><?php echo esc_html_e( 'Total', 'bookingup' ); ?></th>
+						<th class="manage-column"><?php echo esc_html_e( 'Date', 'bookingup' ); ?></th>
+						<th class="manage-column" ><?php echo esc_html_e( 'Package', 'bookingup' ); ?></th>
+                        <th class="manage-column" ><?php echo esc_html_e( 'Status', 'bookingup' ); ?></th>
 					</tr>
 					</thead>
 					<tbody>
@@ -1083,11 +1083,11 @@ $query = $wpdb->prepare(
 						<tr>
 							                         
                             
-							<td>#<?php echo $order_id; ?></td>
-                            <td><?php echo  $currency_symbol.$order->order_amount?></td>
-							<td> <?php echo $order->order_date; ?></td>
-							<td><?php echo $package->package_name; ?></td>
-                            <td><?php echo $order->order_status; ?></td>
+							<td>#<?php echo esc_attr($order_id); ?></td>
+                            <td><?php echo  esc_attr($currency_symbol.$order->order_amount);?></td>
+							<td> <?php echo esc_attr($order->order_date); ?></td>
+							<td><?php echo esc_attr($package->package_name); ?></td>
+                            <td><?php echo esc_attr($order->order_status); ?></td>
                             
                             
 							<?php

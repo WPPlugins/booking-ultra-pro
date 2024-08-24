@@ -566,7 +566,7 @@ class BookingUltraUserRegister {
 							
 							}else{
 								
-								echo $res['message'];								
+								echo esc_attr($res['message']);								
 							
 							}
 						
@@ -596,7 +596,7 @@ class BookingUltraUserRegister {
 							
 							}else{
 								
-								echo $res['message'];								
+								echo esc_attr($res['message']);								
 							
 							}
 						
@@ -1007,7 +1007,7 @@ class BookingUltraUserRegister {
 							
 							}else{
 								
-								echo $res['message'];								
+								echo esc_attr($res['message']);								
 							
 							}
 						
@@ -1037,7 +1037,7 @@ class BookingUltraUserRegister {
 							
 							}else{
 								
-								echo $res['message'];								
+								echo esc_attr($res['message']);								
 							
 							}
 						

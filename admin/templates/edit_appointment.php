@@ -20,30 +20,29 @@ $booking_day = date('D, j F, Y', strtotime($booking_time_from));
 
 <div class="bup-adm-new-appointment bup-adm-schedule-info-bar">
 
-	 <strong><?php _e('Created on : ','booking-ultra-pro')?></strong> <?php echo date('m/d/Y', strtotime($appointment->booking_date));?> | <strong><?php _e('Appointment Date: ','booking-ultra-pro');?></strong> <?php echo $booking_day;?> <?php _e('at ','booking-ultra-pro');?> <?php echo $booking_time;?> | <strong><?php _e('Client: ','booking-ultra-pro');?></strong>	<?php echo $client->ID;?>, <?php echo $client->display_name;?> (<?php echo $client->user_email;?>)	(<?php echo get_user_meta($client->id,"reg_telephone", true);?>)           
+	 <strong><?php esc_html_e('Created on : ','booking-ultra-pro')?></strong> <?php echo date('m/d/Y', strtotime($appointment->booking_date));?> | <strong><?php esc_html_e('Appointment Date: ','booking-ultra-pro');?></strong> <?php echo esc_attr($booking_day);?> <?php esc_html_e('at ','booking-ultra-pro');?> <?php echo escape_with_custom_html($booking_time);?> | <strong><?php esc_html_e('Client: ','booking-ultra-pro');?></strong>	<?php echo esc_attr($client->ID);?>, <?php echo esc_attr($client->display_name);?> (<?php echo esc_attr($client->user_email);?>)	(<?php echo esc_attr(get_user_meta($client->id,"reg_telephone", true));?>)           
              
 </div>
-
 
 <div class="bup-adm-new-appointment">	
 
     <div class="bup-adm-frm-blocks" >               
                    
-        <div class="field-header"><?php _e('Select Service','booking-ultra-pro')?></div>                   
+        <div class="field-header"><?php esc_html_e('Select Service','booking-ultra-pro')?></div>                   
         <?php echo $bookingultrapro->service->get_categories_drop_down_admin($service_id);?>                            
                
    </div>
    
     <div class="bup-adm-frm-blocks" >
             
-        <div class="field-header"><?php _e('On or After','booking-ultra-pro')?> </div> 
+        <div class="field-header"><?php esc_html_e('On or After','booking-ultra-pro')?> </div> 
         <input type="text" class="bupro-datepicker" id="bup-start-date" value="<?php echo date($bookingultrapro->get_date_picker_date(), strtotime($appointment->booking_time_from))?>" />         
            
     </div>
         
      <div class="bup-adm-frm-blocks" id="bup-staff-booking-list" >
             
-              <div class="field-header"><?php _e('With','booking-ultra-pro')?>  </div> 
+              <div class="field-header"><?php esc_html_e('With','booking-ultra-pro')?>  </div> 
            
               <?php echo $bookingultrapro->userpanel->get_staff_list_front();?>          
      </div>  
@@ -58,18 +57,18 @@ $booking_day = date('D, j F, Y', strtotime($booking_time_from));
 
 <?php $app_status = $bookingultrapro->appointment->get_status_legend($appointment->booking_status);?>
 
-<p><strong><?php _e('Status','booking-ultra-pro')?></strong>: <span id="bup-app-status"> <?php echo $app_status?> </span> <span> <a href="#" id="bup-adm-update-appoint-status-btn" appointment-id="<?php echo $appointment_id?>" title="<?php _e('Change Status','booking-ultra-pro')?>"><i class="fa fa-edit"></i></a></span>  <p>
+<p><strong><?php esc_html_e('Status','booking-ultra-pro')?></strong>: <span id="bup-app-status"> <?php echo $app_status?> </span> <span> <a href="#" id="bup-adm-update-appoint-status-btn" appointment-id="<?php echo esc_attr($appointment_id)?>" title="<?php esc_html_e('Change Status','booking-ultra-pro')?>"><i class="fa fa-edit"></i></a></span>  <p>
 
 </div>
 <div class="bup-adm-check-av-button"  > 
          
-      <input type="checkbox" id="bup_re_schedule" name="bup_re_schedule" value="1"> <?php _e('Reschedule Appointment','booking-ultra-pro')?>
+      <input type="checkbox" id="bup_re_schedule" name="bup_re_schedule" value="1"> <?php esc_html_e('Reschedule Appointment','booking-ultra-pro')?>
          
 </div>
 
  <div class="bup-adm-check-av-button"  id="bup-availability-box-btn" style="display:none"> 
          
-       <button id="bup-adm-check-avail-btn-edit" class="bup-button-submit"><?php _e('Check Availability','booking-ultra-pro')?></button>
+       <button id="bup-adm-check-avail-btn-edit" class="bup-button-submit"><?php esc_html_e('Check Availability','booking-ultra-pro')?></button>
          
 </div> 
 
@@ -79,13 +78,13 @@ $booking_day = date('D, j F, Y', strtotime($booking_time_from));
 <input type="hidden" id="bup_client_id" value="">
 <input type="hidden" id="bup_service_staff" value="">
 <input type="hidden" id="bup_custom_form" value="">
-<input type="hidden" id="bup_appointment_id" value="<?php echo $appointment_id;?>">
+<input type="hidden" id="bup_appointment_id" value="<?php echo esc_attr($appointment_id);?>">
 
-<h3><?php _e('Availability','booking-ultra-pro')?> </h3>
+<h3><?php esc_html_e('Availability','booking-ultra-pro')?> </h3>
     
     <div class="bup-adm-availa-box" id="bup-steps-cont-res-edit" >  
     
-    <p> <?php _e('Please click on the Check Availability to display the available time slots.','booking-ultra-pro')?> </p>      
+    <p> <?php esc_html_e('Please click on the Check Availability to display the available time slots.','booking-ultra-pro')?> </p>      
                 
                
                
@@ -93,13 +92,13 @@ $booking_day = date('D, j F, Y', strtotime($booking_time_from));
     
      <div class="bup-adm-check-av-button-d"  > 
          
-      <input type="checkbox" id="bup_notify_client_reschedule" name="bup_notify_client_reschedule" value="1" checked="checked"> <?php _e('Send Notification To Client','booking-ultra-pro')?>
+      <input type="checkbox" id="bup_notify_client_reschedule" name="bup_notify_client_reschedule" value="1" checked="checked"> <?php esc_html_e('Send Notification To Client','booking-ultra-pro')?>
          
 </div>
     
     <div class="bup-adm-check-av-button-d"  id="bup-availability-box-btn"> 
          
-       <button id="bup-adm-confirm-reschedule-btn" class="bup-button-submit-changes"><?php _e('Confirm Reschedule ','booking-ultra-pro')?></button>
+       <button id="bup-adm-confirm-reschedule-btn" class="bup-button-submit-changes"><?php esc_html_e('Confirm Reschedule ','booking-ultra-pro')?></button>
          
 </div> 
     
@@ -118,15 +117,15 @@ $booking_day = date('D, j F, Y', strtotime($booking_time_from));
     
     <div class="bup-adm-check-av-button"  id="bup-addpayment-box-btn" > 
          
-       	<button id="bup-adm-update-info" class="bup-button-submit-changes"><?php _e('Update Info','booking-ultra-pro')?></button>
+       	<button id="bup-adm-update-info" class="bup-button-submit-changes"><?php esc_html_e('Update Info','booking-ultra-pro')?></button>
          
 		</div>
 </div>
 
 <?php if(isset($bupcomplement)){
 	
-	echo $bupcomplement->payment->get_payments_module();
-	echo $bupcomplement->note->get_admin_module();
+	echo $client->payment->get_payments_module();
+	echo $client->note->get_admin_module();
 	?>
 
 
@@ -136,6 +135,6 @@ $booking_day = date('D, j F, Y', strtotime($booking_time_from));
 
  <div class="bup-adm-check-av-button"  > 
          
-      <input type="checkbox" id="bup_notify_client" name="bup_notify_client" value="1"> <?php _e('Send Notification To Client','booking-ultra-pro')?>
+      <input type="checkbox" id="bup_notify_client" name="bup_notify_client" value="1"> <?php esc_html_e('Send Notification To Client','booking-ultra-pro')?>
          
 </div>

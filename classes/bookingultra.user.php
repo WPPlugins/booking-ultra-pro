@@ -49,6 +49,8 @@ class BookingUltraUser
 	public function disconnect_user_gcal()
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if ( !current_user_can( 'manage_options' ) ) 
+		die();
 		global $wpdb, $bookingultrapro, $bupcomplement;	
 		
 		$staff_id = esc_attr($_POST['user_id']);		
@@ -123,7 +125,9 @@ class BookingUltraUser
 
 				$html .= '<div id="show-tab-staffschedules" style="display: none">';
 				$html .= '<div class="bup-sect  bup-welcome-panel">';
-				$html .= '<div class="bup-field-separator"><label for="textfield">'.__('Schedule','booking-ultra-pro').':</label>'.$bookingultrapro->service->get_business_staff_business_hours($staff_id).'</div>';
+				//$html .= '<div class="bup-field-separator"><label for="textfield">'.__('Schedule','booking-ultra-pro').':</label>'.$bookingultrapro->service->get_business_staff_business_hours($staff_id).'</div>';
+				$html .= '<div class="bup-field-separator"><label for="textfield">'.__('Schedule','booking-ultra-pro').':</label>'.$bookingultrapro->service->show_new_staff_business_hours($staff_id).'</div>';
+
 				$html .= '<button id="showservices"type="button">Prev</button>';
 				$html .= '</div></div>';	
 
@@ -132,7 +136,24 @@ class BookingUltraUser
 				
 		}else{
 			
-			$html .= __( "If you need to add more than one staff member, please consider upgrading your plugin. The lite version allows you to have only one Staff Member. ", 'booking-ultra-pro' ). sprintf( __( '%s Click Here %s', 'booking-ultra-pro' ),'<a href="https://bookingultrapro.com/compare-packages.html" target="_blank">','</a>' ).__( 'to upgrade your plugin.','booking-ultra-pro');
+$part1 = __('If you need to add more than one staff member, please consider upgrading your plugin. The lite version allows you to have only one Staff Member.', 'booking-ultra-pro');
+
+// Translators: %1$s is the opening HTML anchor tag for a link, %2$s is the closing HTML anchor tag. This string is used to display a clickable link.
+$part2 = sprintf(
+	// Translators: %1$s is the opening HTML anchor tag for a link, %2$s is the closing HTML anchor tag. This string is used to display a clickable link.
+    __('%1$s Click Here %2$s', 'booking-ultra-pro'),
+    '<a href="https://bookingultrapro.com/compare-packages.html" target="_blank">',
+    '</a>'
+);
+
+
+
+			
+$part3 = __('to upgrade your plugin.', 'booking-ultra-pro');
+
+// Combine the parts
+$html .= $part1 . ' ' . $part2 . ' ' . $part3;
+
 			
 		}
 			
@@ -506,11 +527,11 @@ class BookingUltraUser
 				
 			
 			
-			echo $user_id;		
+			echo esc_attr($user_id);		
 		
 		}else{
 			
-			echo $error;		
+			echo esc_attr($error);		
 		
 		}
 		
@@ -601,6 +622,7 @@ class BookingUltraUser
 		$email2 = esc_attr($_POST['reg_email2']);
 		
 		
+		
 		if($email=='')
 		{
 			$error .=__('<strong>ERROR:</strong> Please input an email address.','booking-ultra-pro');			
@@ -642,7 +664,12 @@ class BookingUltraUser
 			
 			}
 			
-			echo __('<strong>Done!</strong>','booking-ultra-pro');			;		
+// Define the translatable text without HTML tags
+$translatable_text = __('Done!', 'booking-ultra-pro');
+
+// Output the translated text with HTML tags added separately
+echo '<strong>' . esc_html($translatable_text) . '</strong>';
+			;		
 		
 		}else{
 			
@@ -722,7 +749,7 @@ class BookingUltraUser
 		$html = '';
 		
 		$html .= '<div class="bup-sect-adm-edit">';
-		$html .= '<input type="hidden" value="'.$staff_id.'" id="staff_id" name="staff_id">';
+		$html .= '<input type="hidden" value="'.esc_attr($staff_id).'" id="staff_id" name="staff_id">';
 		
 		$html .= '<ul class="bup-details-staff-sections">';
 		
@@ -736,9 +763,9 @@ class BookingUltraUser
 		
 		$html .='<div id="bup-widget-adm-cont-id-1" class="bup-staff-details">';
 		
-		$html .='<span class="bup-action-staff-id">'.__('ID: ','booking-ultra-pro').' '.$staff_id.' </span>';
+		$html .='<span class="bup-action-staff-id">'.__('ID: ','booking-ultra-pro').' '.esc_attr($staff_id).' </span>';
 		
-		$html .='<span class="bup-action-staff"><a href="#" id="ubp-staff-member-delete"  title="'.__('Delete','booking-ultra-pro').'" staff-id="'.$staff_id.'" ><i class="fa fa-trash-o"></i></a> </span>';
+		$html .='<span class="bup-action-staff"><a href="#" id="ubp-staff-member-delete"  title="'.__('Delete','booking-ultra-pro').'" staff-id="'.esc_attr($staff_id).'" ><i class="fa fa-trash-o"></i></a> </span>';
 		
 		$html .= $this->get_staff_personal_details($staff_id);
 		$html .= '</div>';
@@ -964,14 +991,14 @@ class BookingUltraUser
 		$html .= '</div>';
 		
 		$html .=' <p class="submit">
-	<button name="ubp-save-acc-settings-staff" id="ubp-save-acc-settings-staff" class="bup-button-submit-changes" ubp-staff-id= "'.$staff_id.'">'.__('Save Settings','booking-ultra-pro').'	</button>&nbsp; <span id="bup-loading-animation-acc-setting-staff">  <img src="'.BOOKINGUP_URL.'admin/images/loaderB16.gif" width="16" height="16" /> &nbsp; '.__('Please wait ...','booking-ultra-pro').' </span>
+	<button name="ubp-save-acc-settings-staff" id="ubp-save-acc-settings-staff" class="bup-button-submit-changes" ubp-staff-id= "'.esc_attr($staff_id).'">'.__('Save Settings','booking-ultra-pro').'	</button>&nbsp; <span id="bup-loading-animation-acc-setting-staff">  <img src="'.BOOKINGUP_URL.'admin/images/loaderB16.gif" width="16" height="16" /> &nbsp; '.__('Please wait ...','booking-ultra-pro').' </span>
 	
 	</p>';
 	
 		$html .= '<p><i class="fa fa-info-circle"></i> '.__('You can use the following button to send a password reset link to this staff member. The reset will allow the staff meber to login and manage their appointments','booking-ultra-pro').'</p>';
 			
 		$html .=' <p class="submit">
-		<button name="ubp-save-acc-send-reset-link-staff" id="ubp-save-acc-send-reset-link-staff" class="bup-button-submit-changes" ubp-staff-id= "'.$staff_id.'"><i class="fa fa-refresh "></i> '.__('Send Password Reset Link','booking-ultra-pro').'	</button>&nbsp; <span id="bup-loading-animation-acc-resetlink-staff">  <img src="'.BOOKINGUP_URL.'admin/images/loaderB16.gif" width="16" height="16" /> &nbsp; '.__('Please wait ...','booking-ultra-pro').' </span> <p id="bup-acc-resetlink-staff-message">   </p>
+		<button name="ubp-save-acc-send-reset-link-staff" id="ubp-save-acc-send-reset-link-staff" class="bup-button-submit-changes" ubp-staff-id= "'.esc_attr($staff_id).'"><i class="fa fa-refresh "></i> '.__('Send Password Reset Link','booking-ultra-pro').'	</button>&nbsp; <span id="bup-loading-animation-acc-resetlink-staff">  <img src="'.BOOKINGUP_URL.'admin/images/loaderB16.gif" width="16" height="16" /> &nbsp; '.__('Please wait ...','booking-ultra-pro').' </span> <p id="bup-acc-resetlink-staff-message">   </p>
 		
 		</p>';
 		
@@ -1013,6 +1040,8 @@ class BookingUltraUser
 	public function update_user_account_settings()
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if ( !current_user_can( 'manage_options' ) ) 
+		die();
 		global $wpdb, $bookingultrapro;
 		
 		
@@ -1056,7 +1085,7 @@ class BookingUltraUser
 		
 		
 		$html .='<div class="bup-profile-field" >';		
-		$html .='<label class="bup-field-type" for="display_name"><span>'.$bookingultrapro->userpanel->get_user_pic( $staff_id, 80, 'avatar', null, null, false).' <div class="bup-div-for-avatar-upload"> <a href="?page=bookingultra-users&avatar='.$staff_id.'"><button name="bup-button-change-avatar" id="bup-button-change-avatar" class="bup-button-change-avatar" type="link"><span><i class="fa fa-camera"></i></span>'.__('Update Pic','booking-ultra-pro').'	</button></a></div></span>
+		$html .='<label class="bup-field-type" for="display_name"><span>'.$bookingultrapro->userpanel->get_user_pic( $staff_id, 80, 'avatar', null, null, false).' <div class="bup-div-for-avatar-upload"> <a href="?page=bookingultra-users&avatar='.esc_attr($staff_id).'"><button name="bup-button-change-avatar" id="bup-button-change-avatar" class="bup-button-change-avatar" type="link"><span><i class="fa fa-camera"></i></span>'.__('Update Pic','booking-ultra-pro').'	</button></a></div></span>
 		
 		</label>';
 		
@@ -1167,7 +1196,7 @@ class BookingUltraUser
 				$html .= "<p>".__('Select Your Calendar:','booking-ultra-pro')."</p>";
 				$html .= "<p>".$this->get_calendar_list_drop($staff_id)."</p>";
 					
-				$html .= '<p> <button name="bup-backenedb-set-gacal-adm" id="bup-backenedb-set-gacal-adm" class="bup-button-submit-changes" staff-id="'.$staff_id.'">'.__('SET CALENDAR','booking-ultra-pro').'	</button> </p>';				
+				$html .= '<p> <button name="bup-backenedb-set-gacal-adm" id="bup-backenedb-set-gacal-adm" class="bup-button-submit-changes" staff-id="'.esc_attr($staff_id).'">'.__('SET CALENDAR','booking-ultra-pro').'	</button> </p>';				
 				$html .= "<p id='bup-gcal-message3'>&nbsp;</p>";			
 				
 				$google_calendar_default = $bookingultrapro->bup_get_user_meta($staff_id, 'google_calendar_default');
@@ -1199,6 +1228,8 @@ class BookingUltraUser
 	public function set_default_google_calendar()
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if ( !current_user_can( 'manage_options' ) ) 
+		die();
 		global $wpdb, $bookingultrapro;
 		$staff_id =esc_attr($_POST['staff_id']);		
 		$google_calendar = $_POST['google_calendar'];		
@@ -1411,7 +1442,7 @@ class BookingUltraUser
 					
 				
 			
-			$html .=' <p> <button name="bup-admin-edit-staff-service-save" id="bup-admin-edit-staff-location-save" class="bup-button-submit-changes" ubp-staff-id= "'.$staff_id.'">'.__('Save Changes','booking-ultra-pro').'</button>&nbsp; <span id="bup-loading-animation-services">  </span></p>';
+			$html .=' <p> <button name="bup-admin-edit-staff-service-save" id="bup-admin-edit-staff-location-save" class="bup-button-submit-changes" ubp-staff-id= "'.esc_attr($staff_id).'">'.__('Save Changes','booking-ultra-pro').'</button>&nbsp; <span id="bup-loading-animation-services">  </span></p>';
 			
 			
 		}	
@@ -1512,7 +1543,7 @@ class BookingUltraUser
 			}		
 			
 			
-			$html .=' <p> <button name="bup-admin-edit-staff-service-save" id="bup-admin-edit-staff-service-save" class="bup-button-submit-changes" ubp-staff-id= "'.$staff_id.'">'.__('Save Changes','booking-ultra-pro').'</button>&nbsp; <span id="bup-loading-animation-services">  </span></p>';
+			$html .=' <p> <button name="bup-admin-edit-staff-service-save" id="bup-admin-edit-staff-service-save" class="bup-button-submit-changes" ubp-staff-id= "'.esc_attr($staff_id).'">'.__('Save Changes','booking-ultra-pro').'</button>&nbsp; <span id="bup-loading-animation-services">  </span></p>';
 			
 			
 		}	
@@ -1876,10 +1907,10 @@ class BookingUltraUser
 	{
 
         global $wpdb,$blog_id, $wp_query;
-		
-		$bup_meta = '';			
+		$bup_meta = 'true';			
 		$arr = array();
-		extract($args);		
+		extract($args);	
+	
 		$memberlist_verified = 1;		
 		$blog_id = get_current_blog_id();
 		$per_page = 10;
@@ -1889,30 +1920,45 @@ class BookingUltraUser
 			$offset = ( ($paged -1) * $per_page);	
 
 		}
-		
-		$query['search_columns']= array('display_name', 'user_email');					
-		$query['meta_query'] = array('relation' => strtoupper($relation) );	
+
+		$query = array(
+			'meta_query' => array(
+				'relation' => 'AND', // Relation between the meta conditions
+				array(
+					'key'     => 'bup_is_staff_member',
+					'value'   => 1,
+					'compare' => '=', // Optional, defaults to '='
+					'type'    => 'NUMERIC', // Optional, explicitly specify the data type
+				),
+			),
+		);
+		$query['search']= $keyword;									
+		$query['search_columns']= array('display_name', 'user_email');	
+		//$query['meta_query'] = array('relation' => strtoupper($relation) );	
 		
 		$total_pages = '';
 	  	
 				
-		if ($bup_meta)
-		{
+		// if ($bup_meta)
+		// {
 			
-			$query['meta_query'][] = array(
-					'key' => $uultra_meta,
-					'value' => $keyword,
-					'compare' => 'LIKE'
-				);				
-		}
+		// 	$query['meta_query'][] = array(
+		// 			'key' => 'first_name',
+		// 			'value' => $keyword,
+		// 			'compare' => 'LIKE'
+		// 		);				
+		// }
 		
-		$query['meta_query'][] = array(
-					'key' => 'bup_is_staff_member',
-					'value' => 1,
-					'compare' => '='
-		);			
+		// $query['meta_query'][] = array(
+		// 			'key' => 'bup_is_staff_member',
+		// 			'value' => 1,
+		// 			'compare' => '='
+		// );			
 		
-				
+
+		
+
+		
 				
     	if ($sortby) $query['orderby'] = $sortby;			
 	    if ($order) $query['order'] = strtoupper($order); // asc to ASC
@@ -2008,6 +2054,7 @@ class BookingUltraUser
 		$uultra_meta = '';
 		$args= array('per_page' => $howmany, 'keyword' => $uultra_combined_search , 'bup_meta' => $uultra_meta,  'relation' => $relation,  'sortby' => 'ID', 'order' => 'DESC');
 		$users = $bookingultrapro->userpanel->get_staff_filtered($args);
+		
 		echo $users['paginate']; //// deepak added to resolve the issue 
 		$c_c =0;
 		$user_id = '';
@@ -2030,7 +2077,7 @@ class BookingUltraUser
 		$html='';
 		$uultra_combined_search = '';
 		$relation = "AND";
-		$args= array('keyword' => $uultra_combined_search ,  'relation' => $relation,  'sortby' => 'ID', 'order' => 'DESC');
+		$args= array('keyword' => $_GET['search_staff_keyword'] ,  'relation' => $relation,  'sortby' => 'ID', 'order' => 'DESC');
 		$users = $bookingultrapro->userpanel->get_staff_filtered($args);
 		$total = $users['total'];
 		if (empty($users['users']))
@@ -2038,11 +2085,15 @@ class BookingUltraUser
 			$total = 0;		
 		
 		}
+		
+		//$html .=sanitize_text_field($_GET['search_staff_keyword']);
 		$html .='<div class="bup-staff-list-act">';
 		$html .='<h1>'.__('Staff','booking-ultra-pro').'('.$total.')</h1>';
 		$html .='<span class="bup-add-staff"><a href="#" id="ubp-add-staff-btn" title="'.__('Add New Staff Member','booking-ultra-pro').'" class = "page-title-action" ><i class="fa fa-plus" aria-hidden="true"></i>'.__('Add New','booking-ultra-pro').'</a></span>';
 		$html .='</div>';
-		
+		$html .='<input type="text" name="search_staff" placeholder="Search Staff..." id="search_staff_keyword" class="search_keyword">
+			<button id="search_staff">Search</button>';
+		$html .='<hr>';
 		if (!empty($users['users']))
 		{
 			$html .='<ul>';
@@ -2054,10 +2105,10 @@ class BookingUltraUser
 				
 				$c_c++;
 				
-				if($c_c==1){$html .='<input type="hidden" id="bup-first-staff-id" value="'.$user_id.'">';}
+				if($c_c==1){$html .='<input type="hidden" id="bup-first-staff-id" value="'.esc_attr($user_id).'">';}
 			
 				$html .='<li>';
-				$html .='<a href="#" id="bup-staff-load" class="bup-staff-load" staff-id="'.$user_id.'"> ';
+				$html .='<a href="#" id="bup-staff-load" class="bup-staff-load" staff-id="'.esc_attr($user_id).'"> ';
 				
 				$html .= $bookingultrapro->userpanel->get_user_pic( $user_id, 50, 'avatar', null, null, false);
 				$html .='<h3>'.$user->display_name.'</h3>';
@@ -2070,13 +2121,14 @@ class BookingUltraUser
 		
 		}else{
 			
-			$html .=__('There are no staff members.','booking-ultra-pro');
+			$html .=esc_html__('There are no staff members.','booking-ultra-pro');
 			
 		
 		}
 		
 		
 		
+		//echo wp_kses_html($html);
 		echo $html;
 		die();
 		
@@ -2101,16 +2153,17 @@ class BookingUltraUser
 		
 				
 		$upload_dir = wp_upload_dir(); 
-		$path =   $upload_dir['baseurl']."/".$id."/";
+		$path =   $upload_dir['baseurl']."/".esc_attr($id)."/";
 				
 		$author_pic = get_the_author_meta('user_pic', $id);
 		
 		//get user url
 		//$user_url=$this->get_user_profile_permalink($id);
+		$user_url="";
 		
 		if($pic_boder_type=='none'){$pic_boder_type='uultra-none';}
 		
-		
+		$dimension_2 = "height:";
 		if($size_type=="fixed" || $size_type=="")
 		{
 			$dimension = "width:";
@@ -2147,11 +2200,11 @@ class BookingUltraUser
 				if($with_url)
 				{
 		 
-					$avatar= '<a href="'.$user_url.'">'. '<img src="'.$avatar_pic.'" class="avatar '.$pic_boder_type.'" style="'.$pic_size.' "   id="bup-avatar-img-'.$id.'" title="'.$user->display_name.'" /></a>';
+					$avatar= '<a href="'.$user_url.'">'. '<img src="'.$avatar_pic.'" class="avatar '.$pic_boder_type.'" style="'.$pic_size.' "   id="bup-avatar-img-'.esc_attr($id).'" title="'.$user->display_name.'" /></a>';
 				
 				}else{
 					
-					$avatar=  '<img src="'.$avatar_pic.'" class="avatar '.$pic_boder_type.'" style="'.$pic_size.' "   id="bup-avatar-img-'.$id.'" title="'.$user->display_name.'" />';
+					$avatar=  '<img src="'.$avatar_pic.'" class="avatar '.$pic_boder_type.'" style="'.$pic_size.' "   id="bup-avatar-img-'.esc_attr($id).'" title="'.$user->display_name.'" />';
 				
 				}
 				
@@ -2171,10 +2224,14 @@ class BookingUltraUser
 	
 	
 	/* delete avatar */
-	function delete_user_avatar() 
-	{			
+	function delete_user_avatar1() 
+	{	
+			
 		check_ajax_referer('ajax-new_appointment' );
-		$user_id =   esc_attr($_POST['user_id']);			
+		if ( !current_user_can( 'manage_options' ) ) 
+		die();
+		$user_id =   esc_attr($_POST['user_id']);
+		if($user_id!='')			
 		update_user_meta($user_id, 'user_pic', '');
 		die();
 	}
@@ -2184,8 +2241,7 @@ class BookingUltraUser
 		
 	   // Uploading functionality trigger:
 	  // (Most of the code comes from media.php and handlers.js)
-	      $template_dir = get_template_directory_uri();
-?>
+	      $template_dir = get_template_directory_uri();?>
 		
 		<div id="uploadContainer" style="margin-top: 10px;">
 			
@@ -2196,7 +2252,10 @@ class BookingUltraUser
                 
 					<div id="drag-drop-area-avatar">
 						<div class="drag-drop-inside">
-							<p class="drag-drop-info"><?php	_e('Drop '.$avatar_is_called.' here', 'booking-ultra-pro') ; ?></p>
+							<p class="drag-drop-info">
+								<!-- <?php	_e('Drop '.$avatar_is_called.' here', 'booking-ultra-pro') ; ?></p> -->
+							<?php	esc_html_e('Drop here', 'booking-ultra-pro') ; ?></p>
+
 							<p><?php _ex('or', 'Uploader: Drop files here - or - Select Files'); ?></p>
 							                            
                             
@@ -2421,7 +2480,10 @@ class BookingUltraUser
 	//crop avatar image
 	function bup_crop_avatar_user_profile_image()
 	{
+		
 		check_ajax_referer('ajax-new_appointment' );
+		if ( !current_user_can( 'manage_options' ) ) 
+		die();
 		global $bookingultrapro;
 		global $wpdb;
 		
@@ -2446,7 +2508,7 @@ class BookingUltraUser
 		
 		$upload_dir = wp_upload_dir(); 
 		$path_pics =   $upload_dir['basedir'];		
-		$src = $path_pics.'/'.$user_id.'/'.$image_id;
+		$src = $path_pics.'/'.esc_attr($user_id).'/'.$image_id;
 		
 		//new random image and crop procedure				
 		$bookingultrapro->imagecrop->setImage($src);
@@ -2455,10 +2517,9 @@ class BookingUltraUser
         $ext = $info['extension'];
 		$ext=strtolower($ext);		
 		$new_i = time().".". $ext;		
-		$new_name =  $path_pics.'/'.$user_id.'/'.$new_i;				
+		$new_name =  $path_pics.'/'.esc_attr($user_id).'/'.$new_i;				
 		$bookingultrapro->imagecrop->renderImage($new_name);
 		//end cropping
-		
 		//check if there is another avatar						
 		$user_pic = get_user_meta($user_id, 'user_pic', true);	
 		
@@ -2487,11 +2548,10 @@ class BookingUltraUser
 						
 		if ( $user_pic!="" )
 		{
-				
 			 //there is a pending avatar - delete avatar																					
 			 	
-			 $path_avatar = $path_pics['baseurl']."/".$user_id."/".$image_id;					
-										  
+			// $path_avatar = $path_pics['baseurl']."/".$user_id."/".$image_id;					
+			  
 			 //delete								
 			 //update meta
 			  update_user_meta($user_id, 'user_pic', $new_i);		  
@@ -2505,6 +2565,7 @@ class BookingUltraUser
 		  }
 		  
 		  
+
 		  if(file_exists($src))
 		  {
 			  unlink($src);
@@ -2597,7 +2658,7 @@ class BookingUltraUser
 		
 		if($image!="")
 		{
-			$url_image_to_crop = $upload_dir['baseurl'].'/'.$user_id.'/'.$image;			
+			$url_image_to_crop = $upload_dir['baseurl'].'/'.esc_attr($user_id).'/'.$image;			
 			$html_image = '<img src="'.$url_image_to_crop.'" id="uultra-profile-cover-horizontal" />';					
 			
 		}
@@ -2618,7 +2679,7 @@ class BookingUltraUser
              
              <p>
                                                       
-                            <button name="plupload-browse-button-avatar" id="uultra-confirm-avatar-cropping" class="bup-button-upload-avatar" type="link"><span><i class="fa fa-crop"></i></span> <?php	_e('Crop & Save', 'booking-ultra-pro') ; ?>	</button>
+                            <button name="plupload-browse-button-avatar" id="uultra-confirm-avatar-cropping" class="bup-button-upload-avatar" type="link"><span><i class="fa fa-crop"></i></span> <?php	esc_html_e('Crop & Save', 'booking-ultra-pro') ; ?>	</button>
                             
                             
                             <div class="bup-please-wait-croppingmessage" id="bup-cropping-avatar-wait-message">&nbsp;</div>
@@ -2626,16 +2687,16 @@ class BookingUltraUser
                             
                             
                             <div class="uultra-uploader-buttons-delete-cancel" id="btn-cancel-avatar-cropping" >
-                            <a href="?page=bookingultra-users&ui=<?php echo $user_id?>" class="uultra-remove-cancel-avatar-btn"><?php	_e('Cancel', 'booking-ultra-pro') ; ?></a>
+                            <a href="?page=bookingultra-users&ui=<?php echo esc_attr($user_id)?>" class="uultra-remove-cancel-avatar-btn"><?php	esc_html_e('Cancel', 'booking-ultra-pro') ; ?></a>
                             </div>
             
      			<input type="hidden" name="x1" value="0" id="x1" />
 				<input type="hidden" name="y1" value="0" id="y1" />				
-				<input type="hidden" name="w" value="<?php echo $w?>" id="w" />
-				<input type="hidden" name="h" value="<?php echo $h?>" id="h" />
-                <input type="hidden" name="image_id" value="<?php echo $image?>" id="image_id" />
-                <input type="hidden" name="user_id" value="<?php echo $user_id?>" id="user_id" />
-                <input type="hidden" name="site_redir" value="<?php echo $my_account_url."?page=bookingultra-users&ui=".$user_id.""?>" id="site_redir" />
+				<input type="hidden" name="w" value="<?php echo esc_attr($w) ?>" id="w" />
+				<input type="hidden" name="h" value="<?php echo esc_attr($h)?>" id="h" />
+                <input type="hidden" name="image_id" value="<?php echo esc_attr($image)?>" id="image_id" />
+                <input type="hidden" name="user_id" value="<?php echo esc_attr($user_id)?>" id="user_id" />
+                <input type="hidden" name="site_redir" value="<?php echo $my_account_url."?page=bookingultra-users&ui=".esc_attr($user_id).""?>" id="site_redir" />
                 
 		
 		<script type="text/javascript">
@@ -2648,7 +2709,7 @@ class BookingUltraUser
 					
 					
 					
-					$source_img = $upload_folder.'/'.$user_id.'/'.$image;	
+					$source_img = $upload_folder.'/'.esc_attr($user_id).'/'.$image;	
 									 
 					 $r_width = $this->getWidth($source_img);
 					 $r_height= $this->getHeight($source_img);
@@ -2675,7 +2736,7 @@ class BookingUltraUser
 						$w = jQuery("#w");
 					
 					$image.cropper({
-								  aspectRatio: <?php echo $aspectRatio?>,
+								  aspectRatio: <?php echo esc_attr($aspectRatio)?>,
 								  autoCropArea: 0.6, // Center 60%
 								  zoomable: false,
 								  preview: ".img-preview",

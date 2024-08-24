@@ -511,7 +511,7 @@ class BookingUltraService
 		
 		$html ='';				
 		$html .= $this->bup_get_shopping_cart($template_id);		
-		echo $html;		
+		echo escape_with_custom_html($html);		
 		die();
 		
 	}
@@ -649,7 +649,7 @@ class BookingUltraService
 		
 		{
 			
-			echo $html;
+			echo escape_with_custom_html($html);
 			//echo " ajax";
 			die();
 			
@@ -1005,7 +1005,7 @@ class BookingUltraService
 				
 		$html .= '<p>'.$message.'</p>'; 
 		
-		echo $html ;	
+		echo escape_with_custom_html($html) ;	
 		
 		die();
 		
@@ -1062,7 +1062,7 @@ class BookingUltraService
 		if($_POST['b_date']=='')
 		{		
 			$html .='<p>'.__("Please select a date.",'booking-ultra-pro').'</p>';			
-			echo $html;
+			echo escape_with_custom_html($html);
 			die();
 		
 		}
@@ -1070,7 +1070,7 @@ class BookingUltraService
 		if($_POST['b_category']=='')
 		{		
 			$html .='<p>'.__("Please select a service.",'booking-ultra-pro').'</p>';			
-			echo $html;
+			echo escape_with_custom_html($html);
 			die();
 		
 		}
@@ -1380,7 +1380,7 @@ class BookingUltraService
 		if($_POST['b_date']=='')
 		{		
 			$html .='<p>'.__("Please select a date.",'booking-ultra-pro').'</p>';			
-			echo $html;
+			echo escape_with_custom_html($html);
 			die();
 		
 		}
@@ -1388,7 +1388,7 @@ class BookingUltraService
 		if($_POST['b_category']=='')
 		{		
 			$html .='<p>'.__("Please select a service.",'booking-ultra-pro').'</p>';			
-			echo $html;
+			echo escape_with_custom_html($html);
 			die();
 		
 		}
@@ -2697,8 +2697,9 @@ class BookingUltraService
 		if($available_slots>1 || $available_slots==0 ){$s = 's';}
 		
 		//printf(__( 'Month: %s', 'bookingup' ),    $current_month_legend);
-		
-		$label = sprintf(__('%s time slot%s available ','booking-ultra-pro'),$available_slots,$s);
+		    /* translators: 1: timeslots  2: Closing  */
+
+		$label = sprintf(__('%1$s time slot %2$s available ','booking-ultra-pro'),$available_slots,$s);
 			
 		$res = array('price'=>$staff_service_details['price'], 
 				             'capacity'=>$staff_service_details['capacity'] , 
@@ -2840,6 +2841,8 @@ class BookingUltraService
 	public function update_staff_business_hours()
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if ( !current_user_can( 'manage_options' ) ) 
+		die();
 		global $wpdb, $bookingultrapro;
 		
 		$staff_id = esc_attr($_POST['staff_id']);		
@@ -2964,6 +2967,8 @@ class BookingUltraService
 	public function ubp_update_global_business_hours()
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if ( !current_user_can( 'manage_options' ) ) 
+		die();
 		global $wpdb, $bookingultrapro;
 		
 		$bup_mon_from = esc_attr($_POST['bup_mon_from']);
@@ -3133,11 +3138,11 @@ class BookingUltraService
 		if($service_id!='') //we are editing
 		{		
 			$service = $this->get_one_service($service_id);			
-			$mess = __('Here you can update the information of this service. Once you have modified the information click on the save button.','booking-ultra-pro');
+			$mess = esc_html__('Here you can update the information of this service. Once you have modified the information click on the save button.','booking-ultra-pro');
 		
 		}else{
 			
-			$mess = __('Here you can create a new service. Once you have filled in the form click on the save button.','booking-ultra-pro');
+			$mess = esc_html__('Here you can create a new service. Once you have filled in the form click on the save button.','booking-ultra-pro');
 			
 		
 		}
@@ -3268,7 +3273,7 @@ class BookingUltraService
 			
 			}else{
 				
-				$html .= '<div class="bup-field-separator"><label for="textfield">'.__('Allow Group Bookings?','booking-ultra-pro').':</label><span><i class="fa fa-info-circle "></i></span>'.__(' Available on Premium Versions','booking-ultra-pro').'
+				$html .= '<div class="bup-field-separator"><label for="textfield">'.__('Allow Group Bookings?','booking-ultra-pro').':</label><span><i class="fa fa-info-circle "></i></span>'.esc_html__(' Available on Premium Versions','booking-ultra-pro').'
 
 				<a style="text-decoration: none" href="https://bookingultrapro.com/compare-packages/" target="_blank">Checkout Plans</a></div>';
 				
@@ -3319,7 +3324,7 @@ class BookingUltraService
 			
 		}
 		
-		echo $html;
+		echo escape_with_custom_html($html);
 		die();
 		
 				
@@ -3352,7 +3357,7 @@ class BookingUltraService
 		$html .= '<p><input type="text" id="but-category-name" value="'.$category_name.'"></p>' ;
 		$html .= '<input type="hidden" id="bup_category_id" value="'.$category_id .'" />' ;		
 			
-		echo $html ;		
+		echo escape_with_custom_html($html) ;		
 		die();		
 	
 	}
@@ -3382,7 +3387,7 @@ class BookingUltraService
 		$html .= '<p><input type="text" id="client_phone" value="'.$category_name.'"></p>' ;
 		$html .= '<p id="bup-add-client-message"></p>' ;		
 			
-		echo $html ;		
+		echo escape_with_custom_html($html) ;		
 		die();		
 	
 	}
@@ -3433,6 +3438,51 @@ class BookingUltraService
 	
 	}
 	
+	//returns the business hours drop down for new staff registration
+	public function show_new_staff_business_hours($staff_id)
+	{
+		$this->mBusinessHours = get_option('bup_business_hours');
+		
+		$html .=' <table width="100%" border="0" cellspacing="0" cellpadding="0">
+		  <tr>
+			<td>'.__('Monday','booking-ultra-pro').'</td>
+			<td>'.$this->get_business_hours_drop_down_for_staff(1,'bup-mon-from-new' ,'bup_select_start', $staff_id). '<span> '.__('to', 'booking-ultra-pro').' </span>' .$this->get_business_hours_drop_down_for_staff(1,'bup-mon-to-new' ,'bup_select_end', $staff_id).'</td>
+		  </tr>
+		  <tr>
+			<td>'.__('Tuesday','booking-ultra-pro').'</td>
+			<td>'.$this->get_business_hours_drop_down_for_staff(2,'bup-tue-from-new' ,'bup_select_start', $staff_id). '<span> '.__('to', 'booking-ultra-pro').' </span>' .$this->get_business_hours_drop_down_for_staff(2,'bup-tue-to-new' ,'bup_select_end', $staff_id).'</td>
+		  </tr>
+		  <tr>
+			<td>'.__('Wednesday','booking-ultra-pro').'</td>
+			<td>'.$this->get_business_hours_drop_down_for_staff(3,'bup-wed-from-new' ,'bup_select_start', $staff_id). '<span> '.__('to', 'booking-ultra-pro').' </span>' .$this->get_business_hours_drop_down_for_staff(3,'bup-wed-to-new' ,'bup_select_end', $staff_id).'</td>
+		  </tr>
+		  <tr>
+			<td>'.__('Thursday ','booking-ultra-pro').'</td>
+			<td>'.$this->get_business_hours_drop_down_for_staff(4,'bup-thu-from-new' ,'bup_select_start', $staff_id). '<span> '.__('to', 'booking-ultra-pro').' </span>' .$this->get_business_hours_drop_down_for_staff(4,'bup-thu-to-new' ,'bup_select_end', $staff_id).'</td>
+		  </tr>
+		  <tr>
+			<td>'.__('Friday ','booking-ultra-pro').'</td>
+			<td>'.$this->get_business_hours_drop_down_for_staff(5,'bup-fri-from-new' ,'bup_select_start', $staff_id). '<span> '.__('to', 'booking-ultra-pro').' </span>' .$this->get_business_hours_drop_down_for_staff(5,'bup-fri-to-new' ,'bup_select_end', $staff_id).'</td>
+		  </tr>
+		  <tr>
+			<td>'.__('Saturday  ','booking-ultra-pro').'</td>
+			<td>'.$this->get_business_hours_drop_down_for_staff(6,'bup-sat-from-new' ,'bup_select_start', $staff_id). '<span> '.__('to', 'booking-ultra-pro').' </span>' .$this->get_business_hours_drop_down_for_staff(6,'bup-sat-to-new' ,'bup_select_end', $staff_id).'</td>
+		  </tr>
+		  <tr>
+			<td>'.__('Sunday ','booking-ultra-pro').'</td>
+			<td>'.$this->get_business_hours_drop_down_for_staff(7,'bup-sun-from-new' ,'bup_select_start', $staff_id) . '<span> '.__('to', 'booking-ultra-pro').' </span>' .$this->get_business_hours_drop_down_for_staff(7,'bup-sun-to-new' ,'bup_select_end', $staff_id).'</td>
+		  </tr>
+		  </table>';
+		  
+		  $html .=' <p class="submit">
+	<button name="ubp-save-glogal-business-hours-staff" id="ubp-save-glogal-business-hours-staff" class="bup-button-submit-changes" ubp-staff-id= "'.$staff_id.'">'.__('Save Changes','booking-ultra-pro').'	</button>&nbsp; <span id="bup-loading-animation-business-hours">  <img src="'.BOOKINGUP_URL.'admin/images/loaderB16.gif" width="16" height="16" /> &nbsp; '.__('Please wait ...','booking-ultra-pro').' </span>
+	
+	</p>';
+		  
+	  
+		  return $html;
+	
+	}
 		
 	//returns the business hours drop down
 	public function get_business_hours_global_settings()
@@ -3953,7 +4003,7 @@ class BookingUltraService
 		
 		$html .= '</div>' ;
 		
-		echo $html;
+		echo escape_with_custom_html($html);
 		
 		die();
 		
@@ -3963,6 +4013,8 @@ class BookingUltraService
 	public function update_group_pricing_table()
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if ( !current_user_can( 'manage_options' ) ) 
+		die();
 		$service_id = esc_attr($_POST['service_id'])	;		
 		$pricing_list = esc_attr($_POST["pricing_list"]); 	
 		
@@ -4164,7 +4216,7 @@ class BookingUltraService
 		}
 		
 		
-		echo $html;
+		echo escape_with_custom_html($html);
 		die();
 	
 	}
@@ -4249,7 +4301,7 @@ class BookingUltraService
 		}
 		
 		
-		echo $html;
+		echo escape_with_custom_html($html);
 		die();
 	
 	}
@@ -4371,7 +4423,7 @@ class BookingUltraService
 		}
 		
 		
-		echo $html;
+		echo escape_with_custom_html($html);
 		die();
 	
 	}
@@ -4597,6 +4649,7 @@ class BookingUltraService
 		
 		$res = $wpdb->get_results($sql);
 		return $res ;	
+
 	
 	}
 	

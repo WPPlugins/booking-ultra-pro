@@ -29,13 +29,13 @@ $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointment
 
 ?>
 <div class="wrap bup-wrap">
-    <h1><?php _e('Booking Ultra Dashboard','booking-ultra-pro'); ?></h1>
+    <h1><?php esc_html_e('Booking Ultra Dashboard','booking-ultra-pro'); ?></h1>
 <div class="welcome-panel">
     
 
     <div class="welcome-panel-content">
 
-        <div><h1><strong><?php _e( 'Dashboard', 'booking-ultra-pro' ); ?></strong></h1></div>
+        <div><h1><strong><?php esc_html_e( 'Dashboard', 'booking-ultra-pro' ); ?></strong></h1></div>
         <div class="buprodash-main-sales-summary " id="bup-main-cont-home-111" >
         
        
@@ -46,9 +46,9 @@ $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointment
            <div class="bupro-main-tool-bar" >
                
                <ul>           
-                   <li class="newappo page-title-action"><a id="bup-doc" href="?page=bookingultra-help"><span><i class="fa fa-book"></i></span><?php _e('Documentation','booking-ultra-pro')?></a> </li>
+                   <li class="newappo page-title-action"><a id="bup-doc" href="?page=bookingultra-help"><span><i class="fa fa-book"></i></span><?php esc_html_e('Documentation','booking-ultra-pro')?></a> </li>
                    
-                    <li class="newappo page-title-action"><a id="bup-create-new-app" href="#"><span><i class="fa fa-plus"></i></span><?php _e('New Appointment','booking-ultra-pro')?></a> </li>
+                    <li class="newappo page-title-action"><a id="bup-create-new-app" href="#"><span><i class="fa fa-plus"></i></span><?php esc_html_e('New Appointment','booking-ultra-pro')?></a> </li>
                    
                </ul>
                
@@ -61,32 +61,32 @@ $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointment
                <ul>
                    <li>                    
                      
-                      <p style="color: #3C0"> <?php echo $today?></p>  
-                       <small><?php _e('Today','booking-ultra-pro')?> </small>                  
+                      <p style="color: #3C0"> <?php echo esc_attr($today)?></p>  
+                       <small><?php esc_html_e('Today','booking-ultra-pro')?> </small>                  
                     </li>
                     
                     <li>                   
                      
-                      <p style="color:"> <?php echo $tomorrow?></p> 
-                       <small><?php _e('Tomorrow','booking-ultra-pro')?> </small>                   
+                      <p style="color:"> <?php echo esc_attr($tomorrow)?></p> 
+                       <small><?php esc_html_e('Tomorrow','booking-ultra-pro')?> </small>                   
                     </li>
                 
                     <li>                   
                      
-                      <p style="color:"> <?php echo $week?></p> 
-                       <small><?php _e('This Week','booking-ultra-pro')?> </small>                   
+                      <p style="color:"> <?php echo esc_attr($week)?></p> 
+                       <small><?php esc_html_e('This Week','booking-ultra-pro')?> </small>                   
                     </li>
                    
                     <li><a href="#"  class="bup-adm-see-appoint-list-quick" bup-status='0' bup-type='bystatus'>                    
-                          <small><?php _e('Pending','booking-ultra-pro')?> </small>
-                          <p style="color: #333"> <?php echo $pending?></p>   </a>                
+                          <small><?php esc_html_e('Pending','booking-ultra-pro')?> </small>
+                          <p style="color: #333"> <?php echo esc_attr($pending)?></p>   </a>                
                     </li>
                    
                      <li>     
                         
                          <a href="#" class="bup-adm-see-appoint-list-quick" bup-status='3' bup-type='byunpaid'>              
-                          <small><?php _e('Unpaid','booking-ultra-pro')?> </small>
-                          <p style="color: #F90000"> <?php echo $unpaid?></p> 
+                          <small><?php esc_html_e('Unpaid','booking-ultra-pro')?> </small>
+                          <p style="color: #F90000"> <?php echo esc_attr($unpaid)?></p> 
                           
                            </a>                     
                    </li>
@@ -124,7 +124,7 @@ $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointment
             <div class="postbox " id="">
                <div class="postbox-header">
                   <h2 class="hndle ui-sortable-handle">
-                     <?php _e('Upcoming Appointments','booking-ultra-pro') ?>
+                     <?php esc_html_e('Upcoming Appointments','booking-ultra-pro') ?>
                   </h2>
                   <div class="handle-actions hide-if-no-js"> 
                     
@@ -150,23 +150,23 @@ $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointment
                 <tr>
                   
                     
-                     <th width="13%"><?php _e('Date', 'booking-ultra-pro'); ?></th>
+                     <th width="13%"><?php esc_html_e('Date', 'booking-ultra-pro'); ?></th>
                      
                      <?php if(isset($bup_filter) && isset($bupultimate)){?>
                      
-                      <th width="11%"><?php _e('Location', 'booking-ultra-pro'); ?></th>
+                      <th width="11%"><?php esc_html_e('Location', 'booking-ultra-pro'); ?></th>
                      
                      <?php  } ?>
                     
-                    <th width="23%"><?php _e('Client', 'booking-ultra-pro'); ?></th>
-                    <th width="23%"><?php _e('Phone Number', 'booking-ultra-pro'); ?></th>
-                    <th width="23%"><?php _e('Provider', 'booking-ultra-pro'); ?></th>
-                     <th width="18%"><?php _e('Service', 'booking-ultra-pro'); ?></th>
-                    <th width="16%"><?php _e('At', 'booking-ultra-pro'); ?></th>
+                    <th width="23%"><?php esc_html_e('Client', 'booking-ultra-pro'); ?></th>
+                    <th width="23%"><?php esc_html_e('Phone Number', 'booking-ultra-pro'); ?></th>
+                    <th width="23%"><?php esc_html_e('Provider', 'booking-ultra-pro'); ?></th>
+                     <th width="18%"><?php esc_html_e('Service', 'booking-ultra-pro'); ?></th>
+                    <th width="16%"><?php esc_html_e('At', 'booking-ultra-pro'); ?></th>
                     
                      
-                     <th width="9%"><?php _e('Status', 'booking-ultra-pro'); ?></th>
-                    <th width="9%"><?php _e('Actions', 'booking-ultra-pro'); ?></th>
+                     <th width="9%"><?php esc_html_e('Status', 'booking-ultra-pro'); ?></th>
+                    <th width="9%"><?php esc_html_e('Actions', 'booking-ultra-pro'); ?></th>
                 </tr>
             </thead>
             
@@ -217,21 +217,21 @@ $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointment
                 <tr>
                    
                    
-                     <td><?php echo  date($date_format, strtotime($date_from)); ?>      </td> 
+                     <td><?php echo  esc_attr(date($date_format, strtotime($date_from))); ?>      </td> 
                      
                       <?php if(isset($bup_filter) && isset($bupultimate)){?>
                       
-                      <td><?php echo $filter_name; ?> </td>
+                      <td><?php echo esc_attr($filter_name); ?> </td>
                        <?php    } ?>
                       
-                    <td><?php echo $client->display_name; ?> (<?php echo $client->user_email; ?>)</td>
-                    <td><?php echo $phone; ?></td>
-                    <td><?php echo $staff_display_name; ?></td>
-                    <td><?php echo $appointment->service_title; ?> </td>
-                    <td><?php echo  $booking_time; ?></td>                  
+                    <td><?php echo esc_attr($client->display_name); ?> (<?php echo esc_attr($client->user_email); ?>)</td>
+                    <td><?php echo esc_attr($phone); ?></td>
+                    <td><?php echo esc_attr($staff_display_name); ?></td>
+                    <td><?php echo esc_attr($appointment->service_title); ?> </td>
+                    <td><?php echo  esc_attr($booking_time); ?></td>                  
                      
                       <td id="bup-td-status"><?php echo $bookingultrapro->appointment->get_status_legend($appointment->booking_status); ?></td>
-                   <td> <a href="#" class="bup-appointment-edit-module page-title-action" appointment-id="<?php echo $appointment->booking_id?>" title="<?php _e('Edit','booking-ultra-pro'); ?>"><i class="fa fa-edit"></i></a></td>
+                   <td> <a href="#" class="bup-appointment-edit-module page-title-action" appointment-id="<?php echo esc_attr($appointment->booking_id)?>" title="<?php esc_html_e('Edit','booking-ultra-pro'); ?>"><i class="fa fa-edit"></i></a></td>
                 </tr>
                 
                 
@@ -240,7 +240,7 @@ $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointment
                     
                     } else {
             ?>
-            <p><?php _e('There are no appointments yet.','booking-ultra-pro'); ?></p>
+            <p><?php esc_html_e('There are no appointments yet.','booking-ultra-pro'); ?></p>
             <?php   } ?>
 
             </tbody>
@@ -255,7 +255,7 @@ $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointment
          <div class="meta-box-sortables ui-sortable message-box">
             <?php if(!isset($bupcomplement)){?>
 
-<div id="message" class="updated below-h2"><p> ⭐ <?php _e('Do you need more features or manage multiple locations, google calendar integration, SMS reminders, change legends & colors? Check out ','booking-ultra-pro')?> <a style="text-decoration: none" href="https://bookingultrapro.com/compare-packages/" target="_blank">Booking Ultra Paid Version</a></p></div>
+<div id="message" class="updated below-h2"><p> ⭐ <?php esc_html_e('Do you need more features or manage multiple locations, google calendar integration, SMS reminders, change legends & colors? Check out ','booking-ultra-pro')?> <a style="text-decoration: none" href="https://bookingultrapro.com/compare-packages/" target="_blank">Booking Ultra Paid Version</a></p></div>
 <?php }?>
             </div>
         </div>
@@ -264,7 +264,7 @@ $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointment
             <div class="postbox" id="">
                <div class="postbox-header">
                   <h2 class="hndle ui-sortable-handle">
-                     <?php _e('Calendar','booking-ultra-pro') ?>
+                     <?php esc_html_e('Calendar','booking-ultra-pro') ?>
                   </h2>
                   <div class="handle-actions hide-if-no-js"> 
                     
@@ -284,9 +284,9 @@ $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointment
             
                 <div class="bup-calendar-filters">
                 
-                       <?php echo $bup_filter->get_all_calendar_filter();?>          
-                       <?php echo $bookingultrapro->userpanel->get_staff_list_calendar_filter();?> 
-                       <button name="bup-btn-calendar-filter" id="bup-btn-calendar-filter" class="bup-button-submit-changes"><?php _e('Filter','booking-ultra-pro')?>   </button>
+                       <?php echo esc_attr($bup_filter->get_all_calendar_filter());?>          
+                       <?php echo esc_attr($bookingultrapro->userpanel->get_staff_list_calendar_filter());?> 
+                       <button name="bup-btn-calendar-filter" id="bup-btn-calendar-filter" class="bup-button-submit-changes"><?php esc_html_e('Filter','booking-ultra-pro')?>   </button>
                 </div>  
             
             <?php }?>    
@@ -329,45 +329,45 @@ $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointment
 
        
         
-     <div id="bup-appointment-new-box" title="<?php _e('Create New Appointment','booking-ultra-pro')?>"></div>
-     <div id="bup-appointment-edit-box" title="<?php _e('Edit Appointment','booking-ultra-pro')?>"></div>     
-     <div id="bup-new-app-conf-message" title="<?php _e('Appointment Created','booking-ultra-pro')?>"></div> 
-     <div id="bup-new-payment-cont" title="<?php _e('Add Payment','booking-ultra-pro')?>"></div>
-     <div id="bup-confirmation-cont" title="<?php _e('Confirmation','booking-ultra-pro')?>"></div>
-     <div id="bup-new-note-cont" title="<?php _e('Add Note','booking-ultra-pro')?>"></div>     
-     <div id="bup-appointment-list" title="<?php _e('Pending Appointments','booking-ultra-pro')?>"></div>
+     <div id="bup-appointment-new-box" title="<?php esc_html_e('Create New Appointment','booking-ultra-pro')?>"></div>
+     <div id="bup-appointment-edit-box" title="<?php esc_html_e('Edit Appointment','booking-ultra-pro')?>"></div>     
+     <div id="bup-new-app-conf-message" title="<?php esc_html_e('Appointment Created','booking-ultra-pro')?>"></div> 
+     <div id="bup-new-payment-cont" title="<?php esc_html_e('Add Payment','booking-ultra-pro')?>"></div>
+     <div id="bup-confirmation-cont" title="<?php esc_html_e('Confirmation','booking-ultra-pro')?>"></div>
+     <div id="bup-new-note-cont" title="<?php esc_html_e('Add Note','booking-ultra-pro')?>"></div>     
+     <div id="bup-appointment-list" title="<?php esc_html_e('Pending Appointments','booking-ultra-pro')?>"></div>
      
-     <div id="bup-client-new-box" title="<?php _e('Create New Client','booking-ultra-pro')?>"></div>
-           <div id="bup-appointment-change-status" title="<?php _e('Appointment Status','booking-ultra-pro')?>"></div>
+     <div id="bup-client-new-box" title="<?php esc_html_e('Create New Client','booking-ultra-pro')?>"></div>
+           <div id="bup-appointment-change-status" title="<?php esc_html_e('Appointment Status','booking-ultra-pro')?>"></div>
 
      
      
        
     
     <div id="bup-spinner" class="bup-spinner" style="display:">
-            <span> <img src="<?php echo BOOKINGUP_URL?>admin/images/loaderB16.gif" width="16" height="16" /></span>&nbsp; <?php echo __('Please wait ...','booking-ultra-pro')?>
+            <span> <img src="<?php echo esc_url(BOOKINGUP_URL)?>admin/images/loaderB16.gif" width="16" height="16" /></span>&nbsp; <?php echo esc_html('Please wait ...','booking-ultra-pro')?>
     </div>
     
 </div>   
     <script type="text/javascript">
     
-            var err_message_payment_date ="<?php _e('Please select a payment date.','booking-ultra-pro'); ?>";
-            var err_message_payment_amount="<?php _e('Please input an amount','booking-ultra-pro'); ?>"; 
-            var err_message_payment_delete="<?php _e('Are you totally sure that you want to delete this payment?','booking-ultra-pro'); ?>"; 
+            var err_message_payment_date ="<?php esc_html_e('Please select a payment date.','booking-ultra-pro'); ?>";
+            var err_message_payment_amount="<?php esc_html_e('Please input an amount','booking-ultra-pro'); ?>"; 
+            var err_message_payment_delete="<?php esc_html_e('Are you totally sure that you want to delete this payment?','booking-ultra-pro'); ?>"; 
             
-            var err_message_note_title ="<?php _e('Please input a title.','booking-ultra-pro'); ?>";
-            var err_message_note_text="<?php _e('Please input some text','booking-ultra-pro'); ?>";
-            var err_message_note_delete="<?php _e('Are you totally sure that you want to delete this note?','booking-ultra-pro'); ?>"; 
+            var err_message_note_title ="<?php esc_html_e('Please input a title.','booking-ultra-pro'); ?>";
+            var err_message_note_text="<?php esc_html_e('Please input some text','booking-ultra-pro'); ?>";
+            var err_message_note_delete="<?php esc_html_e('Are you totally sure that you want to delete this note?','booking-ultra-pro'); ?>"; 
             
             
-            var gen_message_rescheduled_conf="<?php _e('The appointment has been rescheduled.','booking-ultra-pro'); ?>"; 
-            var gen_message_infoupdate_conf="<?php _e('The information has been updated.','booking-ultra-pro'); ?>"; 
+            var gen_message_rescheduled_conf="<?php esc_html_e('The appointment has been rescheduled.','booking-ultra-pro'); ?>"; 
+            var gen_message_infoupdate_conf="<?php esc_html_e('The information has been updated.','booking-ultra-pro'); ?>"; 
     
-             var err_message_start_date ="<?php _e('Please select a date.','booking-ultra-pro'); ?>";
-             var err_message_service ="<?php _e('Please select a service.','booking-ultra-pro'); ?>"; 
-             var err_message_time_slot ="<?php _e('Please select a time.','booking-ultra-pro'); ?>";
-             var err_message_client ="<?php _e('Please select a client.','booking-ultra-pro'); ?>";
-             var message_wait_availability ='<img src="<?php echo BOOKINGUP_URL?>admin/images/loaderB16.gif" width="16" height="16" /></span>&nbsp; <?php echo __("Please wait ...","bookingup")?>'; 
+             var err_message_start_date ="<?php esc_html_e('Please select a date.','booking-ultra-pro'); ?>";
+             var err_message_service ="<?php esc_html_e('Please select a service.','booking-ultra-pro'); ?>"; 
+             var err_message_time_slot ="<?php esc_html_e('Please select a time.','booking-ultra-pro'); ?>";
+             var err_message_client ="<?php esc_html_e('Please select a client.','booking-ultra-pro'); ?>";
+             var message_wait_availability ='<img src="<?php echo esc_url(BOOKINGUP_URL)?>admin/images/loaderB16.gif" width="16" height="16" /></span>&nbsp; <?php echo esc_html("Please wait ...","bookingup")?>'; 
               
         
     </script>
@@ -388,13 +388,16 @@ $current_month_legend = $months_array[$current_month -1];
       function drawChart() {
           
         var data = google.visualization.arrayToDataTable([
-          ["<?php _e('Day','booking-ultra-pro')?>", "<?php _e('Bookings','booking-ultra-pro')?>"],
+          ["<?php esc_html_e('Day','booking-ultra-pro')?>", "<?php esc_html_e('Bookings','booking-ultra-pro')?>"],
          <?php echo $sales_val?>
         ]);
 
         var options = {
         
-          hAxis: {title: '<?php printf(__( 'Month: %s', 'booking-ultra-pro' ),
+          hAxis: {title: '<?php 
+	// Translators: %s will be replaced with the name of the current month or month legend. This string is used to display the current month.
+
+	printf(esc_html( 'Month: %s', 'booking-ultra-pro' ),
     $current_month_legend);?> ',  titleTextStyle: {color: '#333'},  textStyle: {fontSize: '9'}},
           vAxis: {minValue: 0},      
           legend: { position: "none" }

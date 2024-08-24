@@ -210,7 +210,6 @@ jQuery(document).ready(function($) {
 	jQuery(document).on("click touchstart", "#uultra-confirm-avatar-cropping", function(e) {
 			
 			e.preventDefault();			
-			
 			var x1 = jQuery('#x1').val();
 			var y1 = jQuery('#y1').val();
 			
@@ -225,10 +224,9 @@ jQuery(document).ready(function($) {
 				return false;
 			}
 			
-			
 			jQuery('#bup-cropping-avatar-wait-message').html(message_wait_availability);
-			
-			
+
+
 			
 			jQuery.ajax({
 				type: 'POST',
@@ -280,9 +278,7 @@ jQuery(document).ready(function($) {
 				
         });
 	jQuery(document).on("click", "#btn-delete-user-avatar", function(e) {
-			
 			e.preventDefault();
-			
 			var user_id =  jQuery(this).attr("user-id");
 			var redirect_avatar =  jQuery(this).attr("redirect-avatar");
 			
@@ -525,7 +521,6 @@ jQuery(document).ready(function($) {
 	/* 	Update Details */
 
     jQuery(document).on("click", "#bup-btn-user-details-confirm", function(e) {
-        
    
 		e.preventDefault();	
 			  
@@ -790,11 +785,11 @@ jQuery(document).ready(function($) {
 	jQuery(document).on("click", "#bup-adm-check-avail-btn", function(e) {
 			
 			e.preventDefault();			
-			
-			var b_category=   jQuery("#bup-category").val();
+			var b_category= jQuery("#bup-category").val();
 			var b_date=   jQuery("#bup-start-date").val();
 			var b_staff=   jQuery("#bup-staff").val();	
-			
+			if(!(b_category>0))
+			alert(err_message_service);
 			jQuery("#bup-steps-cont-res" ).html( message_wait_availability );		
 						
     		jQuery.ajax({
@@ -980,20 +975,20 @@ jQuery(document).ready(function($) {
 				var staff_nick=   jQuery("#staff_nick").val();	
 				jQuery("#bup-err-message" ).html( '' );		
 
-				var bup_mon_from=   jQuery("#bup-mon-from").val();
-				var bup_mon_to=   jQuery("#bup-mon-to").val();			
-				var bup_tue_from=   jQuery("#bup-tue-from").val();
-				var bup_tue_to=   jQuery("#bup-tue-to").val();			
-				var bup_wed_from=   jQuery("#bup-wed-from").val();
-				var bup_wed_to=   jQuery("#bup-wed-to").val();			
-				var bup_thu_from=   jQuery("#bup-thu-from").val();
-				var bup_thu_to=   jQuery("#bup-thu-to").val();			
-				var bup_fri_from=   jQuery("#bup-fri-from").val();
-				var bup_fri_to=   jQuery("#bup-fri-to").val();			
-				var bup_sat_from=   jQuery("#bup-sat-from").val();
-				var bup_sat_to=   jQuery("#bup-sat-to").val();			
-				var bup_sun_from=   jQuery("#bup-sun-from").val();
-				var bup_sun_to=   jQuery("#bup-sun-to").val();	
+				var bup_mon_from=   jQuery("#bup-mon-from-new").val();
+				var bup_mon_to=   jQuery("#bup-mon-to-new").val();			
+				var bup_tue_from=   jQuery("#bup-tue-from-new").val();
+				var bup_tue_to=   jQuery("#bup-tue-to-new").val();			
+				var bup_wed_from=   jQuery("#bup-wed-from-new").val();
+				var bup_wed_to=   jQuery("#bup-wed-to-new").val();			
+				var bup_thu_from=   jQuery("#bup-thu-from-new").val();
+				var bup_thu_to=   jQuery("#bup-thu-to-new").val();			
+				var bup_fri_from=   jQuery("#bup-fri-from-new").val();
+				var bup_fri_to=   jQuery("#bup-fri-to-new").val();			
+				var bup_sat_from=   jQuery("#bup-sat-from-new").val();
+				var bup_sat_to=   jQuery("#bup-sat-to-new").val();			
+				var bup_sun_from=   jQuery("#bup-sun-from-new").val();
+				var bup_sun_to=   jQuery("#bup-sun-to-new").val();	
 
 				if(bup_mon_from.length == 0 && bup_tue_from.length  == 0 && bup_wed_from.length  == 0 
 					&& bup_thu_from.length  == 0  && bup_fri_from.length  == 0  && bup_sat_from.length  == 0  && bup_sun_from.length  == 0 )
@@ -1037,27 +1032,27 @@ jQuery(document).ready(function($) {
 
 								// Updates the Schedule that new staff selects
 								
-								var bup_mon_from=   jQuery("#bup-mon-from").val();
-								var bup_mon_to=   jQuery("#bup-mon-to").val();			
-								var bup_tue_from=   jQuery("#bup-tue-from").val();
-								var bup_tue_to=   jQuery("#bup-tue-to").val();			
-								var bup_wed_from=   jQuery("#bup-wed-from").val();
-								var bup_wed_to=   jQuery("#bup-wed-to").val();			
-								var bup_thu_from=   jQuery("#bup-thu-from").val();
-								var bup_thu_to=   jQuery("#bup-thu-to").val();			
-								var bup_fri_from=   jQuery("#bup-fri-from").val();
-								var bup_fri_to=   jQuery("#bup-fri-to").val();			
-								var bup_sat_from=   jQuery("#bup-sat-from").val();
-								var bup_sat_to=   jQuery("#bup-sat-to").val();			
-								var bup_sun_from=   jQuery("#bup-sun-from").val();
-								var bup_sun_to=   jQuery("#bup-sun-to").val();		
+								var bup_mon_from=   jQuery("#bup-mon-from-new").val();
+								var bup_mon_to=   jQuery("#bup-mon-to-new").val();			
+								var bup_tue_from=   jQuery("#bup-tue-from-new").val();
+								var bup_tue_to=   jQuery("#bup-tue-to-new").val();			
+								var bup_wed_from=   jQuery("#bup-wed-from-new").val();
+								var bup_wed_to=   jQuery("#bup-wed-to-new").val();			
+								var bup_thu_from=   jQuery("#bup-thu-from-new").val();
+								var bup_thu_to=   jQuery("#bup-thu-to-new").val();			
+								var bup_fri_from=   jQuery("#bup-fri-from-new").val();
+								var bup_fri_to=   jQuery("#bup-fri-to-new").val();			
+								var bup_sat_from=   jQuery("#bup-sat-from-new").val();
+								var bup_sat_to=   jQuery("#bup-sat-to-new").val();			
+								var bup_sun_from=   jQuery("#bup-sun-from-new").val();
+								var bup_sun_to=   jQuery("#bup-sun-to-new").val();		
 								
 								
 									
 								jQuery("#bup-err-message" ).html( '' );	
 								jQuery("#bup-loading-animation-business-hours" ).show( );		
 								
-								
+
 											
 								jQuery.ajax({
 										type: 'POST',
@@ -1071,7 +1066,8 @@ jQuery(document).ready(function($) {
 										"bup_fri_from": bup_fri_from, "bup_fri_to": bup_fri_to ,
 										"bup_sat_from": bup_sat_from, "bup_sat_to": bup_sat_to ,
 										"bup_sun_from": bup_sun_from, "bup_sun_to": bup_sun_to ,
-										
+										_ajax_nonce: bup_admin_v98.nonce, 
+
 										},
 										
 										success: function(data){
@@ -1851,10 +1847,9 @@ jQuery(document).ready(function($) {
 			e.preventDefault();	
 			jQuery("#bup-spinner").show();
 			
-			
 			var booking_id =  jQuery("#bup_appointment_id").val();	
 			var serial_data = $('.bup-custom-field').serialize();
-			
+
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
@@ -3381,13 +3376,40 @@ jQuery(document).ready(function($) {
 		
 	}
 	
-			
 	
-
+	jQuery(document).on("click", "#search_staff", function(e)	
+	{
+		e.preventDefault();
+		jQuery("#bup-spinner").show();
+		$search_staff_keyword=document.getElementById("search_staff_keyword").value;
+		let curr_url=window.location.href;
+		if(curr_url.search("paged=")>0)
+		$paged = window.location.href.slice(window.location.href.indexOf('paged=')+6);// added to resolve the issue 
+		else
+		$paged =1;
+	
+		jQuery.ajax({
+						type: 'GET',
+						url: ajaxurl,
+						data: {"action": "bup_get_staff_list_admin_ajax","paged":$paged,"search_staff_keyword":$search_staff_keyword },
+						
+						success: function(data){					
+							
+							var res = data;		
+							jQuery("#bup-staff-list").html(res);
+							jQuery("#bup-spinner").hide();					    
+							
+													
+	
+							}
+					});	
+				});	
 	
 });
 
 
+
+	
 
 
 
@@ -3448,6 +3470,7 @@ function bup_reload_days_off (staff_id)
 
 function bup_load_categories ()	
 	{
+		
 		jQuery("#bup-spinner").show();
 		  jQuery.post(ajaxurl, {
 							action: 'display_categories',

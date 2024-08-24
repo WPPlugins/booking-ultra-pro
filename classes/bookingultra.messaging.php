@@ -75,7 +75,7 @@ class BookingUltraProMessaging extends BookingUltraCommon
 		$message = nl2br($message);
 		//check mailing method	
 		$bup_emailer = $bookingultrapro->get_option('bup_smtp_mailing_mailer');
-		
+
 		if($bup_emailer=='mail' || $bup_emailer=='' ) //use the defaul email function
 		{
 			wp_mail( $to , $subject, $message, $this->mHeader);
@@ -104,7 +104,7 @@ class BookingUltraProMessaging extends BookingUltraCommon
                 require_once ABSPATH . WPINC . '/PHPMailer/PHPMailer.php';
 				require_once ABSPATH . WPINC . '/PHPMailer/SMTP.php';
                 require_once ABSPATH . WPINC . '/PHPMailer/Exception.php';
-               	$phpmailer = new PHPMailer\PHPMailer\PHPMailer(  );
+               	$phpmailer = new PHPMailer\PHPMailer\PHPMailer(true);
                	$phpmailer->IsSMTP(); 
 			}
 			
@@ -168,17 +168,15 @@ class BookingUltraProMessaging extends BookingUltraCommon
 			$phpmailer->SetFrom( $bookingultrapro->get_option('messaging_send_from_email') );
 			//Set who the message is to be sent to
 			$phpmailer->AddAddress($to);
-			
 			//Send the message, check for errors
 			if(!$phpmailer->Send()) {
 			  echo "Mailer Error: " . $phpmailer->ErrorInfo;
 			} else {
-			  //echo "Message sent!";
+			  echo "Message sent!";
 			}
 
 		
 		}
-		
 		
 		
 	}
@@ -249,7 +247,7 @@ class BookingUltraProMessaging extends BookingUltraCommon
 				
 			} catch(Mandrill_Error $e) {
 				// Mandrill errors are thrown as exceptions
-				echo 'A mandrill error occurred: ' . get_class($e) . ' - ' . $e->getMessage();
+				echo  esc_attr('A mandrill error occurred: ' . esc_attr(get_class($e)) . ' - ' . $e->getMessage());
 				// A mandrill error occurred: Mandrill_Unknown_Subaccount - No subaccount exists with the id 'customer-123'
 				throw $e;
 			}
@@ -1025,9 +1023,9 @@ class BookingUltraProMessaging extends BookingUltraCommon
 	public function  send_reschedule_notification_on_admin($staff_member, $client, $service, $appointment,  $bup_notify_client_reschedule )
 	{
 		global $bookingultrapro;
-		
+
 		require_once(ABSPATH . 'wp-includes/link-template.php');
-		
+
 		$admin_email =get_option('admin_email'); 
 		$company_name = $this->get_option('company_name');
 		$company_phone = $this->get_option('company_phone');
@@ -1099,7 +1097,8 @@ class BookingUltraProMessaging extends BookingUltraCommon
 		$template_client = $this->parse_custom_fields($template_client, $appointment );
 		$template_staff = $this->parse_custom_fields($template_staff, $appointment );
 		$template_admin = $this->parse_custom_fields($template_admin, $appointment );
-								
+
+			
 		if($bup_notify_client_reschedule=='1')	
 		{
 			//send to client

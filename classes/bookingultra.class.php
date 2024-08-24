@@ -316,12 +316,12 @@ class BookingUltraPro
 	
 	<p class="submit">
 		
-		<a href="?page=bookingultra&tab=licence" class="button-secondary" > '.__('Validate your Copy','booking-ultra-pro').'</a>
+		<a href="?page=bookingultra&tab=licence" class="button-secondary" > '.esc_html__('Validate your Copy','booking-ultra-pro').'</a>
 	</p>
 </div>';
 			
 			
-		echo $message;	
+		echo esc_attr($message);	
 		
 		}
 		
@@ -404,7 +404,7 @@ class BookingUltraPro
 	public function bup_fresh_install_message ($message) 
 	{
 	
-		echo $message;
+		echo esc_attr($message);
 	
 	}
 	
@@ -444,7 +444,7 @@ class BookingUltraPro
 			echo '<div id="message" class="updated fade">';
 		}
 	
-		echo "<p><strong>$message</strong></p></div>";
+		echo esc_attr("<p><strong>esc_attr($message)</strong></p></div>");
 	
 	}
 	
@@ -789,7 +789,7 @@ class BookingUltraPro
 			80 => array( 
 			  'position' => '50',
 				'type' => 'separator', 
-				'name' => __('Appointment Info','booking-ultra-pro'),
+				'name' => esc_html__('Appointment Info','booking-ultra-pro'),
 				'private' => 0,
 				'show_in_register' => 1,
 				'deleted' => 0,
@@ -933,14 +933,32 @@ class BookingUltraPro
 		}elseif($label=='step2_texts'){
 			
 			//$def_label =  __('Below you can find a list of available time slots for <strong>[BUP_SERVICE]</strong> by <strong>[BUP_PROVIDER]</strong>.','booking-ultra-pro');
+		
+// Translators: %1$s is the placeholder for the service name, and %2$s is the placeholder for the provider's name.
+$translatable_text = __('Below you can find a list of available time slots for %1$s by %2$s.', 'booking-ultra-pro');
 
-			$def_label = sprintf( __('Below you can find a list of available time slots for %s by %s.','booking-ultra-pro'), '<strong>[BUP_SERVICE]</strong>','<strong>[BUP_PROVIDER]</strong>' );
+$def_label = sprintf(
+    $translatable_text,
+    '<strong>[BUP_SERVICE]</strong>',
+    '<strong>[BUP_PROVIDER]</strong>'
+);
+
 			
 		}elseif($label=='step3_texts'){
 			
 			//$def_label =  __("You're booking <strong>[BUP_SERVICE]</strong> by <strong>[BUP_PROVIDER]</strong> at <strong>[BUP_AT]</strong> on <strong>[BUP_DAY]</strong>",'booking-ultra-pro');
 
-			$def_label =  sprintf( __("You're booking %s by %s at %s on %s",'booking-ultra-pro'),'<strong>[BUP_SERVICE]</strong>','<strong>[BUP_PROVIDER]</strong>', '<strong>[BUP_AT]</strong>','<strong>[BUP_DAY]</strong>');
+			// Translators: %1$s is the service name, %2$s is the provider's name, %3$s is the time, and %4$s is the day.
+$translatable_text = __('You\'re booking %1$s by %2$s at %3$s on %4$s', 'booking-ultra-pro');
+
+$def_label = sprintf(
+    $translatable_text,
+    '<strong>[BUP_SERVICE]</strong>',
+    '<strong>[BUP_PROVIDER]</strong>',
+    '<strong>[BUP_AT]</strong>',
+    '<strong>[BUP_DAY]</strong>'
+);
+
 
 			
 		}elseif($label=='step3_cart_texts'){
@@ -1115,21 +1133,28 @@ class BookingUltraPro
 		}else{
 			$country_detection = 'yes';		
 		}
-		
+		// Translators: %s is a placeholder for the back navigation symbol.
+
 		
 		wp_localize_script( 'bup-front_js', 'bup_pro_front', array(
-            'wait_submit'     => $message_wait_submit,
-			'country_detection'     => $country_detection,
-			'button_legend_step2'     =>  __('Search Again',"booking-ultra-pro"),
-			'button_legend_step3'     => sprintf (__("%s Back","booking-ultra-pro"),'<<' ),
-			'button_legend_step3_cart'     => __("Book More","booking-ultra-pro"),
-			'message_wait_staff_box'     => __("Please wait ...","booking-ultra-pro"),
-			'bb_date_picker_format'     => $date_picker_format,
-			'country_util_url'     => $var_util_countries,
-			'message_wait_availability'     => '<p><img src="'.BOOKINGUP_URL.'admin/images/loaderB16.gif" width="16" height="16" /></span>&nbsp; '.__("Please wait ...","booking-ultra-pro").'</p>'
-            
-            
-        ) );
+    'wait_submit'     => $message_wait_submit,
+    'country_detection'     => $country_detection,
+    'button_legend_step2'     => __('Search Again', "booking-ultra-pro"),
+
+    // Translators: %s is the back navigation symbol.
+    'button_legend_step3'     => sprintf(__('%s Back', 'booking-ultra-pro'), '<<'),
+
+    'button_legend_step3_cart'     => __('Book More', "booking-ultra-pro"),
+
+    'message_wait_staff_box'     => __('Please wait ...', "booking-ultra-pro"),
+
+    'bb_date_picker_format'     => $date_picker_format,
+    'country_util_url'     => $var_util_countries,
+
+    // Translators: %s is the loading image and text.
+    'message_wait_availability'     => '<p><img src="' . BOOKINGUP_URL . 'admin/images/loaderB16.gif" width="16" height="16" /></span>&nbsp; ' . __('Please wait ...', "booking-ultra-pro") . '</p>'
+) );
+
 		
 		
 		

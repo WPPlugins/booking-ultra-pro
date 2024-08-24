@@ -51,18 +51,18 @@ class BookingUltraAdmin extends BookingUltraCommon
 	{
 		
 		$this->tabs = array(
-		    'bookingultra' => __('Dashboard','booking-ultra-pro'),
-			'services' => __('Services','booking-ultra-pro'),
-			'users' => __('Staff','booking-ultra-pro'),
-			'appointments' => __('Appointments','booking-ultra-pro'),
-			'orders' => __('Payments','booking-ultra-pro'),
-			'fields' => __('Fields','booking-ultra-pro'),
-			'settings' => __('Settings','booking-ultra-pro'),				
-			'mail' => __('Notifications','booking-ultra-pro'),		
+		    'bookingultra' =>esc_html__('Dashboard','booking-ultra-pro'),
+			'services' =>esc_html__('Services','booking-ultra-pro'),
+			'users' =>esc_html__('Staff','booking-ultra-pro'),
+			'appointments' =>esc_html__('Appointments','booking-ultra-pro'),
+			'orders' =>esc_html__('Payments','booking-ultra-pro'),
+			'fields' =>esc_html__('Fields','booking-ultra-pro'),
+			'settings' =>esc_html__('Settings','booking-ultra-pro'),				
+			'mail' =>esc_html__('Notifications','booking-ultra-pro'),		
 			
-			'gateway' => __('Gateways','booking-ultra-pro'),
-			'help' => __('Help','booking-ultra-pro'),
-			'pro' => __('PREMIUM FEATURES!','booking-ultra-pro'),
+			'gateway' =>esc_html__('Gateways','booking-ultra-pro'),
+			'help' =>esc_html__('Help','booking-ultra-pro'),
+			'pro' =>esc_html__('PREMIUM FEATURES!','booking-ultra-pro'),
 		);
 		
 		$this->default_tab = 'bookingultra';	
@@ -96,6 +96,8 @@ class BookingUltraAdmin extends BookingUltraCommon
 	public function custom_fields_reset () 
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if ( !current_user_can( 'manage_options' ) ) 
+		die();
 		if($_POST["p_confirm"]=="yes")
 		{			
 			
@@ -257,6 +259,7 @@ class BookingUltraAdmin extends BookingUltraCommon
         ) );
 		
 		
+		
 		$slot_length_minutes = $bookingultrapro->get_option( 'bup_calendar_time_slot_length' );
 		
 		if($slot_length_minutes==''){$slot_length_minutes ='15';}
@@ -280,21 +283,21 @@ class BookingUltraAdmin extends BookingUltraCommon
             'PM'               => $wp_locale->meridiem[ 'PM' ],
 			'mjsDateFormat'    => $this->convertFormat('date', 'fc'),
             'mjsTimeFormat'    => $this->convertFormat('time' , 'fc'),            
-            'today'            => __( 'Today', 'booking-ultra-pro' ),
-            'week'             => __( 'Week',  'booking-ultra-pro' ),
-            'day'              => __( 'Day',   'booking-ultra-pro' ),
-            'month'            => __( 'Month', 'booking-ultra-pro' ),
-            'list'            => __( 'List', 'booking-ultra-pro' ),
-            'allDay'           => __( 'All Day', 'booking-ultra-pro' ),
-            'noStaffSelected'  => __( 'No staff selected', 'booking-ultra-pro' ),
-            'newAppointment'   => __( 'New appointment',   'booking-ultra-pro' ),
-            'editAppointment'  => __( 'Edit appointment',  'booking-ultra-pro' ),
-            'are_you_sure'     => __( 'Are you sure?',     'booking-ultra-pro' ),
+            'today'            =>esc_html__( 'Today', 'booking-ultra-pro' ),
+            'week'             =>esc_html__( 'Week',  'booking-ultra-pro' ),
+            'day'              =>esc_html__( 'Day',   'booking-ultra-pro' ),
+            'month'            =>esc_html__( 'Month', 'booking-ultra-pro' ),
+            'list'            =>esc_html__( 'List', 'booking-ultra-pro' ),
+            'allDay'           =>esc_html__( 'All Day', 'booking-ultra-pro' ),
+            'noStaffSelected'  =>esc_html__( 'No staff selected', 'booking-ultra-pro' ),
+            'newAppointment'   =>esc_html__( 'New appointment',   'booking-ultra-pro' ),
+            'editAppointment'  =>esc_html__( 'Edit appointment',  'booking-ultra-pro' ),
+            'are_you_sure'     =>esc_html__( 'Are you sure?',     'booking-ultra-pro' ),
             'startOfWeek'      => (int) get_option( 'start_of_week' ),
-			'msg_quick_list_pending_appointments'  => __( 'Pending Appointments', 'booking-ultra-pro' ),
-			'msg_quick_list_cancelled_appointments'  => __( 'Cancelled Appointments', 'booking-ultra-pro' ),
-			'msg_quick_list_noshow_appointments'  => __( 'No-show Appointments', 'booking-ultra-pro' ),
-			'msg_quick_list_unpaid_appointments'  => __( 'Unpaid Appointments', 'booking-ultra-pro' ),
+			'msg_quick_list_pending_appointments'  =>esc_html__( 'Pending Appointments', 'booking-ultra-pro' ),
+			'msg_quick_list_cancelled_appointments'  =>esc_html__( 'Cancelled Appointments', 'booking-ultra-pro' ),
+			'msg_quick_list_noshow_appointments'  =>esc_html__( 'No-show Appointments', 'booking-ultra-pro' ),
+			'msg_quick_list_unpaid_appointments'  =>esc_html__( 'Unpaid Appointments', 'booking-ultra-pro' ),
 			'ajaxurl' => admin_url('admin-ajax.php'),
 			'nonce' => wp_create_nonce('ajax-bup_calendar'),
         ) );
@@ -303,19 +306,19 @@ class BookingUltraAdmin extends BookingUltraCommon
 		
 		
 		 wp_localize_script( 'bup_admin', 'bup_admin_v98', array(
-            'msg_cate_delete'  => __( 'Are you totally sure that you wan to delete this category?', 'bookingup' ),
-			'msg_service_edit'  => __( 'Edit Service', 'booking-ultra-pro' ),
-			'msg_service_add'  => __( 'Add Service', 'booking-ultra-pro' ),
-			'msg_category_edit'  => __( 'Edit Category', 'booking-ultra-pro' ),
-			'msg_category_add'  => __( 'Add Category', 'booking-ultra-pro' ),
-			'msg_service_input_title'  => __( 'Please input a title', 'booking-ultra-pro' ),
-			'msg_service_input_price'  => __( 'Please input a price', 'booking-ultra-pro' ),
-			'msg_service_delete'  => __( 'Are you totally sure that you wan to delete this service?', 'bookingup' ),
-			'msg_user_delete'  => __( 'Are you totally sure that you wan to delete this user?', 'booking-ultra-pro' ),
-			'message_wait_staff_box'     => __("Please wait ...","booking-ultra-pro"),
-			'msg_wait'  => __( '<img src="'.BOOKINGUP_URL.'templates/img/loaderB16.gif" width="16" height="16" /> &nbsp; Please wait ... ', 'booking-ultra-pro' ) ,
+            'msg_cate_delete'  =>esc_html__( 'Are you totally sure that you wan to delete this category?', 'bookingup' ),
+			'msg_service_edit'  =>esc_html__( 'Edit Service', 'booking-ultra-pro' ),
+			'msg_service_add'  =>esc_html__( 'Add Service', 'booking-ultra-pro' ),
+			'msg_category_edit'  =>esc_html__( 'Edit Category', 'booking-ultra-pro' ),
+			'msg_category_add'  =>esc_html__( 'Add Category', 'booking-ultra-pro' ),
+			'msg_service_input_title'  =>esc_html__( 'Please input a title', 'booking-ultra-pro' ),
+			'msg_service_input_price'  =>esc_html__( 'Please input a price', 'booking-ultra-pro' ),
+			'msg_service_delete'  =>esc_html__( 'Are you totally sure that you wan to delete this service?', 'bookingup' ),
+			'msg_user_delete'  =>esc_html__( 'Are you totally sure that you wan to delete this user?', 'booking-ultra-pro' ),
+			'message_wait_staff_box'     =>esc_html__("Please wait ...","booking-ultra-pro"),
+    		'msg_wait'               => '<img src="' . BOOKINGUP_URL . 'templates/img/loaderB16.gif" width="16" height="16" /> &nbsp; ' .esc_html__( 'Please wait ...', 'booking-ultra-pro' ),
 			'bb_date_picker_format'     => $date_picker_format,
-			'label_add_new_staff'     => __("Add a new staff member","booking-ultra-pro"),
+			'label_add_new_staff'     =>esc_html__("Add a new staff member","booking-ultra-pro"),
 			'ajaxurl' => admin_url('admin-ajax.php'),
 			'nonce' => wp_create_nonce('ajax-new_appointment'),
             
@@ -324,13 +327,13 @@ class BookingUltraAdmin extends BookingUltraCommon
 		
 		//localize our js
 		$date_picker_array = array(
-					'closeText'         => __( 'Done', "booking-ultra-pro" ),
-					'currentText'       => __( 'Today', "booking-ultra-pro" ),
-					'prevText' =>  __('Prev',"bookingup"),
-		            'nextText' => __('Next',"bookingup"),				
+					'closeText'         =>esc_html__( 'Done', "booking-ultra-pro" ),
+					'currentText'       =>esc_html__( 'Today', "booking-ultra-pro" ),
+					'prevText' => esc_html__('Prev',"bookingup"),
+		            'nextText' =>esc_html__('Next',"bookingup"),				
 					'monthNames'        => array_values( $wp_locale->month ),
 					'monthNamesShort'   => array_values( $wp_locale->month_abbrev ),
-					'monthStatus'       => __( 'Show a different month', "booking-ultra-pro" ),
+					'monthStatus'       =>esc_html__( 'Show a different month', "booking-ultra-pro" ),
 					'dayNames'          => array_values( $wp_locale->weekday ),
 					'dayNamesShort'     => array_values( $wp_locale->weekday_abbrev ),
 					'dayNamesMin'       => array_values( $wp_locale->weekday_initial ),					
@@ -395,18 +398,18 @@ class BookingUltraAdmin extends BookingUltraCommon
         return array_merge(
             array(
                 'format'           => $this->convertFormat( 'date','fc' ),
-                'applyLabel'       => __( 'Apply', 'booking-ultra-pro' ),
-                'cancelLabel'      => __( 'Cancel', 'booking-ultra-pro' ),
-                'fromLabel'        => __( 'From', 'booking-ultra-pro' ),
-                'toLabel'          => __( 'To', 'booking-ultra-pro' ),
-                'customRangeLabel' => __( 'Custom range', 'booking-ultra-pro' ),
-                'tomorrow'         => __( 'Tomorrow', 'booking-ultra-pro' ),
-                'today'            => __( 'Today', 'booking-ultra-pro' ),
-                'yesterday'        => __( 'Yesterday', 'booking-ultra-pro' ),
-                'last_7'           => __( 'Last 7 days', 'booking-ultra-pro' ),
-                'last_30'          => __( 'Last 30 days', 'booking-ultra-pro' ),
-                'thisMonth'        => __( 'This month', 'booking-ultra-pro' ),
-                'nextMonth'        => __( 'Next month', 'booking-ultra-pro' ),
+                'applyLabel'       =>esc_html__( 'Apply', 'booking-ultra-pro' ),
+                'cancelLabel'      =>esc_html__( 'Cancel', 'booking-ultra-pro' ),
+                'fromLabel'        =>esc_html__( 'From', 'booking-ultra-pro' ),
+                'toLabel'          =>esc_html__( 'To', 'booking-ultra-pro' ),
+                'customRangeLabel' =>esc_html__( 'Custom range', 'booking-ultra-pro' ),
+                'tomorrow'         =>esc_html__( 'Tomorrow', 'booking-ultra-pro' ),
+                'today'            =>esc_html__( 'Today', 'booking-ultra-pro' ),
+                'yesterday'        =>esc_html__( 'Yesterday', 'booking-ultra-pro' ),
+                'last_7'           =>esc_html__( 'Last 7 days', 'booking-ultra-pro' ),
+                'last_30'          =>esc_html__( 'Last 30 days', 'booking-ultra-pro' ),
+                'thisMonth'        =>esc_html__( 'This month', 'booking-ultra-pro' ),
+                'nextMonth'        =>esc_html__( 'Next month', 'booking-ultra-pro' ),
                 'firstDay'         => (int) get_option( 'start_of_week' ),
             ),
             $array
@@ -527,56 +530,59 @@ class BookingUltraAdmin extends BookingUltraCommon
 		
 		$pending_count = $bookingultrapro->appointment->get_appointments_total_by_status(0);
 		
-		
+		    /* translators: %d: Number of pending bookings */
+
 	
 		$pending_title = esc_attr( sprintf(__( '%d  pending bookings','booking-ultra-pro'), $pending_count ) );
 		
 		if ($pending_count > 0)
 		{
-			$menu_label = sprintf( __( 'Booking Ultra %s','bookingup' ), "<span class='update-plugins count-$pending_count' title='$pending_title'><span class='update-count'>" . number_format_i18n($pending_count) . "</span></span>" );
+					    /* translators: %s: bookingup */
+
+			$menu_label = sprintf(esc_html__( 'Booking Ultra %s','bookingup' ), "<span class='update-plugins count-$pending_count' title='$pending_title'><span class='update-count'>" . number_format_i18n($pending_count) . "</span></span>" );
 			
 		} else {
 			
-			$menu_label = __('Booking Ultra','booking-ultra-pro');
+			$menu_label =esc_html__('Booking Ultra','booking-ultra-pro');
 		}
 		
-		add_menu_page( __('Booking Ultra','booking-ultra-pro'), $menu_label, 'manage_options', $this->slug, array(&$this, 'admin_page'), BOOKINGUP_URL .'admin/images/small_logo_16x16.png', '159.140');
+		add_menu_page(esc_html__('Booking Ultra','booking-ultra-pro'), $menu_label, 'manage_options', $this->slug, array(&$this, 'admin_page'), BOOKINGUP_URL .'admin/images/small_logo_16x16.png', '159.140');
 		
 		//        
-        add_submenu_page( $this->slug, __('Services','booking-ultra-pro'), __('Services','booking-ultra-pro'), 'manage_options', 'bookingultra-services', array(&$this, 'admin_page') );
+        add_submenu_page( $this->slug,esc_html__('Services','booking-ultra-pro'),esc_html__('Services','booking-ultra-pro'), 'manage_options', 'bookingultra-services', array(&$this, 'admin_page') );
         
-        add_submenu_page( $this->slug, __('Staff','booking-ultra-pro'), __('Staff','booking-ultra-pro'), 'manage_options', 'bookingultra-users', array(&$this, 'admin_page') );
+        add_submenu_page( $this->slug,esc_html__('Staff','booking-ultra-pro'),esc_html__('Staff','booking-ultra-pro'), 'manage_options', 'bookingultra-users', array(&$this, 'admin_page') );
         
-        add_submenu_page( $this->slug, __('Appointments','booking-ultra-pro'), __('Appointments','booking-ultra-pro'), 'manage_options', 'bookingultra-appointments', array(&$this, 'admin_page') );
+        add_submenu_page( $this->slug,esc_html__('Appointments','booking-ultra-pro'),esc_html__('Appointments','booking-ultra-pro'), 'manage_options', 'bookingultra-appointments', array(&$this, 'admin_page') );
         
-        add_submenu_page( $this->slug, __('Payments','booking-ultra-pro'), __('Payments','booking-ultra-pro'), 'manage_options', 'bookingultra-orders', array(&$this, 'admin_page') );
+        add_submenu_page( $this->slug,esc_html__('Payments','booking-ultra-pro'),esc_html__('Payments','booking-ultra-pro'), 'manage_options', 'bookingultra-orders', array(&$this, 'admin_page') );
     
-        add_submenu_page( $this->slug, __('Custom Fields','booking-ultra-pro'), __('Custom Fields','booking-ultra-pro'), 'manage_options', 'bookingultra-fields', array(&$this, 'admin_page') );
+        add_submenu_page( $this->slug,esc_html__('Custom Fields','booking-ultra-pro'),esc_html__('Custom Fields','booking-ultra-pro'), 'manage_options', 'bookingultra-fields', array(&$this, 'admin_page') );
         
-        add_submenu_page( $this->slug, __('Settings','booking-ultra-pro'), __('Settings','booking-ultra-pro'), 'manage_options', 'bookingultra-settings', array(&$this, 'admin_page') );
+        add_submenu_page( $this->slug,esc_html__('Settings','booking-ultra-pro'),esc_html__('Settings','booking-ultra-pro'), 'manage_options', 'bookingultra-settings', array(&$this, 'admin_page') );
         
-        add_submenu_page( $this->slug, __('Notifications','booking-ultra-pro'), __('Notifications','booking-ultra-pro'), 'manage_options', 'bookingultra-mail', array(&$this, 'admin_page') );
+        add_submenu_page( $this->slug,esc_html__('Notifications','booking-ultra-pro'),esc_html__('Notifications','booking-ultra-pro'), 'manage_options', 'bookingultra-mail', array(&$this, 'admin_page') );
         
-        add_submenu_page( $this->slug, __('Payment Gateways','booking-ultra-pro'), __('Payment Gateways','booking-ultra-pro'), 'manage_options', 'bookingultra-gateway', array(&$this, 'admin_page') );
+        add_submenu_page( $this->slug,esc_html__('Payment Gateways','booking-ultra-pro'),esc_html__('Payment Gateways','booking-ultra-pro'), 'manage_options', 'bookingultra-gateway', array(&$this, 'admin_page') );
         
-         add_submenu_page( $this->slug, __('Documentation','booking-ultra-pro'), __('Documentation','booking-ultra-pro'), 'manage_options', 'bookingultra-help', array(&$this, 'admin_page') );
+         add_submenu_page( $this->slug,esc_html__('Documentation','booking-ultra-pro'),esc_html__('Documentation','booking-ultra-pro'), 'manage_options', 'bookingultra-help', array(&$this, 'admin_page') );
         
         
 		
 		// if(!isset($bupcomplement))
 		// {
-		// 	add_submenu_page( $this->slug, __('More Functionality!','booking-ultra-pro'), __('More Functionality!','booking-ultra-pro'), 'manage_options', 'bookingultra&tab=pro', array(&$this, 'admin_page') );
+		// 	add_submenu_page( $this->slug,esc_html__('More Functionality!','booking-ultra-pro'),esc_html__('More Functionality!','booking-ultra-pro'), 'manage_options', 'bookingultra&tab=pro', array(&$this, 'admin_page') );
 		
 		// }
 		
 		
-		add_submenu_page( $this->slug, __('Licensing','booking-ultra-pro'), __('Licensing','booking-ultra-pro'), 'manage_options', 'bookingultra-licence', array(&$this, 'admin_page') );
+		add_submenu_page( $this->slug,esc_html__('Licensing','booking-ultra-pro'),esc_html__('Licensing','booking-ultra-pro'), 'manage_options', 'bookingultra-licence', array(&$this, 'admin_page') );
 		
 		
 		//if(!isset($bupcomplement))
 		//{
 		
-			//add_submenu_page( $this->slug, __('Look & Feel','booking-ultra-pro'), __('Look & Feel','booking-ultra-pro'), 'manage_options', 'bookingultra&tab=appea', array(&$this, 'admin_page') );
+			//add_submenu_page( $this->slug,esc_html__('Look & Feel','booking-ultra-pro'),esc_html__('Look & Feel','booking-ultra-pro'), 'manage_options', 'bookingultra&tab=appea', array(&$this, 'admin_page') );
 		
 		//}
 		
@@ -617,7 +623,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 				
 			endforeach;
 			foreach ( $links as $link )
-				echo $link;
+				echo escape_with_custom_html($link);
 	}
 
 	function do_action(){
@@ -640,7 +646,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 	
 		$this->bup_default_options = array(									
 						
-						'messaging_send_from_name' => __('Booking Ultra Plugin','booking-ultra-pro'),
+						'messaging_send_from_name' =>esc_html__('Booking Ultra Plugin','booking-ultra-pro'),
 						'bup_time_slot_length' => 15,
 						'bup_calendar_time_slot_length' => 15,
 						'bup_calendar_days_to_display' => 7,
@@ -658,43 +664,43 @@ class BookingUltraAdmin extends BookingUltraCommon
 						
 						'currency_symbol' => '$',						
 						'email_new_booking_admin' => $this->get_email_template('email_new_booking_admin'),
-						'email_new_booking_subject_admin' => __('New Appointment Request has been received','booking-ultra-pro'),
+						'email_new_booking_subject_admin' =>esc_html__('New Appointment Request has been received','booking-ultra-pro'),
 						
 						'email_new_booking_staff' => $this->get_email_template('email_new_booking_staff'),
-						'email_new_booking_subject_staff' => __('You have a new appointment','booking-ultra-pro'),						
+						'email_new_booking_subject_staff' =>esc_html__('You have a new appointment','booking-ultra-pro'),						
 						'email_new_booking_client' => $this->get_email_template('email_new_booking_client'),
-						'email_new_booking_subject_client' => __('Thank you for your appointment','booking-ultra-pro'),
+						'email_new_booking_subject_client' =>esc_html__('Thank you for your appointment','booking-ultra-pro'),
 						'email_reschedule' => $this->get_email_template('email_reschedule'),
 						'email_reschedule_staff' => $this->get_email_template('email_reschedule_staff'),
 						'email_reschedule_admin' => $this->get_email_template('email_reschedule_admin'),
-						'email_reschedule_subject' => __('Appointment Reschedule','booking-ultra-pro'),
-						'email_reschedule_subject_staff' => __('Appointment Reschedule','booking-ultra-pro'),
-						'email_reschedule_subject_admin' => __('Appointment Reschedule','booking-ultra-pro'),
+						'email_reschedule_subject' =>esc_html__('Appointment Reschedule','booking-ultra-pro'),
+						'email_reschedule_subject_staff' =>esc_html__('Appointment Reschedule','booking-ultra-pro'),
+						'email_reschedule_subject_admin' =>esc_html__('Appointment Reschedule','booking-ultra-pro'),
 						
 						'email_bank_payment' => $this->get_email_template('email_bank_payment'),
-						'email_bank_payment_subject' => __('Appointment Details','booking-ultra-pro'),
+						'email_bank_payment_subject' =>esc_html__('Appointment Details','booking-ultra-pro'),
 						
 						'email_bank_payment_admin' => $this->get_email_template('email_bank_payment_admin'),
-						'email_bank_payment_admin_subject' => __('New Appointment','booking-ultra-pro'),
+						'email_bank_payment_admin_subject' =>esc_html__('New Appointment','booking-ultra-pro'),
 						
 						'email_bank_payment_staff' => $this->get_email_template('email_bank_payment_staff'),
-						'email_bank_payment_staff_subject' => __('You have a new Appointment','booking-ultra-pro'),
+						'email_bank_payment_staff_subject' =>esc_html__('You have a new Appointment','booking-ultra-pro'),
 						
 						'email_appo_status_changed_admin' => $this->get_email_template('email_appo_status_changed_admin'),
-						'email_appo_status_changed_admin_subject' => __('Appointment Status Changed','booking-ultra-pro'),
+						'email_appo_status_changed_admin_subject' =>esc_html__('Appointment Status Changed','booking-ultra-pro'),
 						'email_appo_status_changed_staff' => $this->get_email_template('email_appo_status_changed_staff'),
-						'email_appo_status_changed_staff_subject' => __('Appointment Status Changed','booking-ultra-pro'),
+						'email_appo_status_changed_staff_subject' =>esc_html__('Appointment Status Changed','booking-ultra-pro'),
 						'email_appo_status_changed_client' => $this->get_email_template('email_appo_status_changed_client'),
-						'email_appo_status_changed_client_subject' => __('Appointment Status Changed','booking-ultra-pro'),
+						'email_appo_status_changed_client_subject' =>esc_html__('Appointment Status Changed','booking-ultra-pro'),
 						
 						'email_password_change_staff' => $this->get_email_template('email_password_change_staff'),
-						'email_password_change_staff_subject' => __('Password Changed','booking-ultra-pro'),
+						'email_password_change_staff_subject' =>esc_html__('Password Changed','booking-ultra-pro'),
 						
 						'email_reset_link_message_body' => $this->get_email_template('email_reset_link_message_body'),
-						'email_reset_link_message_subject' => __('Password Reset','booking-ultra-pro'),
+						'email_reset_link_message_subject' =>esc_html__('Password Reset','booking-ultra-pro'),
 						
 						'email_welcome_staff_link_message_body' => $this->get_email_template('email_welcome_staff_link_message_body'),
-						'email_welcome_staff_link_message_subject' => __('Your Account Details','booking-ultra-pro'),
+						'email_welcome_staff_link_message_subject' =>esc_html__('Your Account Details','booking-ultra-pro'),
 						
 						'email_sms_body_reminder_customer_1' => $this->get_email_template('email_sms_body_reminder_customer_1'),
 
@@ -707,25 +713,25 @@ class BookingUltraAdmin extends BookingUltraCommon
 		$line_break = "\r\n";	
 						
 		//notify admin 		
-		$email_body = __('Hello Admin ' ,"bookingup") .$line_break.$line_break;
-		$email_body .= __("A new booking has been received. Below are the details of the appointment.","bookingup") .  $line_break.$line_break;
+		$email_body =esc_html__('Hello Admin ' ,"bookingup") .$line_break.$line_break;
+		$email_body .=esc_html__("A new booking has been received. Below are the details of the appointment.","bookingup") .  $line_break.$line_break;
 		
-		$email_body .= "<strong>".__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
-		$email_body .= __('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;	
-		$email_body .= __('Client: {{bup_client_name}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Phone: {{bup_client_phone}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Client Email: {{bup_client_email}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Cost: {{bup_booking_cost}}','booking-ultra-pro'). $line_break.$line_break;
+		$email_body .= "<strong>".esc_html__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
+		$email_body .=esc_html__('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;	
+		$email_body .=esc_html__('Client: {{bup_client_name}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Phone: {{bup_client_phone}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Client Email: {{bup_client_email}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Cost: {{bup_booking_cost}}','booking-ultra-pro'). $line_break.$line_break;
 		
-		$email_body .= __('Best Regards!','booking-ultra-pro'). $line_break;
+		$email_body .=esc_html__('Best Regards!','booking-ultra-pro'). $line_break;
 		$email_body .= '{{bup_company_name}}'. $line_break;
 		$email_body .= '{{bup_company_phone}}'. $line_break;
 		$email_body .= '{{bup_company_url}}'. $line_break;
 		
-		$email_body .= __("Please, use the following link in case you'd like to approve this appointment.",'booking-ultra-pro'). $line_break;
+		$email_body .=esc_html__("Please, use the following link in case you'd like to approve this appointment.",'booking-ultra-pro'). $line_break;
 		$email_body .='{{bup_booking_approval_url}}';		
 		
 		
@@ -733,19 +739,19 @@ class BookingUltraAdmin extends BookingUltraCommon
 		
 		//notify staff 		
 		$email_body =  '{{bup_staff_name}},'.$line_break.$line_break;
-		$email_body .= __("You have a new appointment. ","bookingup") .  $line_break.$line_break;
+		$email_body .=esc_html__("You have a new appointment. ","bookingup") .  $line_break.$line_break;
 		
-		$email_body .= "<strong>".__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
-		$email_body .= __('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;	
-		$email_body .= __('Client: {{bup_client_name}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Phone: {{bup_client_phone}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Client Email: {{bup_client_email}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Cost: {{bup_booking_cost}}','booking-ultra-pro'). $line_break.$line_break;
+		$email_body .= "<strong>".esc_html__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
+		$email_body .=esc_html__('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;	
+		$email_body .=esc_html__('Client: {{bup_client_name}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Phone: {{bup_client_phone}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Client Email: {{bup_client_email}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Cost: {{bup_booking_cost}}','booking-ultra-pro'). $line_break.$line_break;
 		
-		$email_body .= __('Best Regards!','booking-ultra-pro'). $line_break;
+		$email_body .=esc_html__('Best Regards!','booking-ultra-pro'). $line_break;
 		$email_body .= '{{bup_company_name}}'. $line_break;
 		$email_body .= '{{bup_company_phone}}'. $line_break;
 		$email_body .= '{{bup_company_url}}'. $line_break. $line_break;		
@@ -754,37 +760,37 @@ class BookingUltraAdmin extends BookingUltraCommon
 		
 		//notify client 		
 		$email_body =  '{{bup_client_name}},'.$line_break.$line_break;
-		$email_body .= __("Thank you for booking {{bup_booking_service}}. Below are the details of your appointment.","bookingup") .  $line_break.$line_break;
+		$email_body .=esc_html__("Thank you for booking {{bup_booking_service}}. Below are the details of your appointment.","bookingup") .  $line_break.$line_break;
 		
-		$email_body .= "<strong>".__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;
-		$email_body .= __('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;		
-		$email_body .= __('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Cost: {{bup_booking_cost}}','booking-ultra-pro'). $line_break.$line_break;
+		$email_body .= "<strong>".esc_html__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;
+		$email_body .=esc_html__('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;		
+		$email_body .=esc_html__('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Cost: {{bup_booking_cost}}','booking-ultra-pro'). $line_break.$line_break;
 		
-		$email_body .= __('Best Regards!','booking-ultra-pro'). $line_break;
+		$email_body .=esc_html__('Best Regards!','booking-ultra-pro'). $line_break;
 		$email_body .= '{{bup_company_name}}'. $line_break;
 		$email_body .= '{{bup_company_phone}}'. $line_break;
 		$email_body .= '{{bup_company_url}}'. $line_break. $line_break;
 		
-		$email_body .= __("Please, use the following link in case you'd like to cancel your appointment.",'booking-ultra-pro'). $line_break;
+		$email_body .=esc_html__("Please, use the following link in case you'd like to cancel your appointment.",'booking-ultra-pro'). $line_break;
 		$email_body .='{{bup_booking_cancelation_url}}';
 		
 	    $this->notifications_email['email_new_booking_client'] = $email_body;
 		
 		//notify reschedule client		
 		$email_body =  '{{bup_client_name}},'.$line_break.$line_break;
-		$email_body .= __("Your appointment has been rescheduled . ","bookingup") .  $line_break.$line_break;
+		$email_body .=esc_html__("Your appointment has been rescheduled . ","bookingup") .  $line_break.$line_break;
 		
-		$email_body .= "<strong>".__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
-		$email_body .= __('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;	
-		$email_body .= __('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Cost: {{bup_booking_cost}}','booking-ultra-pro'). $line_break.$line_break;
+		$email_body .= "<strong>".esc_html__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
+		$email_body .=esc_html__('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;	
+		$email_body .=esc_html__('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Cost: {{bup_booking_cost}}','booking-ultra-pro'). $line_break.$line_break;
 		
-		$email_body .= __('Best Regards!','booking-ultra-pro'). $line_break;
+		$email_body .=esc_html__('Best Regards!','booking-ultra-pro'). $line_break;
 		$email_body .= '{{bup_company_name}}'. $line_break;
 		$email_body .= '{{bup_company_phone}}'. $line_break;
 		$email_body .= '{{bup_company_url}}'. $line_break. $line_break;		
@@ -793,16 +799,16 @@ class BookingUltraAdmin extends BookingUltraCommon
 		
 		//notify reschedule staff		
 		$email_body =  '{{bup_staff_name}},'.$line_break.$line_break;
-		$email_body .= __("One of your appointments has been rescheduled . ","bookingup") .  $line_break.$line_break;
+		$email_body .=esc_html__("One of your appointments has been rescheduled . ","bookingup") .  $line_break.$line_break;
 		
-		$email_body .= "<strong>".__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
-		$email_body .= __('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;	
-		$email_body .= __('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Cost: {{bup_booking_cost}}','booking-ultra-pro'). $line_break.$line_break;
+		$email_body .= "<strong>".esc_html__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
+		$email_body .=esc_html__('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;	
+		$email_body .=esc_html__('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Cost: {{bup_booking_cost}}','booking-ultra-pro'). $line_break.$line_break;
 		
-		$email_body .= __('Best Regards!','booking-ultra-pro'). $line_break;
+		$email_body .=esc_html__('Best Regards!','booking-ultra-pro'). $line_break;
 		$email_body .= '{{bup_company_name}}'. $line_break;
 		$email_body .= '{{bup_company_phone}}'. $line_break;
 		$email_body .= '{{bup_company_url}}'. $line_break. $line_break;		
@@ -811,16 +817,16 @@ class BookingUltraAdmin extends BookingUltraCommon
 		
 		//notify reschedule admin		
 		$email_body =  'Dear Admin,'.$line_break.$line_break;
-		$email_body .= __("This is a confirmation that an appointment has been rescheduled . ","bookingup") .  $line_break.$line_break;
+		$email_body .=esc_html__("This is a confirmation that an appointment has been rescheduled . ","bookingup") .  $line_break.$line_break;
 		
-		$email_body .= "<strong>".__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
-		$email_body .= __('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;	
-		$email_body .= __('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Cost: {{bup_booking_cost}}','booking-ultra-pro'). $line_break.$line_break;
+		$email_body .= "<strong>".esc_html__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
+		$email_body .=esc_html__('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;	
+		$email_body .=esc_html__('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Cost: {{bup_booking_cost}}','booking-ultra-pro'). $line_break.$line_break;
 		
-		$email_body .= __('Best Regards!','booking-ultra-pro'). $line_break;
+		$email_body .=esc_html__('Best Regards!','booking-ultra-pro'). $line_break;
 		$email_body .= '{{bup_company_name}}'. $line_break;
 		$email_body .= '{{bup_company_phone}}'. $line_break;
 		$email_body .= '{{bup_company_url}}'. $line_break. $line_break;		
@@ -829,21 +835,21 @@ class BookingUltraAdmin extends BookingUltraCommon
 		
 		//notify bank 		
 		$email_body =  '{{bup_client_name}},'.$line_break.$line_break;
-		$email_body .= __("Please deposit the payment in the following bank account: ","bookingup") .  $line_break.$line_break;
+		$email_body .=esc_html__("Please deposit the payment in the following bank account: ","bookingup") .  $line_break.$line_break;
 		
 		$email_body .= "<strong>Bank Name</strong>: ".  $line_break;
 		$email_body .= "<strong>Account Number</strong>: ".  $line_break;
 		$email_body .=   $line_break;
 		
-		$email_body .= "<strong>".__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
-		$email_body .= __('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;	
+		$email_body .= "<strong>".esc_html__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
+		$email_body .=esc_html__('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;	
 		
-		$email_body .= __('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Cost: {{bup_booking_cost}}','booking-ultra-pro'). $line_break.$line_break;
+		$email_body .=esc_html__('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Cost: {{bup_booking_cost}}','booking-ultra-pro'). $line_break.$line_break;
 		
-		$email_body .= __('Best Regards!','booking-ultra-pro'). $line_break;
+		$email_body .=esc_html__('Best Regards!','booking-ultra-pro'). $line_break;
 		$email_body .= '{{bup_company_name}}'. $line_break;
 		$email_body .= '{{bup_company_phone}}'. $line_break;
 		$email_body .= '{{bup_company_url}}'. $line_break. $line_break;		
@@ -851,64 +857,64 @@ class BookingUltraAdmin extends BookingUltraCommon
 	    $this->notifications_email['email_bank_payment'] = $email_body;
 		
 		//notify bank to admin	
-		$email_body = __('Hello Admin ' ,"bookingup") .$line_break.$line_break;
-		$email_body .= __("A new appointment with local payment has been submitted. ","bookingup") .  $line_break.$line_break;			
-		$email_body .= "<strong>".__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
-		$email_body .= __('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Client: {{bup_client_name}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Phone: {{bup_client_phone}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Client Email: {{bup_client_email}}','booking-ultra-pro') . $line_break;	
-		$email_body .= __('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Cost: {{bup_booking_cost}}','booking-ultra-pro'). $line_break.$line_break;
+		$email_body =esc_html__('Hello Admin ' ,"bookingup") .$line_break.$line_break;
+		$email_body .=esc_html__("A new appointment with local payment has been submitted. ","bookingup") .  $line_break.$line_break;			
+		$email_body .= "<strong>".esc_html__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
+		$email_body .=esc_html__('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Client: {{bup_client_name}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Phone: {{bup_client_phone}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Client Email: {{bup_client_email}}','booking-ultra-pro') . $line_break;	
+		$email_body .=esc_html__('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Cost: {{bup_booking_cost}}','booking-ultra-pro'). $line_break.$line_break;
 		
-		$email_body .= __('Best Regards!','booking-ultra-pro'). $line_break;
+		$email_body .=esc_html__('Best Regards!','booking-ultra-pro'). $line_break;
 		$email_body .= '{{bup_company_name}}'. $line_break;
 		$email_body .= '{{bup_company_phone}}'. $line_break;
 		$email_body .= '{{bup_company_url}}'. $line_break. $line_break;	
 		
-		$email_body .= __("Please, use the following link in case you'd like to approve this appointment.",'booking-ultra-pro'). $line_break;
+		$email_body .=esc_html__("Please, use the following link in case you'd like to approve this appointment.",'booking-ultra-pro'). $line_break;
 		$email_body .='{{bup_booking_approval_url}}';		
 		
 	    $this->notifications_email['email_bank_payment_admin'] = $email_body;
 		
 		//notify bank to staff	
 		$email_body = '{{bup_staff_name}},' .$line_break.$line_break;
-		$email_body .= __("Dear staff member, new appointment with local payment has been submitted. ","bookingup") .  $line_break.$line_break;			
-		$email_body .= "<strong>".__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
-		$email_body .= __('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Client: {{bup_client_name}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Phone: {{bup_client_phone}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Client Email: {{bup_client_email}}','booking-ultra-pro') . $line_break;	
-		$email_body .= __('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Cost: {{bup_booking_cost}}','booking-ultra-pro'). $line_break.$line_break;
+		$email_body .=esc_html__("Dear staff member, new appointment with local payment has been submitted. ","bookingup") .  $line_break.$line_break;			
+		$email_body .= "<strong>".esc_html__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
+		$email_body .=esc_html__('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Client: {{bup_client_name}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Phone: {{bup_client_phone}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Client Email: {{bup_client_email}}','booking-ultra-pro') . $line_break;	
+		$email_body .=esc_html__('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Cost: {{bup_booking_cost}}','booking-ultra-pro'). $line_break.$line_break;
 		
-		$email_body .= __('Best Regards!','booking-ultra-pro'). $line_break;
+		$email_body .=esc_html__('Best Regards!','booking-ultra-pro'). $line_break;
 		$email_body .= '{{bup_company_name}}'. $line_break;
 		$email_body .= '{{bup_company_phone}}'. $line_break;
 		$email_body .= '{{bup_company_url}}'. $line_break. $line_break;	
 		
-		$email_body .= __("Please, use the following link in case you'd like to approve this appointment.",'booking-ultra-pro'). $line_break;
+		$email_body .=esc_html__("Please, use the following link in case you'd like to approve this appointment.",'booking-ultra-pro'). $line_break;
 		$email_body .='{{bup_booking_approval_url}}';		
 		
 	    $this->notifications_email['email_bank_payment_staff'] = $email_body;
 		
 		//Appointment Status Changed Admin	
-		$email_body = __('Hello Admin ' ,"bookingup") .$line_break.$line_break;
-		$email_body .= __("The status of the following appointment has changed. ","bookingup") .  $line_break.$line_break;
+		$email_body =esc_html__('Hello Admin ' ,"bookingup") .$line_break.$line_break;
+		$email_body .=esc_html__("The status of the following appointment has changed. ","bookingup") .  $line_break.$line_break;
 		
-		$email_body .= __('New Status: {{bup_booking_status}}','booking-ultra-pro') . $line_break.$line_break;		
+		$email_body .=esc_html__('New Status: {{bup_booking_status}}','booking-ultra-pro') . $line_break.$line_break;		
 				
-		$email_body .= "<strong>".__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
-		$email_body .= __('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;	
-		$email_body .= __('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
+		$email_body .= "<strong>".esc_html__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
+		$email_body .=esc_html__('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;	
+		$email_body .=esc_html__('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
 		
-		$email_body .= __('Best Regards!','booking-ultra-pro'). $line_break;
+		$email_body .=esc_html__('Best Regards!','booking-ultra-pro'). $line_break;
 		$email_body .= '{{bup_company_name}}'. $line_break;
 		$email_body .= '{{bup_company_phone}}'. $line_break;
 		$email_body .= '{{bup_company_url}}'. $line_break. $line_break;		
@@ -917,18 +923,18 @@ class BookingUltraAdmin extends BookingUltraCommon
 		
 		//Appointment Status Changed Staff	
 		$email_body =  '{{bup_staff_name}},'.$line_break.$line_break;
-		$email_body .= __("The status of the following appointment has changed. ","bookingup") .  $line_break.$line_break;
+		$email_body .=esc_html__("The status of the following appointment has changed. ","bookingup") .  $line_break.$line_break;
 		
-		$email_body .= __('New Status: {{bup_booking_status}}','booking-ultra-pro') . $line_break.$line_break;
+		$email_body .=esc_html__('New Status: {{bup_booking_status}}','booking-ultra-pro') . $line_break.$line_break;
 		
 				
-		$email_body .= "<strong>".__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
-		$email_body .= __('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;	
-		$email_body .= __('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
+		$email_body .= "<strong>".esc_html__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
+		$email_body .=esc_html__('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;	
+		$email_body .=esc_html__('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
 		
-		$email_body .= __('Best Regards!','booking-ultra-pro'). $line_break;
+		$email_body .=esc_html__('Best Regards!','booking-ultra-pro'). $line_break;
 		$email_body .= '{{bup_company_name}}'. $line_break;
 		$email_body .= '{{bup_company_phone}}'. $line_break;
 		$email_body .= '{{bup_company_url}}'. $line_break. $line_break;		
@@ -937,17 +943,17 @@ class BookingUltraAdmin extends BookingUltraCommon
 		
 		//Appointment Status Changed Client	
 		$email_body =  '{{bup_client_name}},'.$line_break.$line_break;
-		$email_body .= __("The status of your appointment has changed. ","bookingup") .  $line_break.$line_break;
+		$email_body .=esc_html__("The status of your appointment has changed. ","bookingup") .  $line_break.$line_break;
 		
-		$email_body .= __('New Status: {{bup_booking_status}}','booking-ultra-pro') . $line_break.$line_break;		
+		$email_body .=esc_html__('New Status: {{bup_booking_status}}','booking-ultra-pro') . $line_break.$line_break;		
 				
-		$email_body .= "<strong>".__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
-		$email_body .= __('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;	
-		$email_body .= __('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
-		$email_body .= __('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
+		$email_body .= "<strong>".esc_html__("Appointment Details:","bookingup")."</strong>".  $line_break.$line_break;	
+		$email_body .=esc_html__('Service: {{bup_booking_service}}','booking-ultra-pro') . $line_break;	
+		$email_body .=esc_html__('Date: {{bup_booking_date}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('Time: {{bup_booking_time}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__('With: {{bup_booking_staff}}','booking-ultra-pro') . $line_break;
 		
-		$email_body .= __('Best Regards!','booking-ultra-pro'). $line_break;
+		$email_body .=esc_html__('Best Regards!','booking-ultra-pro'). $line_break;
 		$email_body .= '{{bup_company_name}}'. $line_break;
 		$email_body .= '{{bup_company_phone}}'. $line_break;
 		$email_body .= '{{bup_company_url}}'. $line_break. $line_break;		
@@ -956,9 +962,9 @@ class BookingUltraAdmin extends BookingUltraCommon
 		
 		//Staff Password Change	
 		$email_body =  '{{bup_staff_name}},'.$line_break.$line_break;
-		$email_body .= __("This is a notification that your password has been changed. ","bookingup") .  $line_break.$line_break;
+		$email_body .=esc_html__("This is a notification that your password has been changed. ","bookingup") .  $line_break.$line_break;
 				
-		$email_body .= __('Best Regards!','booking-ultra-pro'). $line_break;
+		$email_body .=esc_html__('Best Regards!','booking-ultra-pro'). $line_break;
 		$email_body .= '{{bup_company_name}}'. $line_break;
 		$email_body .= '{{bup_company_phone}}'. $line_break;
 		$email_body .= '{{bup_company_url}}'. $line_break. $line_break;
@@ -967,11 +973,11 @@ class BookingUltraAdmin extends BookingUltraCommon
 		
 		//Staff Password Reset	
 		$email_body =  '{{bup_staff_name}},'.$line_break.$line_break;
-		$email_body .= __("Please use the following link to reset your password.","bookingup") . $line_break.$line_break;			
+		$email_body .=esc_html__("Please use the following link to reset your password.","bookingup") . $line_break.$line_break;			
 		$email_body .= "{{bup_reset_link}}".$line_break.$line_break;
-		$email_body .= __('If you did not request a new password delete this email.','booking-ultra-pro'). $line_break.$line_break;	
+		$email_body .=esc_html__('If you did not request a new password delete this email.','booking-ultra-pro'). $line_break.$line_break;	
 			
-		$email_body .= __('Best Regards!','booking-ultra-pro'). $line_break;
+		$email_body .=esc_html__('Best Regards!','booking-ultra-pro'). $line_break;
 		$email_body .= '{{bup_company_name}}'. $line_break;
 		$email_body .= '{{bup_company_phone}}'. $line_break;
 		$email_body .= '{{bup_company_url}}'. $line_break. $line_break;
@@ -980,12 +986,12 @@ class BookingUltraAdmin extends BookingUltraCommon
 		
 		//Staff Welcome Account Reset Link	
 		$email_body =  '{{bup_staff_name}},'.$line_break.$line_break;
-		$email_body .= __("Your login details for your account are as follows:","bookingup") . $line_break.$line_break;
-		$email_body .= __('Username: {{bup_user_name}}','booking-ultra-pro') . $line_break;
-		$email_body .= __("Please use the following link to reset your password.","bookingup") . $line_break.$line_break;			
+		$email_body .=esc_html__("Your login details for your account are as follows:","bookingup") . $line_break.$line_break;
+		$email_body .=esc_html__('Username: {{bup_user_name}}','booking-ultra-pro') . $line_break;
+		$email_body .=esc_html__("Please use the following link to reset your password.","bookingup") . $line_break.$line_break;			
 		$email_body .= "{{bup_reset_link}}".$line_break.$line_break;
 			
-		$email_body .= __('Best Regards!','booking-ultra-pro'). $line_break;
+		$email_body .=esc_html__('Best Regards!','booking-ultra-pro'). $line_break;
 		$email_body .= '{{bup_company_name}}'. $line_break;
 		$email_body .= '{{bup_company_phone}}'. $line_break;
 		$email_body .= '{{bup_company_url}}'. $line_break. $line_break;
@@ -993,9 +999,9 @@ class BookingUltraAdmin extends BookingUltraCommon
 	    $this->notifications_email['email_welcome_staff_link_message_body'] = $email_body;	
 		
 		//SMS Reminder to Customer
-		$email_body =  __('Dear ','booking-ultra-pro').'{{bup_client_name}}. ';
-		$email_body .= __("You have an appointment with our company tomorrow at {{bup_booking_time}}.","bookingup");
-		$email_body .= __(" We are waiting you at {{bup_company_address}}. ","bookingup") ;
+		$email_body = esc_html__('Dear ','booking-ultra-pro').'{{bup_client_name}}. ';
+		$email_body .=esc_html__("You have an appointment with our company tomorrow at {{bup_booking_time}}.","bookingup");
+		$email_body .=esc_html__(" We are waiting you at {{bup_company_address}}. ","bookingup") ;
 		$email_body .= '{{bup_company_name}}';	
 		
 	    $this->notifications_email['email_sms_body_reminder_customer_1'] = $email_body;	
@@ -1048,6 +1054,8 @@ class BookingUltraAdmin extends BookingUltraCommon
 	public function sort_fileds_list() 
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if ( !current_user_can( 'manage_options' ) ) 
+		die();
 		global $wpdb;
 	
 		$order = explode(',', esc_attr($_POST['order']));
@@ -1095,6 +1103,8 @@ class BookingUltraAdmin extends BookingUltraCommon
     public function delete_profile_field() 
 	{						
 		check_ajax_referer('ajax-new_appointment' );
+		if ( !current_user_can( 'manage_options' ) ) 
+		die();
 		if($_POST['_item']!= "")
 		{
 			//$fields = get_option('usersultra_profile_fields');
@@ -1120,7 +1130,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 			unset($fields[$pos]);
 			
 			ksort($fields);
-			print_r($fields);
+			//print_r($fields);
 			update_option($fields_set_to_update, $fields);
 			
 		
@@ -1132,6 +1142,8 @@ class BookingUltraAdmin extends BookingUltraCommon
     public function add_new_custom_profile_field() 
 	{				
 		check_ajax_referer('ajax-new_appointment' );
+		if ( !current_user_can( 'manage_options' ) ) 
+		die();
 
 		if($_POST['_meta']!= "")
 		{
@@ -1188,7 +1200,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 			);
 					
 			ksort($fields);
-			print_r($fields);
+			//print_r($fields);
 			
 		   update_option($fields_set_to_update, $fields);         
 
@@ -1199,8 +1211,10 @@ class BookingUltraAdmin extends BookingUltraCommon
     public function save_fields_settings() 
 	{		
 		check_ajax_referer('ajax-new_appointment' );
+		if ( !current_user_can( 'manage_options' ) ) 
+		die();
 		$pos = filter_var(esc_attr($_POST['pos']));
-		
+
 		if($_POST['_meta']!= "")
 		{
 			$meta = esc_attr($_POST['_meta']);
@@ -1254,7 +1268,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 			
 			
 						
-			print_r($fields);
+			//print_r($fields);
 			
 		    update_option($fields_set_to_update , $fields);
 		
@@ -1316,65 +1330,65 @@ class BookingUltraAdmin extends BookingUltraCommon
 		
 
 				<p>
-					<label for="uultra_<?php echo $pos; ?>_position"><?php _e('Position','booking-ultra-pro'); ?>
-					</label> <input name="uultra_<?php echo $pos; ?>_position"
-						type="text" id="uultra_<?php echo $pos; ?>_position"
-						value="<?php echo $pos; ?>" class="small-text" /> <i
+					<label for="uultra_<?php echo esc_attr($pos); ?>_position"><?php esc_html_e('Position','booking-ultra-pro'); ?>
+					</label> <input name="uultra_<?php echo esc_attr($pos); ?>_position"
+						type="text" id="uultra_<?php echo esc_attr($pos); ?>_position"
+						value="<?php echo esc_attr($pos); ?>" class="small-text" /> <i
 						class="uultra_icon-question-sign uultra-tooltip2"
-						title="<?php _e('Please use a unique position. Position lets you place the new field in the place you want exactly in Profile view.','booking-ultra-pro'); ?>"></i>
+						title="<?php esc_html_e('Please use a unique position. Position lets you place the new field in the place you want exactly in Profile view.','booking-ultra-pro'); ?>"></i>
 				</p>
 
 				<p>
-					<label for="uultra_<?php echo $pos; ?>_type"><?php _e('Field Type','booking-ultra-pro'); ?>
-					</label> <select name="uultra_<?php echo $pos; ?>_type"
-						id="uultra_<?php echo $pos; ?>_type">
+					<label for="uultra_<?php echo esc_attr($pos); ?>_type"><?php esc_html_e('Field Type','booking-ultra-pro'); ?>
+					</label> <select name="uultra_<?php echo esc_attr($pos); ?>_type"
+						id="uultra_<?php echo esc_attr($pos); ?>_type">
 						<option value="usermeta" <?php selected('usermeta', $type); ?>>
-							<?php _e('Profile Field','booking-ultra-pro'); ?>
+							<?php esc_html_e('Profile Field','booking-ultra-pro'); ?>
 						</option>
 						<option value="separator" <?php selected('separator', $type); ?>>
-							<?php _e('Separator','booking-ultra-pro'); ?>
+							<?php esc_html_e('Separator','booking-ultra-pro'); ?>
 						</option>
 					</select> <i class="uultra-icon-question-sign uultra-tooltip2"
-						title="<?php _e('You can create a separator or a usermeta (profile field)','booking-ultra-pro'); ?>"></i>
+						title="<?php esc_html_e('You can create a separator or a usermeta (profile field)','booking-ultra-pro'); ?>"></i>
 				</p> 
 				
 				<?php if ($type != 'separator') { ?>
 
 				<p class="uultra-inputtype">
-					<label for="uultra_<?php echo $pos; ?>_field"><?php _e('Field Input','booking-ultra-pro'); ?>
-					</label> <select name="uultra_<?php echo $pos; ?>_field"
-						id="uultra_<?php echo $pos; ?>_field">
+					<label for="uultra_<?php echo esc_attr($pos); ?>_field"><?php esc_html_e('Field Input','booking-ultra-pro'); ?>
+					</label> <select name="uultra_<?php echo esc_attr($pos); ?>_field"
+						id="uultra_<?php echo esc_attr($pos); ?>_field">
 						<?php
 						
 						 foreach($bookingultrapro->allowed_inputs as $input=>$label) { ?>
-						<option value="<?php echo $input; ?>"
+						<option value="<?php echo esc_attr($input); ?>"
 						<?php selected($input, $field); ?>>
-							<?php echo $label; ?>
+							<?php echo esc_attr($label); ?>
 						</option>
 						<?php } ?>
 					</select> <i class="uultra-icon-question-sign uultra-tooltip2"
-						title="<?php _e('When user edit profile, this field can be an input (text, textarea, image upload, etc.)','booking-ultra-pro'); ?>"></i>
+						title="<?php esc_html_e('When user edit profile, this field can be an input (text, textarea, image upload, etc.)','booking-ultra-pro'); ?>"></i>
 				</p>
 
 				
 				<p>
-					<label for="uultra_<?php echo $pos; ?>_meta_custom"><?php _e('Custom Meta Field','booking-ultra-pro'); ?>
-					</label> <input name="uultra_<?php echo $pos; ?>C"
-						type="text" id="uultra_<?php echo $pos; ?>_meta_custom"
-						value="<?php if (!isset($all_meta_for_user[$meta])) echo $meta; ?>" />
+					<label for="uultra_<?php echo esc_attr($pos); ?>_meta_custom"><?php esc_html_e('Custom Meta Field','booking-ultra-pro'); ?>
+					</label> <input name="uultra_<?php echo esc_attr($pos); ?>C"
+						type="text" id="uultra_<?php echo esc_attr($pos); ?>_meta_custom"
+						value="<?php if (!isset($all_meta_for_user[$meta])) echo esc_attr($meta); ?>" />
 					<i class="uultra-icon-question-sign uultra-tooltip2"
-						title="<?php _e('Enter a custom meta key for this profile field if do not want to use a predefined meta field above. It is recommended to only use alphanumeric characters and underscores, for example my_custom_meta is a proper meta key.','booking-ultra-pro'); ?>"></i>
+						title="<?php esc_html_e('Enter a custom meta key for this profile field if do not want to use a predefined meta field above. It is recommended to only use alphanumeric characters and underscores, for example my_custom_meta is a proper meta key.','booking-ultra-pro'); ?>"></i>
 				</p> <?php } ?>
 
 				
                 
                 
                 <p>
-					<label for="uultra_<?php echo $pos; ?>_name"><?php _e('Label / Name','booking-ultra-pro'); ?>
-					</label> <input name="uultra_<?php echo $pos; ?>_name" type="text"
-						id="uultra_<?php echo $pos; ?>_name" value="<?php echo $name; ?>" />
+					<label for="uultra_<?php echo esc_attr($pos); ?>_name"><?php esc_html_e('Label / Name','booking-ultra-pro'); ?>
+					</label> <input name="uultra_<?php echo esc_attr($pos); ?>_name" type="text"
+						id="uultra_<?php echo esc_attr($pos); ?>_name" value="<?php echo esc_attr($name); ?>" />
 					<i class="uultra-icon-question-sign uultra-tooltip2"
-						title="<?php _e('Enter the label / name of this field as you want it to appear in front-end (Profile edit/view)','booking-ultra-pro'); ?>"></i>
+						title="<?php esc_html_e('Enter the label / name of this field as you want it to appear in front-end (Profile edit/view)','booking-ultra-pro'); ?>"></i>
 				</p>
                 
                 
@@ -1383,21 +1397,21 @@ class BookingUltraAdmin extends BookingUltraCommon
 
 				
 				<p>
-					<label for="uultra_<?php echo $pos; ?>_tooltip"><?php _e('Tooltip Text','booking-ultra-pro'); ?>
-					</label> <input name="uultra_<?php echo $pos; ?>_tooltip" type="text"
-						id="uultra_<?php echo $pos; ?>_tooltip"
-						value="<?php echo $tooltip; ?>" /> <i
+					<label for="uultra_<?php echo esc_attr($pos); ?>_tooltip"><?php esc_html_e('Tooltip Text','booking-ultra-pro'); ?>
+					</label> <input name="uultra_<?php echo esc_attr($pos); ?>_tooltip" type="text"
+						id="uultra_<?php echo esc_attr($pos); ?>_tooltip"
+						value="<?php echo esc_attr($tooltip); ?>" /> <i
 						class="uultra-icon-question-sign uultra-tooltip2"
-						title="<?php _e('A tooltip text can be useful for social buttons on profile header.','booking-ultra-pro'); ?>"></i>
+						title="<?php esc_html_e('A tooltip text can be useful for social buttons on profile header.','booking-ultra-pro'); ?>"></i>
 				</p> 
                 
                <p>
                
-               <label for="uultra_<?php echo $pos; ?>_help_text"><?php _e('Help Text','booking-ultra-pro'); ?>
+               <label for="uultra_<?php echo esc_attr($pos); ?>_help_text"><?php esc_html_e('Help Text','booking-ultra-pro'); ?>
                 </label><br />
-                    <textarea class="uultra-help-text" id="uultra_<?php echo $pos; ?>_help_text" name="uultra_<?php echo $pos; ?>_help_text" title="<?php _e('A help text can be useful for provide information about the field.','booking-ultra-pro'); ?>" ><?php echo $help_text; ?></textarea>
+                    <textarea class="uultra-help-text" id="uultra_<?php echo esc_attr($pos); ?>_help_text" name="uultra_<?php echo esc_attr($pos); ?>_help_text" title="<?php esc_html_e('A help text can be useful for provide information about the field.','booking-ultra-pro'); ?>" ><?php echo esc_attr($help_text); ?></textarea>
                     <i class="uultra-icon-question-sign uultra-tooltip2"
-                                title="<?php _e('Show this help text under the profile field.','booking-ultra-pro'); ?>"></i>
+                                title="<?php esc_html_e('Show this help text under the profile field.','booking-ultra-pro'); ?>"></i>
                               
                </p> 
 				
@@ -1410,34 +1424,34 @@ class BookingUltraAdmin extends BookingUltraCommon
 				    $can_edit = '1';
 				?>
 				<p>
-					<label for="uultra_<?php echo $pos; ?>_can_edit"><?php _e('User can edit','booking-ultra-pro'); ?>
-					</label> <select name="uultra_<?php echo $pos; ?>_can_edit"
-						id="uultra_<?php echo $pos; ?>_can_edit">
+					<label for="uultra_<?php echo esc_attr($pos); ?>_can_edit"><?php esc_html_e('User can edit','booking-ultra-pro'); ?>
+					</label> <select name="uultra_<?php echo esc_attr($pos); ?>_can_edit"
+						id="uultra_<?php echo esc_attr($pos); ?>_can_edit">
 						<option value="1" <?php selected(1, $can_edit); ?>>
-							<?php _e('Yes','booking-ultra-pro'); ?>
+							<?php esc_html_e('Yes','booking-ultra-pro'); ?>
 						</option>
 						<option value="0" <?php selected(0, $can_edit); ?>>
-							<?php _e('No','booking-ultra-pro'); ?>
+							<?php esc_html_e('No','booking-ultra-pro'); ?>
 						</option>
 					</select> <i class="uultra-icon-question-sign uultra-tooltip2"
-						title="<?php _e('Users can edit this profile field or not.','booking-ultra-pro'); ?>"></i>
+						title="<?php esc_html_e('Users can edit this profile field or not.','booking-ultra-pro'); ?>"></i>
 				</p> 
 				
 				<?php if (!isset($array['allow_html'])) { 
 				    $allow_html = 0;
 				} ?>
 				<p>
-					<label for="uultra_<?php echo $pos; ?>_allow_html"><?php _e('Allow HTML','booking-ultra-pro'); ?>
-					</label> <select name="uultra_<?php echo $pos; ?>_allow_html"
-						id="uultra_<?php echo $pos; ?>_allow_html">
+					<label for="uultra_<?php echo esc_attr($pos); ?>_allow_html"><?php esc_html_e('Allow HTML','booking-ultra-pro'); ?>
+					</label> <select name="uultra_<?php echo esc_attr($pos); ?>_allow_html"
+						id="uultra_<?php echo esc_attr($pos); ?>_allow_html">
 						<option value="0" <?php selected(0, $allow_html); ?>>
-							<?php _e('No','booking-ultra-pro'); ?>
+							<?php esc_html_e('No','booking-ultra-pro'); ?>
 						</option>
 						<option value="1" <?php selected(1, $allow_html); ?>>
-							<?php _e('Yes','booking-ultra-pro'); ?>
+							<?php esc_html_e('Yes','booking-ultra-pro'); ?>
 						</option>
 					</select> <i class="uultra-icon-question-sign uultra-tooltip2"
-						title="<?php _e('If yes, users will be able to write HTML code in this field.','booking-ultra-pro'); ?>"></i>
+						title="<?php esc_html_e('If yes, users will be able to write HTML code in this field.','booking-ultra-pro'); ?>"></i>
 				</p> 
 				
 				
@@ -1447,17 +1461,17 @@ class BookingUltraAdmin extends BookingUltraCommon
 				    $required = '0';
 				?>
 				<p>
-					<label for="uultra_<?php echo $pos; ?>_required"><?php _e('This field is Required','booking-ultra-pro'); ?>
-					</label> <select name="uultra_<?php echo $pos; ?>_required"
-						id="uultra_<?php echo $pos; ?>_required">
+					<label for="uultra_<?php echo esc_attr($pos); ?>_required"><?php esc_html_e('This field is Required','booking-ultra-pro'); ?>
+					</label> <select name="uultra_<?php echo esc_attr($pos); ?>_required"
+						id="uultra_<?php echo esc_attr($pos); ?>_required">
 						<option value="0" <?php selected(0, $required); ?>>
-							<?php _e('No','booking-ultra-pro'); ?>
+							<?php esc_html_e('No','booking-ultra-pro'); ?>
 						</option>
 						<option value="1" <?php selected(1, $required); ?>>
-							<?php _e('Yes','booking-ultra-pro'); ?>
+							<?php esc_html_e('Yes','booking-ultra-pro'); ?>
 						</option>
 					</select> <i class="uultra-icon-question-sign uultra-tooltip2"
-						title="<?php _e('Selecting yes will force user to provide a value for this field at registration and edit profile. Registration or profile edits will not be accepted if this field is left empty.','booking-ultra-pro'); ?>"></i>
+						title="<?php esc_html_e('Selecting yes will force user to provide a value for this field at registration and edit profile. Registration or profile edits will not be accepted if this field is left empty.','booking-ultra-pro'); ?>"></i>
 				</p> <?php } ?> <?php
 
 				/* Show Registration field only when below condition fullfill
@@ -1484,17 +1498,17 @@ class BookingUltraAdmin extends BookingUltraCommon
 				        $show_in_widget= 0;
 				    ?>
 				<p>
-					<label for="uultra_<?php echo $pos; ?>_show_in_register"><?php _e('Show on Registration Form','booking-ultra-pro'); ?>
-					</label> <select name="uultra_<?php echo $pos; ?>_show_in_register"
-						id="uultra_<?php echo $pos; ?>_show_in_register">
+					<label for="uultra_<?php echo esc_attr($pos); ?>_show_in_register"><?php esc_html_e('Show on Registration Form','booking-ultra-pro'); ?>
+					</label> <select name="uultra_<?php echo esc_attr($pos); ?>_show_in_register"
+						id="uultra_<?php echo esc_attr($pos); ?>_show_in_register">
 						<option value="0" <?php selected(0, $show_in_register); ?>>
-							<?php _e('No','booking-ultra-pro'); ?>
+							<?php esc_html_e('No','booking-ultra-pro'); ?>
 						</option>
 						<option value="1" <?php selected(1, $show_in_register); ?>>
-							<?php _e('Yes','booking-ultra-pro'); ?>
+							<?php esc_html_e('Yes','booking-ultra-pro'); ?>
 						</option>
 					</select> <i class="uultra-icon-question-sign uultra-tooltip2"
-						title="<?php _e('Show this profile field on the registration form','booking-ultra-pro'); ?>"></i>
+						title="<?php esc_html_e('Show this profile field on the registration form','booking-ultra-pro'); ?>"></i>
 				</p>    
                
                 
@@ -1510,22 +1524,31 @@ class BookingUltraAdmin extends BookingUltraCommon
 				
 				} ?>
 
-				<p class="uultra-choices <?php echo $show_choices; ?>">
-					<label for="uultra_<?php echo $pos; ?>_choices"
-						style="display: block"><?php _e('Available Choices','booking-ultra-pro'); ?> </label>
-					<textarea name="uultra_<?php echo $pos; ?>_choices" type="text" id="uultra_<?php echo $pos; ?>_choices" class="large-text"><?php if (isset($array['choices'])) echo trim($choices); ?></textarea>
+				<p class="uultra-choices <?php echo esc_attr($show_choices); ?>">
+					<label for="uultra_<?php echo esc_attr($pos); ?>_choices"
+						style="display: block"><?php esc_html_e('Available Choices','booking-ultra-pro'); ?> </label>
+					<textarea name="uultra_<?php echo esc_attr($pos); ?>_choices" type="text" id="uultra_<?php echo esc_attr($pos); ?>_choices" class="large-text"><?php if (isset($array['choices'])) echo esc_attr(trim($choices)); ?></textarea>
                     
                     <?php
-                    
-					if($bookingultrapro->uultra_if_windows_server())
-					{
-						echo ' <p>'. sprintf( __('%s PLEASE NOTE: %s Enter values separated by commas, example: 1,2,3. The choices will be available for front end user to choose from.','booking-ultra-pro'),'<strong>','</strong>' ).' </p>';					
-					}else{
-						
-						echo ' <p>'. sprintf( __('%s PLEASE NOTE :%s Enter one choice per line please. The choices will be available for front end user to choose from.','booking-ultra-pro'), '<strong>','</strong>' ) .' </p>';
-					
-					
-					}
+                    if ( $bookingultrapro->uultra_if_windows_server() ) {
+    echo '<p>' . sprintf(
+		    /* translators: 1: Opening strong tag, 2: Closing strong tag, 3: Example values */
+
+        esc_html__( '%1$s PLEASE NOTE: %2$s Enter values separated by commas, example: %3$s. The choices will be available for front end user to choose from.', 'booking-ultra-pro' ),
+        '<strong>',
+        '</strong>',
+        '1,2,3'
+    ) . '</p>';
+} else {
+    echo '<p>' . sprintf(
+		    /* translators: 1: Opening strong tag, 2: Closing strong tag */
+
+       esc_html__( '%1$s PLEASE NOTE: %2$s Enter one choice per line please. The choices will be available for front end user to choose from.', 'booking-ultra-pro' ),
+        '<strong>',
+        '</strong>'
+    ) . '</p>';
+}
+
 					
 					?>
                     <p>
@@ -1533,50 +1556,50 @@ class BookingUltraAdmin extends BookingUltraCommon
                     
                     </p>
 					<i class="uultra-icon-question-sign uultra-tooltip2"
-						title="<?php _e('Enter one choice per line please. The choices will be available for front end user to choose from.','booking-ultra-pro'); ?>"></i>
+						title="<?php esc_html_e('Enter one choice per line please. The choices will be available for front end user to choose from.','booking-ultra-pro'); ?>"></i>
 				</p> <?php //if (!isset($array['predefined_loop'])) $predefined_loop = 0;
 				
 				if (!isset($predefined_options)) $predefined_options = 0;
 				
 				 ?>
 
-				<p class="uultra_choices <?php echo $show_choices; ?>">
-					<label for="uultra_<?php echo $pos; ?>_predefined_options" style="display: block"><?php _e('Enable Predefined Choices','booking-ultra-pro'); ?>
+				<p class="uultra_choices <?php echo esc_attr($show_choices); ?>">
+					<label for="uultra_<?php echo esc_attr($pos); ?>_predefined_options" style="display: block"><?php esc_html_e('Enable Predefined Choices','booking-ultra-pro'); ?>
 					</label> 
-                    <select name="uultra_<?php echo $pos; ?>_predefined_options"id="uultra_<?php echo $pos; ?>_predefined_options">
+                    <select name="uultra_<?php echo esc_attr($pos); ?>_predefined_options"id="uultra_<?php echo esc_attr($pos); ?>_predefined_options">
 						<option value="0" <?php selected(0, $predefined_options); ?>>
-							<?php _e('None','booking-ultra-pro'); ?>
+							<?php esc_html_e('None','booking-ultra-pro'); ?>
 						</option>
 						<option value="countries" <?php selected('countries', $predefined_options); ?>>
-							<?php _e('List of Countries','booking-ultra-pro'); ?>
+							<?php esc_html_e('List of Countries','booking-ultra-pro'); ?>
 						</option>
                         
                         <option value="age" <?php selected('age', $predefined_options); ?>>
-							<?php _e('Age','booking-ultra-pro'); ?>
+							<?php esc_html_e('Age','booking-ultra-pro'); ?>
 						</option>
 					</select> <i class="uultra-icon-question-sign uultra-tooltip2"
-						title="<?php _e('You can enable a predefined filter for choices. e.g. List of countries It enables country selection in profiles and saves you time to do it on your own.','booking-ultra-pro'); ?>"></i>
+						title="<?php esc_html_e('You can enable a predefined filter for choices. e.g. List of countries It enables country selection in profiles and saves you time to do it on your own.','booking-ultra-pro'); ?>"></i>
 				</p>
 
 				<p>
 
-					<span style="display: block; font-weight: bold; margin: 0 0 10px 0"><?php _e('Field Icon:','booking-ultra-pro'); ?>&nbsp;&nbsp;
+					<span style="display: block; font-weight: bold; margin: 0 0 10px 0"><?php esc_html_e('Field Icon:','booking-ultra-pro'); ?>&nbsp;&nbsp;
 						<?php if ($icon) { ?>
                         
-                        <i class="fa fa-<?php echo $icon; ?>"></i>
+                        <i class="fa fa-<?php echo esc_attr($icon); ?>"></i>
                         
 						<?php } else { 
 						
-						_e('None','booking-ultra-pro'); 
+						esc_html_e('None','booking-ultra-pro'); 
 						
 						} ?>
                         
                         &nbsp;&nbsp; <a href="#changeicon"
-						class="button button-secondary uultra-inline-icon-uultra-edit"><?php _e('Change Icon','booking-ultra-pro'); ?>
+						class="button button-secondary uultra-inline-icon-uultra-edit"><?php esc_html_e('Change Icon','booking-ultra-pro'); ?>
 					</a> </span> <label class="uultra-icons">
                     
-                    <input type="radio"	name="uultra_<?php echo $pos; ?>_icon" value=""
-						<?php checked('', $fonticon); ?> /> <?php _e('None','booking-ultra-pro'); ?> </label>
+                    <input type="radio"	name="uultra_<?php echo esc_attr($pos); ?>_icon" value=""
+						<?php checked('', $fonticon); ?> /> <?php esc_html_e('None','booking-ultra-pro'); ?> </label>
                         
                         
                         
@@ -1589,11 +1612,11 @@ class BookingUltraAdmin extends BookingUltraCommon
 					?>
 					  
                       
-                      <label class="uultra-icons"><input type="radio"	name="uultra_<?php echo $pos; ?>_icon" value="<?php echo $fonticon; ?>"
+                      <label class="uultra-icons"><input type="radio"	name="uultra_<?php echo esc_attr($pos); ?>_icon" value="<?php echo esc_attr($fonticon); ?>"
 						<?php checked($fonticon, $icon); ?> />
 
-                        <i class="fa fa-<?php echo $fonticon; ?> uultra-tooltip3"
-						title="<?php echo $fonticon; ?>"></i> </label>
+                        <i class="fa fa-<?php echo esc_attr($fonticon); ?> uultra-tooltip3"
+						title="<?php echo esc_attr($fonticon); ?>"></i> </label>
                         
                         
 					<?php } //for each ?>
@@ -1606,14 +1629,14 @@ class BookingUltraAdmin extends BookingUltraCommon
 				<?php } ?>
 
 
-  <div class="bup-ultra-success bup-notification" id="bup-sucess-fields-<?php echo $pos; ?>"><?php _e('Success ','booking-ultra-pro'); ?></div>
+  <div class="bup-ultra-success bup-notification" id="bup-sucess-fields-<?php echo esc_attr($pos); ?>"><?php esc_html_e('Success ','booking-ultra-pro'); ?></div>
 				<p>
                 
                
                  
-				<input type="button" name="submit"	value="<?php _e('Update','booking-ultra-pro'); ?>"						class="button button-primary bup-btn-submit-field"  data-edition="<?php echo $pos; ?>" /> 
-                   <input type="button" value="<?php _e('Cancel','booking-ultra-pro'); ?>"
-						class="button button-secondary bup-btn-close-edition-field" data-edition="<?php echo $pos; ?>" />
+				<input type="button" name="submit"	value="<?php esc_html_e('Update','booking-ultra-pro'); ?>"						class="button button-primary bup-btn-submit-field"  data-edition="<?php echo esc_attr($pos); ?>" /> 
+                   <input type="button" value="<?php esc_html_e('Cancel','booking-ultra-pro'); ?>"
+						class="button button-secondary bup-btn-close-edition-field" data-edition="<?php echo esc_attr($pos); ?>" />
 				</p>
                 
       <?php
@@ -1630,7 +1653,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 			80 => array( 
 			  'position' => '50',
 				'type' => 'separator', 
-				'name' => __('Appointment Info','booking-ultra-pro'),
+				'name' =>esc_html__('Appointment Info','booking-ultra-pro'),
 				'private' => 0,
 				'show_in_register' => 1,
 				'deleted' => 0,
@@ -1643,7 +1666,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 				'field' => 'textarea',
 				'type' => 'usermeta',
 				'meta' => 'special_notes',
-				'name' => __('Comments','booking-ultra-pro'),
+				'name' =>esc_html__('Comments','booking-ultra-pro'),
 				'can_hide' => 0,
 				'can_edit' => 1,
 				'show_in_register' => 1,
@@ -1677,6 +1700,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 		global $bookingultrapro;
 		
 		$custom_form = esc_attr($_POST["bup_custom_form"]);		
+
 		
 		if($custom_form!="") //use a custom form
 		{
@@ -1730,28 +1754,28 @@ class BookingUltraAdmin extends BookingUltraCommon
 			}
 		    ?>
             
-          <li class="bup-profile-fields-row <?php echo $class_title?>" id="<?php echo $pos; ?>">
+          <li class="bup-profile-fields-row <?php echo esc_attr($class_title)?>" id="<?php echo esc_attr($pos); ?>">
             
             
-            <div class="heading_title  <?php echo $class?>">
+            <div class="heading_title  <?php echo esc_attr($class)?>">
             
             <h3>
             <?php
 			
 			if (isset($array['name']) && $array['name'])
 			{
-			    echo  $array['name'];
+			    echo  esc_html($array['name']);
 			}
 			?>
             
             <?php
 			if ($type == 'separator') {
 				
-			    echo __(' - Separator','booking-ultra-pro');
+			    echo esc_html__(' - Separator','booking-ultra-pro');
 				
 			} else {
 				
-			    echo __(' - Profile Field','booking-ultra-pro');
+			    echo esc_html__(' - Profile Field','booking-ultra-pro');
 				
 			}
 			?>
@@ -1762,7 +1786,7 @@ class BookingUltraAdmin extends BookingUltraCommon
               <div class="options-bar">
              
                  <p>                
-                    <input type="submit" name="submit" value="<?php _e('Edit','booking-ultra-pro'); ?>"						class="button bup-btn-edit-field button-primary" data-edition="<?php echo $pos; ?>" /> <input type="button" value="<?php _e('Delete','booking-ultra-pro'); ?>"	data-field="<?php echo $pos; ?>" class="button button-secondary bup-delete-profile-field-btn" />
+                    <input type="submit" name="submit" value="<?php esc_html_e('Edit','booking-ultra-pro'); ?>"						class="button bup-btn-edit-field button-primary" data-edition="<?php echo esc_attr($pos); ?>" /> <input type="button" value="<?php esc_html_e('Delete','booking-ultra-pro'); ?>"	data-field="<?php echo esc_attr($pos); ?>" class="button button-secondary bup-delete-profile-field-btn" />
                     </p>
             
              </div>
@@ -1773,13 +1797,13 @@ class BookingUltraAdmin extends BookingUltraCommon
             </div>
             
              
-             <div class="bup-ultra-success bup-notification" id="bup-sucess-delete-fields-<?php echo $pos; ?>"><?php _e('Success! This field has been deleted ','booking-ultra-pro'); ?></div>
+             <div class="bup-ultra-success bup-notification" id="bup-sucess-delete-fields-<?php echo esc_attr($pos); ?>"><?php esc_html_e('Success! This field has been deleted ','booking-ultra-pro'); ?></div>
             
            
         
           <!-- edit field -->
           
-          <div class="user-ultra-sect-second uultra-fields-edition user-ultra-rounded"  id="bup-edit-fields-bock-<?php echo $pos; ?>">
+          <div class="user-ultra-sect-second uultra-fields-edition user-ultra-rounded"  id="bup-edit-fields-bock-<?php echo esc_attr($pos); ?>">
         
           </div>
           
@@ -1885,7 +1909,7 @@ class BookingUltraAdmin extends BookingUltraCommon
          
       $this->options = get_option('bup_options');
 
-        echo '<div class="updated"><p><strong>'.__('Settings saved.','booking-ultra-pro').'</strong></p></div>';
+        echo '<div class="updated"><p><strong>'.esc_html__('Settings saved.','booking-ultra-pro').'</strong></p></div>';
     }
 	
 	public function get_special_checks($tab) 
@@ -1972,50 +1996,52 @@ class BookingUltraAdmin extends BookingUltraCommon
 				if ( is_wp_error( $activate_response ) ) {
 					$message = $activate_response->get_error_message();
 				} else {
-					$message = __( 'An error occurred, please try again.', 'booking-ultra-pro' );
+					$message =esc_html__( 'An error occurred, please try again.', 'booking-ultra-pro' );
 				}
-				$html = '<div class="bup-ultra-error">' . $message . '</div>';
+				$html = '<div class="bup-ultra-error">' . esc_attr($message) . '</div>';
 			} else {
 				$license_data = json_decode( wp_remote_retrieve_body( $activate_response ) );
 				if ( false === $license_data->success ) {
-					$message = __( 'An error occurred, please try again.', 'booking-ultra-pro' );
+					$message =esc_html__( 'An error occurred, please try again.', 'booking-ultra-pro' );
 					switch ( $license_data->error ) {
 						case 'expired' :
 							$message = sprintf(
+								    /* translators: %s: license expiry date */
+
 								__( 'Your license key expired on %s.', 'booking-ultra-pro' ), date_i18n( get_option( 'date_format' ), strtotime( $license_data->expires, current_time( 'timestamp' ) ) )
 							);
 							break;
 
 						case 'disabled' :
 						case 'revoked' :
-							$message = __( 'Your license key has been disabled.', 'booking-ultra-pro' );
+							$message =esc_html__( 'Your license key has been disabled.', 'booking-ultra-pro' );
 							break;
 
 						case 'missing' :
-							$message = __( 'Invalid license.', 'booking-ultra-pro' );
+							$message =esc_html__( 'Invalid license.', 'booking-ultra-pro' );
 							break;
 
 						case 'invalid' :
 						case 'site_inactive' :
-							$message = __( 'Your license is not active for this URL.', 'booking-ultra-pro' );
+							$message =esc_html__( 'Your license is not active for this URL.', 'booking-ultra-pro' );
 							break;
 
 						case 'item_name_mismatch' :
-							$message = __( 'This appears to be an invalid license key for Booking Ultra Pro Complement.', 'booking-ultra-pro' );
+							$message =esc_html__( 'This appears to be an invalid license key for Booking Ultra Pro Complement.', 'booking-ultra-pro' );
 							break;
 
 						case 'no_activations_left':
-							$message = __( 'Your license key has reached its activation limit.', 'booking-ultra-pro' );
+							$message =esc_html__( 'Your license key has reached its activation limit.', 'booking-ultra-pro' );
 							break;
 
 						default :
 							break;
 					}
-					$html = '<div class="bup-ultra-error">' . $message . '</div>';
+					$html = '<div class="bup-ultra-error">' . esc_attr($message) . '</div>';
 				} else {
 					$final_key	 = $p;
 					$expiration	 = $license_data->expires;
-					$html		 = '<div class="bup-ultra-success">' . __( "Congratulations!. Your copy has been validated", 'booking-ultra-pro' ) . '</div>';
+					$html		 = '<div class="bup-ultra-success">' .esc_html__( "Congratulations!. Your copy has been validated", 'booking-ultra-pro' ) . '</div>';
 				}
 			}
 
@@ -2060,8 +2086,8 @@ class BookingUltraAdmin extends BookingUltraCommon
 			update_option( 'bup_c_key', $final_key );
 			update_option( 'bup_c_expiration', $expiration );
 		}
-		echo "Domain: " . $domain;
-		echo $html;
+		echo "Domain: " . esc_url($domain);
+		echo escape_with_custom_html($html);
 		die();
 	}
 
@@ -2088,9 +2114,9 @@ class BookingUltraAdmin extends BookingUltraCommon
 					if ( is_wp_error( $deactivate_response ) ) {
 						$message = $deactivate_response->get_error_message();
 					} else {
-						$message = __( 'An error occurred, please try again.', 'booking-ultra-pro' );
+						$message =esc_html__( 'An error occurred, please try again.', 'booking-ultra-pro' );
 					}
-					$html = '<div class="bup-ultra-error">' . $message . '</div>';
+					$html = '<div class="bup-ultra-error">' . esc_attr($message) . '</div>';
 				}
 				else {
 					$license_data = json_decode( wp_remote_retrieve_body( $deactivate_response ) );
@@ -2098,16 +2124,16 @@ class BookingUltraAdmin extends BookingUltraCommon
 					if ( false === $license_data->success ) {
 						delete_option( 'bup_c_key' );
 						delete_option( 'bup_c_expiration');
-						$message = __( 'Your copy has been deactivated', 'booking-ultra-pro' );
-						$html = '<div class="bup-ultra-success">' . $message . '</div>';
+						$message =esc_html__( 'Your copy has been deactivated', 'booking-ultra-pro' );
+						$html = '<div class="bup-ultra-success">' . esc_attr($message) . '</div>';
 					}
 					else {
 						delete_option( 'bup_c_key' );
 						delete_option( 'bup_c_expiration');
-						$html		 = '<div class="bup-ultra-success">' . __( "Your copy has been deactivated", 'booking-ultra-pro' ) . '</div>';
+						$html		 = '<div class="bup-ultra-success">' .esc_html__( "Your copy has been deactivated", 'booking-ultra-pro' ) . '</div>';
 					}
 			}
-		echo $html;
+		echo escape_with_custom_html($html);
 		wp_die();
 		}
 	}
@@ -2147,6 +2173,8 @@ class BookingUltraAdmin extends BookingUltraCommon
 	function reset_email_template() 	
 	{
 		check_ajax_referer('ajax-new_appointment' );
+		if ( !current_user_can( 'manage_options' ) ) 
+		die();
 		$template = esc_attr($_POST['email_template']);
 		$new_template = $this->get_email_template($template);
 		$this->bup_set_option($template, $new_template);
@@ -2163,18 +2191,18 @@ class BookingUltraAdmin extends BookingUltraCommon
 		{
 		
 			$message = '<div id="message" class="updated buppro-message wc-connect">
-	<a class="buppro-message-close notice-dismiss" href="#" message-id="13"> '.__('Dismiss','booking-ultra-pro').'</a>
+	<a class="buppro-message-close notice-dismiss" href="#" message-id="13"> '.esc_html__('Dismiss','booking-ultra-pro').'</a>
 
 	<p><strong>Booking Ultra Pro Updates:</strong> – We highly recommend you creating a serial number for your domain which will allow you to update your plugin automatically.</p>
 	
 	<p class="submit">
 		
-		<a href="?page=bookingultra-licence" class="button-secondary" > '.__('Validate your Copy','booking-ultra-pro').'</a>
+		<a href="?page=bookingultra-licence" class="button-secondary" > '.esc_html__('Validate your Copy','booking-ultra-pro').'</a>
 	</p>
 </div>';
 			
 			
-		echo $message;	
+		echo esc_attr($message);	
 		
 		}
 		
@@ -2196,7 +2224,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 		
 		if (isset($_POST['update_settings']) && isset($_POST['reset_email_template']) && $_POST['reset_email_template']=='yes' && $_POST['email_template']!='') {
            
-			echo '<div class="updated"><p><strong>'.__('Email Template has been restored.','booking-ultra-pro').'</strong></p></div>';
+			echo '<div class="updated"><p><strong>'.esc_html__('Email Template has been restored.','booking-ultra-pro').'</strong></p></div>';
         }
 		
 		
@@ -2204,7 +2232,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 		{
            $bookingultrapro->create_rewrite_rules();
           // flush_rewrite_rules();
-			echo '<div class="updated"><p><strong>'.__('Rewrite Rules were Saved.','booking-ultra-pro').'</strong></p></div>';
+			echo '<div class="updated"><p><strong>'.esc_html__('Rewrite Rules were Saved.','booking-ultra-pro').'</strong></p></div>';
         }
 		
 
@@ -2214,9 +2242,9 @@ class BookingUltraAdmin extends BookingUltraCommon
 			
 	?>
 	
-		<div class="wrap <?php echo $this->slug; ?>-admin"> 
+		<div class="wrap <?php echo esc_attr($this->slug); ?>-admin"> 
 
-			<div class="<?php echo $this->slug; ?>-admin-contain">          
+			<div class="<?php echo esc_attr($this->slug); ?>-admin-contain">          
 				<?php $this->include_tab_content(); ?>
 				
 				<div class="clear"></div>

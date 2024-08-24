@@ -1,7 +1,7 @@
 <?php 
 global $bookingultrapro,   $bupcomplement;
 ?>
-<h1><?php _e('Payment Gateways Settings','booking-ultra-pro'); ?></h1>
+<h1><?php esc_html_e('Payment Gateways Settings','booking-ultra-pro'); ?></h1>
 <form method="post" action="">
 <input type="hidden" name="update_settings" />
 <?php wp_nonce_field( 'bup_setting_page' ); ?>
@@ -10,7 +10,7 @@ global $bookingultrapro,   $bupcomplement;
 <?php if(isset($bupcomplement))
 {?>
 <div class="bup-sect ">
-  <h3><?php _e('Stripe Settings','booking-ultra-pro'); ?></h3>
+  <h3><?php esc_html_e('Stripe Settings','booking-ultra-pro'); ?></h3>
   
   <p><?php _e("Stripe is a payment gateway for mechants. If you don't have a Stripe account, you can <a href='https://stripe.com/'> sign up for one account here</a> ",'booking-ultra-pro'); ?></p>
   
@@ -128,11 +128,11 @@ $this->create_plugin_setting(
 <?php if(isset($bupcomplement))
 {?>
 <div class="bup-sect " style="display:none">
-  <h3><?php _e('Authorize.NET AIM Settings','booking-ultra-pro'); ?></h3>
+  <h3><?php esc_html_e('Authorize.NET AIM Settings','booking-ultra-pro'); ?></h3>
   
-  <p><?php _e(" ",'booking-ultra-pro'); ?></p>
+  <p><?php //_e(" ",'booking-ultra-pro'); ?></p>
   
-  <p><?php _e(' ','booking-ultra-pro'); ?></p>
+  <p><?php //_e(' ','booking-ultra-pro'); ?></p>
   
   
   <table class="form-table">
@@ -228,7 +228,7 @@ $this->create_plugin_setting(
 <?php }?>
 
 <div class="bup-sect ">
-  <h3><?php _e('Test Payment','booking-ultra-pro'); ?></h3>
+  <h3><?php esc_html_e('Test Payment','booking-ultra-pro'); ?></h3>
   
   
   
@@ -252,10 +252,25 @@ $this->create_plugin_setting(
 </div>
 
 <div class="bup-sect ">
-  <h3><?php _e('PayPal','booking-ultra-pro'); ?></h3>
+  <h3><?php esc_html_e('PayPal','booking-ultra-pro'); ?></h3>
   
-  <p><?php _e('Here you can configure PayPal if you wish to accept paid registrations','booking-ultra-pro'); ?></p>
-    <p><?php echo sprintf( __("Please note: You have to set a right currency %s check supported currencies here %s ",'booking-ultra-pro'),"<a href='https://developer.paypal.com/docs/classic/api/currency_codes/' target='_blank'>",'</a>' ) ; ?></p>
+  <p><?php esc_html_e('Here you can configure PayPal if you wish to accept paid registrations','booking-ultra-pro'); ?></p>
+ <?php
+// Define the translatable string with placeholders
+$translatable_string = esc_html__("Please note: You have to set the correct currency %s check supported currencies here %s", 'booking-ultra-pro');
+
+// Define dynamic content separately
+$link_start = "<a href='https://developer.paypal.com/docs/classic/api/currency_codes/' target='_blank'>";
+$link_end = "</a>";
+
+// Format the translatable string with dynamic content
+$formatted_text = sprintf($translatable_string, $link_start, $link_end);
+
+// Output the formatted text
+echo '<p>' . wp_kses_post($formatted_text) . '</p>';
+?>
+
+
   
   
   <table class="form-table">
@@ -375,9 +390,9 @@ $this->create_plugin_setting(
 
 
 <div class="bup-sect ">
-  <h3><?php _e('Bank Deposit/Cash Other','booking-ultra-pro'); ?></h3>
+  <h3><?php esc_html_e('Bank Deposit/Cash Other','booking-ultra-pro'); ?></h3>
   
-  <p><?php _e('Here you can configure the information that will be sent to the client. This could be your bank account details.','booking-ultra-pro'); ?></p>
+  <p><?php esc_html_e('Here you can configure the information that will be sent to the client. This could be your bank account details.','booking-ultra-pro'); ?></p>
   
   
   <table class="form-table">
@@ -455,7 +470,7 @@ $this->create_plugin_setting(
 
 
 <p class="submit">
-	<input type="submit" name="submit" id="submit" class="button button-primary" value="<?php _e('Save Changes','booking-ultra-pro'); ?>"  />
+	<input type="submit" name="submit" id="submit" class="button button-primary" value="<?php esc_html_e('Save Changes','booking-ultra-pro'); ?>"  />
 	
 </p>
 
