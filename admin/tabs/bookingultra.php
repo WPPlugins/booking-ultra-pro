@@ -284,8 +284,8 @@ $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointment
             
                 <div class="bup-calendar-filters">
                 
-                       <?php echo esc_attr($bup_filter->get_all_calendar_filter());?>          
-                       <?php echo esc_attr($bookingultrapro->userpanel->get_staff_list_calendar_filter());?> 
+                       <?php echo $bup_filter->get_all_calendar_filter();?>          
+                       <?php echo $bookingultrapro->userpanel->get_staff_list_calendar_filter();?> 
                        <button name="bup-btn-calendar-filter" id="bup-btn-calendar-filter" class="bup-button-submit-changes"><?php esc_html_e('Filter','booking-ultra-pro')?>   </button>
                 </div>  
             

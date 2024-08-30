@@ -168,7 +168,7 @@ $show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
                    
                        <label><?php echo esc_attr($bookingultrapro->get_template_label("select_service_label",$template_id));?></label>
                    
-                      <?php echo esc_attr($bookingultrapro->service->get_categories_drop_down_public($service_id, $staff_id, $category_ids, $template_id));
+                      <?php echo $bookingultrapro->service->get_categories_drop_down_public($service_id, $staff_id, $category_ids, $template_id);
                      ?>                   
                    
                    </div>    
