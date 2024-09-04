@@ -33,7 +33,7 @@ $show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
                 <div class="bup-cart-step-line-inactive"></div>
         
         		<div class="bup-cart-step-active bup-move-steps" id="bup-step-rounded-1">1</div>
-                <div class="bup-cart-step-text-active"><?php echo esc_attr($bookingultrapro->get_template_label("step1_label",$template_id));?></div>
+                <div class="bup-cart-step-text-active"><?php echo $bookingultrapro->get_template_label("step1_label",$template_id);?></div>
         
         </div>
         
@@ -43,7 +43,7 @@ $show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
             	<div class="bup-cart-step-line-inactive"></div>
         
         		<div class="bup-cart-step-inactive bup-move-steps" id="bup-step-rounded-2">2</div>
-                  <div class="bup-cart-step-text-inactive"><?php echo esc_attr($bookingultrapro->get_template_label("step2_label",$template_id));?></div>
+                  <div class="bup-cart-step-text-inactive"><?php echo $bookingultrapro->get_template_label("step2_label",$template_id);?></div>
         
         </div>
         
@@ -52,7 +52,7 @@ $show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
         	    <div class="bup-cart-step-line-inactive"></div>
         
         		<div class="bup-cart-step-inactive bup-move-steps" id="bup-step-rounded-33">3</div>
-                  <div class="bup-cart-step-text-inactive"><?php echo esc_attr($bookingultrapro->get_template_label("step3cart_label",$template_id));?></div>
+                  <div class="bup-cart-step-text-inactive"><?php echo $bookingultrapro->get_template_label("step3cart_label",$template_id);?></div>
         
         </div>
         
@@ -61,7 +61,7 @@ $show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
         	    <div class="bup-cart-step-line-inactive"></div>
         
         		<div class="bup-cart-step-inactive bup-move-steps" id="bup-step-rounded-3">4</div>
-                  <div class="bup-cart-step-text-inactive"><?php echo esc_attr($bookingultrapro->get_template_label("step3_label",$template_id));?></div>
+                  <div class="bup-cart-step-text-inactive"><?php echo $bookingultrapro->get_template_label("step3_label",$template_id);?></div>
         
         </div>
         
@@ -71,7 +71,7 @@ $show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
         		 <div class="bup-cart-step-line-inactive"></div>
         
         		<div class="bup-cart-step-inactive bup-move-steps" id="bup-step-rounded-4">5</div>
-                <div class="bup-cart-step-text-inactive"><?php echo esc_attr($bookingultrapro->get_template_label("step4_label",$template_id));?></div>  
+                <div class="bup-cart-step-text-inactive"><?php echo $bookingultrapro->get_template_label("step4_label",$template_id);?></div>  
         
         
         </div>
@@ -90,8 +90,8 @@ $show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
                 <div class="bup-cart-step-line-inactive"></div>
         
         		<div class="bup-cart-step-active bup-move-steps" id="bup-step-rounded-1">1</div>
-                <div class="bup-cart-step-text-active"><?php echo esc_attr($bookingultrapro->get_template_label("step1_label",$template_id)
-                );?></div>
+                <div class="bup-cart-step-text-active"><?php echo $bookingultrapro->get_template_label("step1_label",$template_id);
+                ?></div>
         
         </div>
         
@@ -101,7 +101,7 @@ $show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
             	<div class="bup-cart-step-line-inactive"></div>
         
         		<div class="bup-cart-step-inactive bup-move-steps" id="bup-step-rounded-2">2</div>
-                  <div class="bup-cart-step-text-inactive"><?php echo esc_attr($bookingultrapro->get_template_label("step2_label",$template_id));?></div>
+                  <div class="bup-cart-step-text-inactive"><?php echo $bookingultrapro->get_template_label("step2_label",$template_id);?></div>
         
         </div>
         
@@ -110,7 +110,7 @@ $show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
         	    <div class="bup-cart-step-line-inactive"></div>
         
         		<div class="bup-cart-step-inactive bup-move-steps" id="bup-step-rounded-3">3</div>
-                  <div class="bup-cart-step-text-inactive"><?php echo esc_attr($bookingultrapro->get_template_label("step3_label",$template_id));?></div>
+                  <div class="bup-cart-step-text-inactive"><?php echo $bookingultrapro->get_template_label("step3_label",$template_id);?></div>
         
         </div>
         
@@ -120,7 +120,7 @@ $show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
         		 <div class="bup-cart-step-line-inactive"></div>
         
         		<div class="bup-cart-step-inactive bup-move-steps" id="bup-step-rounded-4">4</div>
-                <div class="bup-cart-step-text-inactive"><?php echo esc_attr($bookingultrapro->get_template_label("step4_label",$template_id));?></div>  
+                <div class="bup-cart-step-text-inactive"><?php echo $bookingultrapro->get_template_label("step4_label",$template_id);?></div>  
         
         
         </div>
@@ -148,7 +148,7 @@ $show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
          		   <div class="bup-book-info-block1 <?php echo esc_attr($four_colums_class)?>" >
                    
                    
-                       <label><?php echo esc_attr($bookingultrapro->get_template_label("select_location_label",$template_id));?></label>
+                       <label><?php echo $bookingultrapro->get_template_label("select_location_label",$template_id);?></label>
                    
                       <?php echo esc_attr($bupcomplement->get_all_locations_front_booking());
                      ?>                   
@@ -166,7 +166,7 @@ $show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
                    <div class="bup-book-info-block1 <?php echo esc_attr($four_colums_class)?>" >
                    
                    
-                       <label><?php echo esc_attr($bookingultrapro->get_template_label("select_service_label",$template_id));?></label>
+                       <label><?php echo $bookingultrapro->get_template_label("select_service_label",$template_id);?></label>
                    
                       <?php echo $bookingultrapro->service->get_categories_drop_down_public($service_id, $staff_id, $category_ids, $template_id);
                      ?>                   
@@ -181,8 +181,8 @@ $show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
            
            <div class="bup-book-info-block1 <?php echo esc_attr($four_colums_class)?>" >
             
-             <label><?php echo esc_attr($bookingultrapro->get_template_label("select_date_label",$template_id));?></label>
-              <input type="text" class="bupro-datepicker" id="bup-start-date"  value="<?php echo escape_with_custom_html(date( $bookingultrapro->get_date_picker_date()), current_time( 'timestamp', 0 ) )?>"/>       
+             <label><?php echo $bookingultrapro->get_template_label("select_date_label",$template_id);?></label>
+              <input type="text" class="bupro-datepicker" id="bup-start-date"  value="<?php echo date( $bookingultrapro->get_date_picker_date(), current_time( 'timestamp', 0 )) ?>"/>       
               
                        
            </div>
@@ -191,8 +191,8 @@ $show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
                
                <div class="bup-book-info-block1" >
                 
-                 <label><?php echo esc_attr($bookingultrapro->get_template_label("select_date_to_label",$template_id));?></label>
-                  <input type="text" class="bupro-datepicker" id="bup-end-date"  value="<?php echo escape_with_custom_html(date( $bookingultrapro->get_date_picker_date(), current_time( 'timestamp', 0 ) ))?>"/>       
+                 <label><?php echo $bookingultrapro->get_template_label("select_date_to_label",$template_id);?></label>
+                  <input type="text" class="bupro-datepicker" id="bup-end-date"  value="<?php echo date( $bookingultrapro->get_date_picker_date(), current_time( 'timestamp', 0 ) )?>"/>       
                   
                            
                </div>
@@ -202,7 +202,7 @@ $show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
             <?php if($hide_staff!=1 && $staff_id == '' ){?>
                 <div class="bup-book-info-block1 <?php echo esc_attr($four_colums_class)?>" id="bup-staff-booking-list" >
                 
-                 <label><?php echo esc_attr($bookingultrapro->get_template_label("select_provider_label",$template_id));?> <a id="bup-provider-tooltip" title="Please Select Service First"><i class="fa fa-question-circle" aria-hidden="true"></i></a> </label> 
+                 <label><?php echo $bookingultrapro->get_template_label("select_provider_label",$template_id);?> <a id="bup-provider-tooltip" title="Please Select Service First"><i class="fa fa-question-circle" aria-hidden="true"></i></a> </label> 
                                  
                   <select name="bup-staff" id="bup-staff">                  
                   	<option value="" ><?php esc_html_e('Please select provider','booking-ultra-pro')?></option>
@@ -231,7 +231,7 @@ $show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
           
            <?php }?>
          
-            <span class="bupbtnfind"><button id="bup-btn-next-step1" class="bup-button-submit"><?php echo esc_attr($bookingultrapro->get_template_label("btn_check_availability_button_text",$template_id));?></button></span>
+            <span class="bupbtnfind"><button id="bup-btn-next-step1" class="bup-button-submit"><?php echo $bookingultrapro->get_template_label("btn_check_availability_button_text",$template_id);?></button></span>
          
          </div>       
         
@@ -239,7 +239,7 @@ $show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
         
          <div class="bup-book-info-text" id="bup-steps-cont-res" >  
          
-          <p ><?php echo esc_attr($bookingultrapro->get_template_label("step1_texts",$template_id));?></p>       
+          <p ><?php echo $bookingultrapro->get_template_label("step1_texts",$template_id);?></p>       
            
          </div>
     
@@ -256,10 +256,10 @@ $show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
 <input type="hidden"  id="bup-category" name="bup-category" value="<?php echo (int)$service_id?>" />
  <?php }?>
  
-<input type="hidden"  id="bup-custom-form-id" name="bup-custom-form-id" value="<?php echo (int)$form_id?>" />
+<input type="hidden"  id="bup-custom-form-id" name="bup-custom-form-id" value="<?php echo $form_id?>" />
 
 <?php if($show_location!=1 && isset($bupcomplement)){?>
-<input type="hidden"  id="bup-filter-id" name="bup-filter-id" value="<?php echo (int)$location_id?>" />
+<input type="hidden"  id="bup-filter-id" name="bup-filter-id" value="<?php echo $location_id?>" />
 <?php }?>
 
 <input type="hidden"  id="redirect_url" name="redirect_url" value="<?php echo esc_attr(sanitize_url($redirect_url))?>" />

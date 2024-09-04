@@ -61,10 +61,11 @@ jQuery(document).ready(function($) {
 	jQuery(document).on("click", ".bup-appointment-edit-module", function(e) {
 			
 			e.preventDefault();	
-			jQuery("#bup-spinner").show();				
+			jQuery("#bup-spinner").show();			
 			
 			var appointment_id = jQuery(this).attr("appointment-id");		
-			bup_edit_appointment_inline(appointment_id,null,'no');		
+			bup_edit_appointment_inline(appointment_id,null,'no');	
+				
 			
     		e.preventDefault();
 			 

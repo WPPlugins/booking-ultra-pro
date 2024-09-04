@@ -320,7 +320,7 @@ $total_filtered_appo=$bookingultrapro->appointment->get_total_of_filtered_appo()
                     <td><?php echo esc_attr($phone); ?></td>
                     <td><?php echo esc_attr($staff_display_name); ?></td>
                     <td><?php echo esc_attr($appointment->service_title); ?> </td>
-                    <td><?php echo esc_attr($booking_time); ?></td>                  
+                    <td><?php echo $booking_time; ?></td>                  
                      
                       <td><?php echo $bookingultrapro->appointment->get_status_legend($appointment->booking_status); ?></td>
                    <td class="bup-action-holder"> <a href="#" class="bup-appointment-edit-module page-title-action" appointment-id="<?php echo esc_attr($appointment->booking_id)?>" title="<?php esc_html_e('Edit','booking-ultra-pro'); ?>"><i class="fa fa-edit"></i></a><a href="#" class="bup-appointment-delete-module page-title-action" appointment-id="<?php echo esc_attr($appointment->booking_id)?>" title="<?php esc_html_e('Delete','booking-ultra-pro'); ?>"><i class="fa fa-trash-o"></i></a></td>

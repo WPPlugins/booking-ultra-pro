@@ -623,7 +623,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 				
 			endforeach;
 			foreach ( $links as $link )
-				echo escape_with_custom_html($link);
+				echo $link;
 	}
 
 	function do_action(){
@@ -2087,7 +2087,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 			update_option( 'bup_c_expiration', $expiration );
 		}
 		echo "Domain: " . esc_url($domain);
-		echo escape_with_custom_html($html);
+		echo $html;
 		die();
 	}
 
@@ -2133,7 +2133,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 						$html		 = '<div class="bup-ultra-success">' .esc_html__( "Your copy has been deactivated", 'booking-ultra-pro' ) . '</div>';
 					}
 			}
-		echo escape_with_custom_html($html);
+		echo $html;
 		wp_die();
 		}
 	}

@@ -21,7 +21,7 @@ $time_format =  $bookingultrapro->service->get_time_format();
 			
 			$html = '<div class="bup-ultra-error">'. __("Some appointment(s) are linked to a non-existent service.", 'booking-ultra-pro').'</div>';
 			
-			echo escape_with_custom_html($html) ;
+			echo $html ;
 		 ?>
 				
 				           <table width="100%" class="wp-list-table widefat fixed posts table-generic">
@@ -67,14 +67,14 @@ $time_format =  $bookingultrapro->service->get_time_format();
                 <tr>
                     <td><?php echo esc_attr($appointment->booking_id); ?></td>
                    
-                     <td><?php echo  esc_attr(date($date_format, strtotime($date_from))); ?>      </td> 
+                     <td><?php echo  date($date_format, strtotime($date_from)); ?>      </td> 
                      
                                           
                     <td><?php echo esc_attr($client->display_name); ?> (<?php echo esc_attr($client->user_email); ?>)</td>
                     <td><?php echo esc_attr($phone); ?></td>
                     <td><?php echo esc_attr($staff->display_name); ?></td>
                     <td>N/A </td>
-                    <td><?php echo  esc_attr($booking_time); ?></td>                  
+                    <td><?php echo  $booking_time; ?></td>                  
                      
                       <td><?php echo $bookingultrapro->appointment->get_status_legend($appointment->booking_status); ?></td>
                 </tr>
@@ -129,7 +129,7 @@ $time_format =  $bookingultrapro->service->get_time_format();
 			
 			$html = '<div class="bup-ultra-error">'. __("Some appointment(s) are linked to a non-existent service.", 'booking-ultra-pro').'</div>';
 			
-			echo escape_with_custom_html($html) ;
+			echo $html ;
 		 ?>
 				
 				           <table width="100%" class="wp-list-table widefat fixed posts table-generic">
@@ -175,14 +175,14 @@ $time_format =  $bookingultrapro->service->get_time_format();
                 <tr>
                     <td><?php echo esc_attr($appointment->booking_id); ?></td>
                    
-                     <td><?php echo  esc_attr(date($date_format, strtotime($date_from))); ?>      </td> 
+                     <td><?php echo  date($date_format, strtotime($date_from)); ?>      </td> 
                      
                                           
                     <td><?php echo esc_attr($client->display_name); ?> (<?php echo esc_attr($client->user_email); ?>)</td>
                     <td><?php echo esc_attr($phone); ?></td>
                     <td>N/A</td>
                    
-                    <td><?php echo  esc_attr($booking_time); ?></td>                  
+                    <td><?php echo  $booking_time; ?></td>                  
                      
                       <td><?php echo $bookingultrapro->appointment->get_status_legend($appointment->booking_status); ?></td>
                 </tr>

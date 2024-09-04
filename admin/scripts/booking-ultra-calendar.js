@@ -153,7 +153,8 @@ jQuery(function ($) {
             e.preventDefault();     
                 
             var appointment_id =  jQuery(this).attr("appointment-id");
-            var appointment_status =  jQuery(this).attr("appointment-status");
+            var appointment_status =  jQuery(this).attr("appointment-status"); 
+            alert(appointment_id);
             
             jQuery("#bup-spinner").show();                      
                 
@@ -169,7 +170,6 @@ jQuery(function ($) {
                           },
                     
                     success: function(data){            
-                            
                         jQuery("#bup-app-status" ).html( data );
                         jQuery("#bup-td-status" ).html( data );
                         jQuery("#bup-spinner").hide();  

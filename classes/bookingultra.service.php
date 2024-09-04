@@ -46,8 +46,8 @@ class BookingUltraService
 		
 		
 		
-		add_action( 'wp_ajax_ubp_load_dw_of_staff',  array( &$this, 'get_cate_dw_ajax' ));
-		add_action( 'wp_ajax_nopriv_ubp_load_dw_of_staff',  array( &$this, 'get_cate_dw_ajax' ));		
+		add_action( 'wp_ajax_bup_load_dw_of_staff',  array( &$this, 'get_cate_dw_ajax' ));
+		add_action( 'wp_ajax_nopriv_bup_load_dw_of_staff',  array( &$this, 'get_cate_dw_ajax' ));		
 		add_action( 'wp_ajax_get_cate_dw_admin_ajax',  array( &$this, 'get_cate_dw_admin_ajax' ));	
 		add_action( 'wp_ajax_ubp_check_adm_availability',  array( &$this, 'ubp_check_adm_availability' ));
 		
@@ -511,7 +511,7 @@ class BookingUltraService
 		
 		$html ='';				
 		$html .= $this->bup_get_shopping_cart($template_id);		
-		echo escape_with_custom_html($html);		
+		echo $html;		
 		die();
 		
 	}
@@ -649,7 +649,7 @@ class BookingUltraService
 		
 		{
 			
-			echo escape_with_custom_html($html);
+			echo $html;
 			//echo " ajax";
 			die();
 			
@@ -1005,7 +1005,7 @@ class BookingUltraService
 				
 		$html .= '<p>'.$message.'</p>'; 
 		
-		echo escape_with_custom_html($html) ;	
+		echo $html ;	
 		
 		die();
 		
@@ -1062,7 +1062,7 @@ class BookingUltraService
 		if($_POST['b_date']=='')
 		{		
 			$html .='<p>'.__("Please select a date.",'booking-ultra-pro').'</p>';			
-			echo escape_with_custom_html($html);
+			echo $html;
 			die();
 		
 		}
@@ -1070,7 +1070,7 @@ class BookingUltraService
 		if($_POST['b_category']=='')
 		{		
 			$html .='<p>'.__("Please select a service.",'booking-ultra-pro').'</p>';			
-			echo escape_with_custom_html($html);
+			echo $html;
 			die();
 		
 		}
@@ -1380,7 +1380,7 @@ class BookingUltraService
 		if($_POST['b_date']=='')
 		{		
 			$html .='<p>'.__("Please select a date.",'booking-ultra-pro').'</p>';			
-			echo escape_with_custom_html($html);
+			echo $html;
 			die();
 		
 		}
@@ -1388,7 +1388,7 @@ class BookingUltraService
 		if($_POST['b_category']=='')
 		{		
 			$html .='<p>'.__("Please select a service.",'booking-ultra-pro').'</p>';			
-			echo escape_with_custom_html($html);
+			echo $html;
 			die();
 		
 		}
@@ -3324,7 +3324,7 @@ class BookingUltraService
 			
 		}
 		
-		echo escape_with_custom_html($html);
+		echo $html;
 		die();
 		
 				
@@ -3357,7 +3357,7 @@ class BookingUltraService
 		$html .= '<p><input type="text" id="but-category-name" value="'.$category_name.'"></p>' ;
 		$html .= '<input type="hidden" id="bup_category_id" value="'.$category_id .'" />' ;		
 			
-		echo escape_with_custom_html($html) ;		
+		echo $html ;		
 		die();		
 	
 	}
@@ -3387,7 +3387,7 @@ class BookingUltraService
 		$html .= '<p><input type="text" id="client_phone" value="'.$category_name.'"></p>' ;
 		$html .= '<p id="bup-add-client-message"></p>' ;		
 			
-		echo escape_with_custom_html($html) ;		
+		echo $html ;		
 		die();		
 	
 	}
@@ -4003,7 +4003,7 @@ class BookingUltraService
 		
 		$html .= '</div>' ;
 		
-		echo escape_with_custom_html($html);
+		echo $html;
 		
 		die();
 		
@@ -4138,6 +4138,7 @@ class BookingUltraService
 	
 	function get_cate_dw_admin_ajax()
 	{
+
 		check_ajax_referer('ajax-new_appointment' );
 		global  $bookingultrapro, $wpdb;
 		
@@ -4216,7 +4217,7 @@ class BookingUltraService
 		}
 		
 		
-		echo escape_with_custom_html($html);
+		echo $html;
 		die();
 	
 	}
@@ -4247,7 +4248,7 @@ class BookingUltraService
 		
 		$selected = '';	
 		
-		if($filter_id=='')
+		if($filter_id==''||$filter_id==0)
 		{
 			
 			$sql = ' SELECT serv.*,user.*  FROM ' . $wpdb->users . '  user ' ;		
@@ -4301,7 +4302,7 @@ class BookingUltraService
 		}
 		
 		
-		echo escape_with_custom_html($html);
+		echo $html;
 		die();
 	
 	}
@@ -4350,7 +4351,7 @@ class BookingUltraService
 		$price_label = '';
 		
 		$category_id = esc_attr($_POST['b_category']);
-		$filter_id = esc_sql($_POST['filter_id']);
+		$filter_id = esc_attr($_POST['filter_id']);
 		$template_id = esc_attr($_POST['template_id']);
 		
 		if($template_id!='')
@@ -4365,35 +4366,60 @@ class BookingUltraService
 		
 		$selected = '';	
 		
-		if($filter_id=='')
+		if($filter_id=='' || $filter_id==0)
 		{
 			
-			$sql = ' SELECT serv.*,  user.*  FROM ' . $wpdb->users . '  user ' ;		
-			$sql .= $wpdb->prepare("RIGHT JOIN ".$wpdb->prefix ."bup_service_rates serv ON (serv.rate_service_id = %d )",$category_id);			
+			// $sql = ' SELECT serv.*,  user.*  FROM ' . $wpdb->users . '  user ' ;		
+			// $sql .= $wpdb->prepare("RIGHT JOIN ".$wpdb->prefix ."bup_service_rates serv ON (serv.rate_service_id = %d )",$category_id);			
 					
-			$sql .= $wpdb->prepare(' WHERE user.ID = serv.rate_staff_id AND serv.rate_service_id = %d ',$category_id) ;
-			$sql .= ' GROUP BY user.ID	  ' ;		
+			// $sql .= $wpdb->prepare(' WHERE user.ID = serv.rate_staff_id AND serv.rate_service_id = %d ',$category_id) ;
+			// $sql .= ' GROUP BY user.ID	  ' ;		
 						
-			$sql .= ' ORDER BY user.display_name ASC  ' ;
+			// $sql .= ' ORDER BY user.display_name ASC  ' ;
 			
+			$sql = $wpdb->prepare(
+				"SELECT serv.*, user.*
+				FROM {$wpdb->users} AS user
+				RIGHT JOIN {$wpdb->prefix}bup_service_rates AS serv 
+					ON (serv.rate_service_id = %d)
+				WHERE user.ID = serv.rate_staff_id
+				GROUP BY user.ID
+				ORDER BY user.display_name ASC",
+				$category_id
+			);
 			
 		
 		}else{
 			
-			$sql = ' SELECT serv.*, user.*, staff_location.*  FROM ' . $wpdb->users . '  user ' ;		
-			$sql .= $wpdb->prepare("RIGHT JOIN ".$wpdb->prefix ."bup_service_rates serv ON (serv.rate_service_id = %d )",$category_id);			
-			$sql .= " RIGHT JOIN ". $wpdb->prefix."bup_filter_staff staff_location ON (staff_location.fstaff_staff_id = user.ID)";
+			// $sql = ' SELECT serv.*, user.*, staff_location.*  FROM ' . $wpdb->users . '  user ' ;		
+			// $sql .= $wpdb->prepare("RIGHT JOIN ".$wpdb->prefix ."bup_service_rates serv ON (serv.rate_service_id = %d )",$category_id);			
+			// $sql .= " RIGHT JOIN ". $wpdb->prefix."bup_filter_staff staff_location ON (staff_location.fstaff_staff_id = user.ID)";
 			
-			$sql .= $wpdb->prepare(" WHERE user.ID = serv.rate_staff_id AND staff_location.fstaff_staff_id = user.ID AND  staff_location.fstaff_location_id = %d ",$filter_id) ;	
+			// $sql .= $wpdb->prepare(" WHERE user.ID = serv.rate_staff_id AND staff_location.fstaff_staff_id = user.ID AND  staff_location.fstaff_location_id = %d ",$filter_id) ;	
 			
-			$sql .= ' GROUP BY user.ID	  ' ;
+			// $sql .= ' GROUP BY user.ID	  ' ;
 							
-			$sql .= ' ORDER BY user.display_name ASC  ' ;
+			// $sql .= ' ORDER BY user.display_name ASC  ' ;
+
+			$sql = $wpdb->prepare(
+				"SELECT serv.*, user.*, staff_location.*
+				FROM {$wpdb->users} AS user
+				RIGHT JOIN {$wpdb->prefix}bup_service_rates AS serv 
+					ON (serv.rate_service_id = %d)
+				RIGHT JOIN {$wpdb->prefix}bup_filter_staff AS staff_location 
+					ON (staff_location.fstaff_staff_id = user.ID)
+				WHERE user.ID = serv.rate_staff_id 
+					AND staff_location.fstaff_staff_id = user.ID 
+					AND staff_location.fstaff_location_id = %d",
+				$category_id,
+				$filter_id
+			);
 			
 		}
 		
 		
 		$users = $wpdb->get_results($sql);
+		
 	
 		$html = '';
 		
@@ -4423,7 +4449,7 @@ class BookingUltraService
 		}
 		
 		
-		echo escape_with_custom_html($html);
+		echo $html;
 		die();
 	
 	}

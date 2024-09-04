@@ -56,7 +56,7 @@ class BookingUltraAppointment
 			$html .= ' </style>';			
 		}
 		
-		echo escape_with_custom_html($html);		
+		echo $html;		
 		
 	}
 
@@ -349,22 +349,18 @@ class BookingUltraAppointment
 	function get_appointment_edition_form_fields ($booking_id) 
 	{
 		global $wpdb, $bookingultrapro;
-		$custom_form = $this->get_booking_meta($booking_id, 'custom_form');
-		
-		
+		$custom_form = $this->get_booking_meta($booking_id, 'custom_form');		
 		$form_id = '';
 		$display ='';
 		if(isset($_POST["form_id"])){$form_id = esc_attr($_POST["form_id"]);}
-		
 		/* Get end of array */			
-		if($custom_form!="" || $form_id !="")
+		if($custom_form!="" || $form_id !="" )
 		{
 			//do we have a pre-set value in the get?			
 			if($form_id !="")
 			{
 				$custom_form =$form_id;			
 			}
-			
 			$custom_form = 'bup_profile_fields_'.$custom_form;		
 			$array = get_option($custom_form);			
 			$fields_set_to_update =$custom_form;
@@ -375,7 +371,7 @@ class BookingUltraAppointment
 			$fields_set_to_update ='bup_profile_fields';
 		
 		}
-		
+	
 
 		foreach($array as $key=>$field) 
 		{		     
@@ -385,13 +381,13 @@ class BookingUltraAppointment
 		        unset($array[$key]);
 		    }
 		}
-		
+
 		$i_array_end = end($array);
-		
+	
 		if(isset($i_array_end['position']))
 		{
 		    $array_end = $i_array_end['position'];
-		    
+
 			if (isset($array[$array_end]['type']) && $array[$array_end]['type'] == 'seperator') 
 			{
 				if(isset($array[$array_end]))
@@ -400,8 +396,7 @@ class BookingUltraAppointment
 				}
 			}
 		}
-		
-		
+
 		/*Display custom profile fields added by the user*/		
 		foreach($array as $key => $field) 
 		{
@@ -426,6 +421,7 @@ class BookingUltraAppointment
 			    $required_class = 'validate[required] ';
 				$required_text = '(*)';				
 			}
+
 			
 			
 			/* This is a Fieldset seperator */
@@ -436,13 +432,11 @@ class BookingUltraAppointment
                    $display .= '<div class="bup-profile-separator">'.$name.'</div>';
 				   
             }
-			
 					
 			//check if display emtpy				
 				
 			if ($type == 'usermeta' &&  isset($array[$key]['show_in_register']) && $array[$key]['show_in_register'] == 1) 
 			{
-								
 				$display .= '<div class="bup-profile-field">';
 				
 				/* Show the label */
@@ -625,11 +619,12 @@ class BookingUltraAppointment
 					
 				$display .= '</div>';
 				$display .= '</div>';
-				
+
 			}
 		} //end for each
-		
-		return $display;
+		echo $display;
+
+		die();
 	}
 	
 	public function ini_module()
@@ -722,8 +717,9 @@ class BookingUltraAppointment
 	{
 		
 		global $wpdb, $bookingultrapro;
-		$booking_id =esc_sql($booking_id);
+		$booking_id =esc_attr($booking_id);
 		$key = esc_sql($key);
+		
 		
 		$html='';
 		
@@ -736,6 +732,7 @@ class BookingUltraAppointment
 		);		
 		$rows = $wpdb->get_results($sql);
 		
+		
 	//	echo $sql ;
 		
 		//print_r($rows);
@@ -744,7 +741,7 @@ class BookingUltraAppointment
 		{
 			foreach ( $rows as $row )
 			{				
-				$html =stripslashes($row->meta_booking_value);		
+				$html =stripslashes($row->meta_booking_value);
 			
 			}	
 		
@@ -842,7 +839,7 @@ class BookingUltraAppointment
 			
 		}
 		
-		echo escape_with_custom_html($html);
+		echo $html;
 		die();
 		
 				
@@ -901,7 +898,7 @@ class BookingUltraAppointment
 				</select>' ;
 		
 				
-		echo escape_with_custom_html($html);		
+		echo $html;		
 		die();
 	
 	}
@@ -1068,7 +1065,7 @@ $html .= '<p>' . $formatted_cost . '</p>';
 		$html .= '<p>'.__('With: ','booking-ultra-pro').$staff_member->display_name.'</p>' ;
 		$html .= '<p>'.__('Cost: ','booking-ultra-pro').$currency.$amount.'</p>';
 				
-		echo escape_with_custom_html($html);		
+		echo $html;		
 		die();
 	
 	}
@@ -1165,7 +1162,7 @@ $html .= '<p>' . $formatted_cost . '</p>';
         </table>';
         
 				
-		echo escape_with_custom_html($html);		
+		echo $html;		
 		die();
 	
 	}
@@ -1367,7 +1364,7 @@ $html .= '<p>' . $formatted_cost . '</p>';
 						$html .= ' </style>';			
 					}
 					
-					echo escape_with_custom_html($html);	
+					echo $html;	
 				}
 				
 			
@@ -1885,7 +1882,7 @@ $html .= '<p>' . $formatted_cost . '</p>';
 		$html .='</div>';
 				
 				
-		echo escape_with_custom_html($html);
+		echo $html;
 		die();
 	
 	}
@@ -1916,7 +1913,7 @@ $html .= '<p>' . $formatted_cost . '</p>';
 		
 		}
 		
-		echo escape_with_custom_html($html);
+		echo $html;
 		die();
 	
 	}
@@ -1960,7 +1957,7 @@ $html .= '<p>' . $formatted_cost . '</p>';
 		$status = esc_attr($_POST['appointment_status']);
 		$appointment_id = esc_attr($_POST['appointment_id']);
 		
-		$sql = $wpdb->prepare('UPDATE ' . $wpdb->prefix . 'bup_bookings SET booking_status =%d WHERE booking_id=%d ;',array($status,$appointment_id));		
+		$sql = $wpdb->prepare('UPDATE ' . $wpdb->prefix . 'bup_bookings SET booking_status =%s WHERE booking_id=%d ;',array($status,$appointment_id));		
 		$results = $wpdb->query($sql);
 		
 		
@@ -1985,7 +1982,7 @@ $html .= '<p>' . $formatted_cost . '</p>';
 		
 		$appointment = $this->get_one($appointment_id);		
 		$html = $this->get_status_legend($appointment->booking_status);
-		echo escape_with_custom_html($html);
+		echo $html;
 		die();
 		
 	}

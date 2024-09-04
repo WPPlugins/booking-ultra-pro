@@ -197,7 +197,7 @@ class BookingUltraMaintenance {
 				endif;
 			endforeach;
 			foreach ( $links as $link )
-				echo escape_with_custom_html($link);
+				echo $link;
 	}
 
 	function get_tab_content() {

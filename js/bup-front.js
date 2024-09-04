@@ -243,7 +243,6 @@ if(typeof $ == 'undefined'){
 		
 		jQuery(document).on("change", "#bup-category, #bup-filter-id", function(e) {
 			
-						
 			var b_category=   jQuery("#bup-category").val();
 			var filter_id=   jQuery("#bup-filter-id").val();
 			var template_id=   jQuery("#template_id").val();	
@@ -264,14 +263,13 @@ if(typeof $ == 'undefined'){
 			$('#bup-staff option:first-child').attr("selected", "selected");
 			$('#bup-staff option:first-child').text(bup_pro_front.message_wait_staff_box);		
 									
-						
+
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "ubp_load_dw_of_staff", "b_category": b_category, "filter_id": filter_id , "template_id": template_id},
+					data: {"action": "bup_load_dw_of_staff", "b_category": b_category, "filter_id": filter_id , "template_id": template_id},
 					
 					success: function(data){						
-						
 						var res = data;	
 						jQuery("#bup-staff-booking-list").html(res);
 						$('#bup-staff').prop('disabled', false);					    
@@ -686,7 +684,7 @@ function bup_load_staff_by_service(b_category){
     		jQuery.ajax({
 					type: 'POST',
 					url: ajaxurl,
-					data: {"action": "ubp_load_dw_of_staff", "b_category": b_category, "filter_id": filter_id , "template_id": template_id},
+					data: {"action": "bup_load_dw_of_staff", "b_category": b_category, "filter_id": filter_id , "template_id": template_id},
 					
 					success: function(data){					
 						

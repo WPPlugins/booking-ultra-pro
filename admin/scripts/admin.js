@@ -1260,7 +1260,7 @@ jQuery(document).ready(function($) {
 						jQuery("#bup-appointment-new-box" ).dialog( "open" );
 						
 						if(BUPdayslimitarray.version == 1 && BUPdayslimitarray.dayslimit_key != ''){
-							jQuery( ".bupro-datepicker" ).datepicker({ 
+							jQuery( ".bupro-datepicker" ).datepicker({
 								showOtherMonths: true, 
 								dateFormat: bup_admin_v98.bb_date_picker_format, 
 								closeText: BUPDatePicker.closeText,
@@ -3793,7 +3793,6 @@ function bup_load_staff_details(staff_id)
 
 function bup_edit_appointment_inline(appointment_id, conf_message, show_conf_message)	
 {
-	
 	jQuery("#bup-spinner").show();
 	
 	jQuery.ajax({
@@ -3802,8 +3801,7 @@ function bup_edit_appointment_inline(appointment_id, conf_message, show_conf_mes
 				  data: {"action": "bup_admin_edit_appointment", 
 				         "appointment_id": appointment_id,_ajax_nonce: bup_admin_v98.nonce, },
 						
-					success: function(data){					
-														
+					success: function(data){								
 							jQuery("#bup-appointment-edit-box" ).html( data );
 							jQuery("#bup-appointment-edit-box" ).dialog( "open" );
 							

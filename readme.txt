@@ -3,7 +3,7 @@ Contributors: deetronix
 Tags: appointments, online booking calendar,  scheduling, reservation, group bookings
 Requires at least: 4.0
 Tested up to: 6.6.1
-Stable tag: 1.1.15
+Stable tag: 1.1.16
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -169,6 +169,9 @@ Initial release.
 
 
 == Changelog ==
+= 1.1.16 (04-09-2024) =
+* Fix - Appointment edit option not working properly after security updated, fixed. 
+
 = 1.1.15 (30-08-2024) =
 * Fix - frontend appointment page showing raw html instead of select service dropdown. 
 

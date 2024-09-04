@@ -20,10 +20,9 @@ $booking_day = date('D, j F, Y', strtotime($booking_time_from));
 
 <div class="bup-adm-new-appointment bup-adm-schedule-info-bar">
 
-	 <strong><?php esc_html_e('Created on : ','booking-ultra-pro')?></strong> <?php echo date('m/d/Y', strtotime($appointment->booking_date));?> | <strong><?php esc_html_e('Appointment Date: ','booking-ultra-pro');?></strong> <?php echo esc_attr($booking_day);?> <?php esc_html_e('at ','booking-ultra-pro');?> <?php echo escape_with_custom_html($booking_time);?> | <strong><?php esc_html_e('Client: ','booking-ultra-pro');?></strong>	<?php echo esc_attr($client->ID);?>, <?php echo esc_attr($client->display_name);?> (<?php echo esc_attr($client->user_email);?>)	(<?php echo esc_attr(get_user_meta($client->id,"reg_telephone", true));?>)           
+	 <strong><?php esc_html_e('Created on : ','booking-ultra-pro')?></strong> <?php echo date('m/d/Y', strtotime($appointment->booking_date));?> | <strong><?php esc_html_e('Appointment Date: ','booking-ultra-pro');?></strong> <?php echo esc_attr($booking_day);?> <?php esc_html_e('at ','booking-ultra-pro');?> <?php echo $booking_time;?> | <strong><?php esc_html_e('Client: ','booking-ultra-pro');?></strong>	<?php echo esc_attr($client->ID);?>, <?php echo esc_attr($client->display_name);?> (<?php echo esc_attr($client->user_email);?>)	(<?php echo esc_attr(get_user_meta($client->id,"reg_telephone", true));?>)           
              
 </div>
-
 <div class="bup-adm-new-appointment">	
 
     <div class="bup-adm-frm-blocks" >               
@@ -87,7 +86,7 @@ $booking_day = date('D, j F, Y', strtotime($booking_time_from));
     <p> <?php esc_html_e('Please click on the Check Availability to display the available time slots.','booking-ultra-pro')?> </p>      
                 
                
-               
+        
     </div> 
     
      <div class="bup-adm-check-av-button-d"  > 
@@ -111,17 +110,16 @@ $booking_day = date('D, j F, Y', strtotime($booking_time_from));
 
 	<div class="bup-adm-extrainfo-box" id="bup-additioninfo-cont-res" >         
                 
-               <?php echo $bookingultrapro->appointment->get_appointment_edition_form_fields($appointment_id);?>
+               <?php echo  $bookingultrapro->appointment->get_appointment_edition_form_fields($appointment_id);?>
                
     </div>
-    
+
     <div class="bup-adm-check-av-button"  id="bup-addpayment-box-btn" > 
          
        	<button id="bup-adm-update-info" class="bup-button-submit-changes"><?php esc_html_e('Update Info','booking-ultra-pro')?></button>
          
 		</div>
 </div>
-
 <?php if(isset($bupcomplement)){
 	
 	echo $client->payment->get_payments_module();

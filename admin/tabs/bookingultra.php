@@ -217,7 +217,7 @@ $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointment
                 <tr>
                    
                    
-                     <td><?php echo  esc_attr(date($date_format, strtotime($date_from))); ?>      </td> 
+                     <td><?php echo  date($date_format, strtotime($date_from)); ?>      </td> 
                      
                       <?php if(isset($bup_filter) && isset($bupultimate)){?>
                       
@@ -228,7 +228,7 @@ $upcoming_appointments = $bookingultrapro->appointment->get_upcoming_appointment
                     <td><?php echo esc_attr($phone); ?></td>
                     <td><?php echo esc_attr($staff_display_name); ?></td>
                     <td><?php echo esc_attr($appointment->service_title); ?> </td>
-                    <td><?php echo  esc_attr($booking_time); ?></td>                  
+                    <td><?php echo  $booking_time; ?></td>                  
                      
                       <td id="bup-td-status"><?php echo $bookingultrapro->appointment->get_status_legend($appointment->booking_status); ?></td>
                    <td> <a href="#" class="bup-appointment-edit-module page-title-action" appointment-id="<?php echo esc_attr($appointment->booking_id)?>" title="<?php esc_html_e('Edit','booking-ultra-pro'); ?>"><i class="fa fa-edit"></i></a></td>
