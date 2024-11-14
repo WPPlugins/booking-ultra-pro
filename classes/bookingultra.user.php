@@ -361,7 +361,7 @@ $html .= $part1 . ' ' . $part2 . ' ' . $part3;
 		$staff_id = esc_attr($_POST['staff_id'])	;
 		
 		$service_list = array();
-		$modules = esc_attr($_POST["service_list"]); 		
+		$modules = $_POST["service_list"]; 	
 		
 		//delete all services from this staff member
 		if($staff_id!='')
@@ -426,7 +426,7 @@ $html .= $part1 . ' ' . $part2 . ' ' . $part3;
 	public function ubp_delete_staff_services($staff_id)
 	{
 		global $wpdb;
-		$sql = $wpdb->prepare("DELETE FROM' . $wpdb->prefix . 'bup_service_rates WHERE rate_staff_id = %d", $staff_id);
+		$sql = $wpdb->prepare("DELETE FROM `" . $wpdb->prefix . "bup_service_rates` WHERE rate_staff_id = %d", $staff_id);
 		$wpdb->query($sql);		
 	}
 	
