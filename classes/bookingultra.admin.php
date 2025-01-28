@@ -2178,6 +2178,7 @@ class BookingUltraAdmin extends BookingUltraCommon
 		$template = esc_attr($_POST['email_template']);
 		$new_template = $this->get_email_template($template);
 		$this->bup_set_option($template, $new_template);
+		echo $new_template;
 		die();
 		
 		

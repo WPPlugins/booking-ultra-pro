@@ -2359,8 +2359,15 @@ jQuery(document).ready(function($) {
 					success: function(data){
 						
 						
-						var res = data;								
-						$("#b_frm_settings").submit();				
+						var res = data;	
+						if(template_id=='email_sms_body_reminder_customer_1')	{
+								$("#email_sms_body_reminder_customer_1").html(data);
+						}else {
+							var content = data.replace(/\n/g, '<br/>');
+							tinymce.get(template_id).setContent(content, { format: "html" });
+
+						}
+						//$("#b_frm_settings").submit();				
 						
 						
 						}
