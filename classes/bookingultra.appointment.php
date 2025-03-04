@@ -255,7 +255,7 @@ class BookingUltraAppointment
 		$url = '';
 		$my_success_url = '';		
 		
-		if($bookingultrapro->get_option('appointment_cancellation_active')=='1')		
+		if($bookingultrapro->get_option('appointment_cancellation_active')=='yes')		
 		{			
 			$sucess_page_id = $bookingultrapro->get_option('appointment_cancellation_redir_page');
 			$my_success_url = get_permalink($sucess_page_id);		

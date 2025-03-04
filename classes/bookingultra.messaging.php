@@ -761,7 +761,7 @@ class BookingUltraProMessaging extends BookingUltraCommon
 
 		
 		$allow_cancellation = false;
-		if( $this->get_option('appointment_cancellation_active')==1){$allow_cancellation = true;}
+		if( $this->get_option('appointment_cancellation_active')=="yes"){$allow_cancellation = true;}
 		
 		$subject_client = $this->get_option('email_new_booking_subject_client');
 		$subject_staff = $this->get_option('email_new_booking_subject_staff');
@@ -900,7 +900,7 @@ class BookingUltraProMessaging extends BookingUltraCommon
 
 		
 		$allow_cancellation = false;
-		if( $this->get_option('appointment_cancellation_active')==1){$allow_cancellation = true;}
+		if( $this->get_option('appointment_cancellation_active')=="yes"){$allow_cancellation = true;}
 		
 		$subject_client = $this->get_option('email_new_booking_subject_client');
 		$subject_staff = $this->get_option('email_new_booking_subject_staff');

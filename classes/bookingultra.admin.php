@@ -1846,10 +1846,10 @@ class BookingUltraAdmin extends BookingUltraCommon
 			{
 				if (strpos($key, 'html_') !== false)
                 {
-                      //$this->userultra_default_options[$key] = stripslashes($value);
+                      $this->userultra_default_options[$key] = stripslashes($value);
                 }else{
 					
-					 // $this->userultra_default_options[$key] = esc_attr($value);
+					  $this->userultra_default_options[$key] = esc_attr($value);
                  }
 					
 								
@@ -1919,11 +1919,13 @@ class BookingUltraAdmin extends BookingUltraCommon
 		if($tab=="bookingultra-settings")
 		{				
 		
-		 $special_with_check = array('uultra_loggedin_activated', 'private_message_system','redirect_backend_profile','redirect_backend_registration', 'redirect_registration_when_social','redirect_backend_login', 'social_media_fb_active', 'social_media_linked_active', 'social_media_yahoo', 'social_media_google', 'twitter_connect', 'instagram_connect', 'gateway_free_success_active',  'appointment_cancellation_active', 'mailchimp_active', 'mailchimp_auto_checked',  'aweber_active', 'aweber_auto_checked','aweber_auto_text','sendinblue_auto_checked');
+		 //$special_with_check = array('uultra_loggedin_activated', 'private_message_system','redirect_backend_profile','redirect_backend_registration', 'redirect_registration_when_social','redirect_backend_login', 'social_media_fb_active', 'social_media_linked_active', 'social_media_yahoo', 'social_media_google', 'twitter_connect', 'instagram_connect', 'gateway_free_success_active',  'appointment_cancellation_active', 'mailchimp_active', 'mailchimp_auto_checked',  'aweber_active', 'aweber_auto_checked','aweber_auto_text','sendinblue_auto_checked');
+		 $special_with_check = array('uultra_loggedin_activated', 'private_message_system','redirect_backend_profile','redirect_backend_registration', 'redirect_registration_when_social','redirect_backend_login', 'social_media_fb_active', 'social_media_linked_active', 'social_media_yahoo', 'social_media_google', 'twitter_connect', 'instagram_connect', 'mailchimp_active', 'mailchimp_auto_checked',  'aweber_active', 'aweber_auto_checked','aweber_auto_text','sendinblue_auto_checked');
 		 
 		}elseif($tab=="bookingultra-gateway"){
 			
-			 $special_with_check = array('gateway_test_payment_active','gateway_paypal_active', 'gateway_bank_active', 'gateway_authorize_active', 'gateway_authorize_success_active' ,'gateway_stripe_active', 'gateway_stripe_success_active' ,'gateway_bank_success_active', 'gateway_free_success_active',  'gateway_paypal_success_active' ,  'appointment_cancellation_active', 'gateway_paypal_cancel_active');
+			 //$special_with_check = array('gateway_test_payment_active','gateway_paypal_active', 'gateway_bank_active', 'gateway_authorize_active', 'gateway_authorize_success_active' ,'gateway_stripe_active', 'gateway_stripe_success_active' ,'gateway_bank_success_active', 'gateway_free_success_active',  'gateway_paypal_success_active' ,  'appointment_cancellation_active', 'gateway_paypal_cancel_active');
+			 $special_with_check = array('gateway_test_payment_active','gateway_paypal_active', 'gateway_bank_active', 'gateway_authorize_active', 'gateway_authorize_success_active' ,'gateway_stripe_active', 'gateway_stripe_success_active' ,'gateway_bank_success_active', 'gateway_free_success_active',  'gateway_paypal_success_active');
 		
 		}elseif($tab=="mail"){
 			

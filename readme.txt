@@ -3,7 +3,7 @@ Contributors: deetronix
 Tags: appointments, online booking calendar,  scheduling, reservation, group bookings
 Requires at least: 4.0
 Tested up to: 6.7.1
-Stable tag: 1.1.18
+Stable tag: 1.1.19
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -169,6 +169,9 @@ Initial release.
 
 
 == Changelog ==
+= 1.1.19 (04-03-2025) =
+* Fix - Selection for optiion  Redirect Cancellation link? is fixed .  
+* Fix - Code updated for secuirty patch 
 
 = 1.1.18 (28-01-2025) =
 * Fix - Code updated to fix sms reminder setting(pro feature).  

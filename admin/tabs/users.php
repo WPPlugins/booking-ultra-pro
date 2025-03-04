@@ -88,7 +88,7 @@ if(isset($_GET["code"]) && $_GET["code"] !='' && isset($bupcomplement->googlecal
 		   if( $crop_image=='crop_image') //displays image cropper
 			{
 			
-			 $image_to_crop = $_POST['image_to_crop'];
+			$image_to_crop = isset($_POST['image_to_crop']) ? sanitize_text_field($_POST['image_to_crop']) : '';
 			 
 			
 			 ?>

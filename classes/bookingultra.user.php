@@ -2663,7 +2663,7 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
 			
 		}
 		
-		$my_account_url = $bookingultrapro->userpanel->get_my_account_direct_link 
+		//$my_account_url = $bookingultrapro->userpanel->get_my_account_direct_link 
 		
 		
 		
@@ -2677,13 +2677,14 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
             
              
              
-             <p>
+            <div style="position:relative;"> <p>
                                                       
                             <button name="plupload-browse-button-avatar" id="uultra-confirm-avatar-cropping" class="bup-button-upload-avatar" type="link"><span><i class="fa fa-crop"></i></span> <?php	esc_html_e('Crop & Save', 'booking-ultra-pro') ; ?>	</button>
                             
                             
                             <div class="bup-please-wait-croppingmessage" id="bup-cropping-avatar-wait-message">&nbsp;</div>
                             </p>
+	</div>
                             
                             
                             <div class="uultra-uploader-buttons-delete-cancel" id="btn-cancel-avatar-cropping" >
