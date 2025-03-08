@@ -96,7 +96,7 @@ if(isset($_GET["code"]) && $_GET["code"] !='' && isset($bupcomplement->googlecal
              <div class="bup-staff-right-avatar " >
            		  <div class="pr_tipb_be">
                               
-                            <?php echo $bookingultrapro->userpanel->display_avatar_image_to_crop($image_to_crop, $avatar);?>                          
+                            <?php echo esc_html($bookingultrapro->userpanel->display_avatar_image_to_crop($image_to_crop, $avatar));?>                          
                               
                    </div>
                    
@@ -115,7 +115,7 @@ if(isset($_GET["code"]) && $_GET["code"] !='' && isset($bupcomplement->googlecal
                    
                    <h3> <?php echo esc_html($user->display_name)?><?php esc_html_e("'s Picture",'booking-ultra-pro')?></h3>
                         
-                             <?php echo $bookingultrapro->userpanel->get_user_pic( $avatar, 80, 'avatar', 'rounded', 'dynamic')?>
+                             <?php echo esc_url($bookingultrapro->userpanel->get_user_pic( $avatar, 80, 'avatar', 'rounded', 'dynamic'))?>
 
                                                     
                              <div class="uu-upload-avatar-sect">

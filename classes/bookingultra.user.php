@@ -673,7 +673,7 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
 		
 		}else{
 			
-			echo $error;		
+			echo esc_html($error);		
 		
 		}
 		
@@ -2266,11 +2266,11 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
                             
                             <p>
                                                       
-                            <button name="plupload-browse-button-avatar" id="btn-delete-user-avatar" class="bup-button-delete-avatar" user-id="<?php echo $staff_id?>" redirect-avatar="yes"><span><i class="fa fa-times"></i></span> <?php	_e('Remove', 'booking-ultra-pro') ; ?>	</button>
+                            <button name="plupload-browse-button-avatar" id="btn-delete-user-avatar" class="bup-button-delete-avatar" user-id="<?php echo esc_attr($staff_id)?>" redirect-avatar="yes"><span><i class="fa fa-times"></i></span> <?php	_e('Remove', 'booking-ultra-pro') ; ?>	</button>
                             </p>
                             
                             <p>
-                            <a href="?page=bookingultra-users&ui=<?php echo $staff_id?>" class="uultra-remove-cancel-avatar-btn"><?php	_e('Cancel', 'booking-ultra-pro') ; ?></a>
+                            <a href="?page=bookingultra-users&ui=<?php echo esc_attr($staff_id)?>" class="uultra-remove-cancel-avatar-btn"><?php	_e('Cancel', 'booking-ultra-pro') ; ?></a>
                             </p>
                                                         
                            
@@ -2294,7 +2294,7 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
                 	<input type="hidden" name="image_to_crop" value="" id="image_to_crop" />
                     <input type="hidden" name="crop_image" value="crop_image" id="crop_image" />
                     
-                    <input type="hidden" name="site_redir" value="<?php echo $my_account_url."?page=bookingultra-users&ui=".$staff_id.""?>" id="site_redir" />                   
+                    <input type="hidden" name="site_redir" value="<?php echo esc_url($my_account_url."?page=bookingultra-users&ui=".$staff_id."")?>" id="site_redir" />                   
                 
                 </form>
 
@@ -2659,11 +2659,14 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
 		if($image!="")
 		{
 			$url_image_to_crop = $upload_dir['baseurl'].'/'.esc_attr($user_id).'/'.$image;			
-			$html_image = '<img src="'.$url_image_to_crop.'" id="uultra-profile-cover-horizontal" />';					
+			$html_image = '<img src="'.esc_url($url_image_to_crop).'" id="uultra-profile-cover-horizontal" />';					
 			
 		}
 		
 		//$my_account_url = $bookingultrapro->userpanel->get_my_account_direct_link 
+		$account_page_id = get_option('bup_my_account_page');
+		$my_account_url = get_permalink($account_page_id);
+
 		
 		
 		
@@ -2697,7 +2700,7 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
 				<input type="hidden" name="h" value="<?php echo esc_attr($h)?>" id="h" />
                 <input type="hidden" name="image_id" value="<?php echo esc_attr($image)?>" id="image_id" />
                 <input type="hidden" name="user_id" value="<?php echo esc_attr($user_id)?>" id="user_id" />
-                <input type="hidden" name="site_redir" value="<?php echo $my_account_url."?page=bookingultra-users&ui=".esc_attr($user_id).""?>" id="site_redir" />
+                <input type="hidden" name="site_redir" value="<?php echo esc_url($my_account_url."?page=bookingultra-users&ui=".$user_id."")?>" id="site_redir" />
                 
 		
 		<script type="text/javascript">

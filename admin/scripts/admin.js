@@ -236,6 +236,7 @@ jQuery(document).ready(function($) {
 				success: function(data){					
 					//redirect				
 					var site_redir = jQuery('#site_redir').val();
+					//alert(site_redir)
 					window.location.replace(site_redir);	
 								
 					
