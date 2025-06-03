@@ -2,8 +2,8 @@
 Contributors: deetronix
 Tags: appointments, online booking calendar,  scheduling, reservation, group bookings
 Requires at least: 4.0
-Tested up to: 6.7.1
-Stable tag: 1.1.20
+Tested up to: 6.8
+Stable tag: 1.1.21
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -169,6 +169,9 @@ Initial release.
 
 
 == Changelog ==
+= 1.1.21 (03-06-2025) =
+* Fix - Code updated for secuirty patch 
+
 = 1.1.20 (08-03-2025) =
 * Fix - Code updated for secuirty patch 
 

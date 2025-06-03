@@ -114,6 +114,7 @@ class BookingUltraCommon
 
         $value = '';
         $value = $this->get_value($id);
+		$value = esc_html($value);
 
 
         switch ($type) {
