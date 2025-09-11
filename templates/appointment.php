@@ -4,7 +4,6 @@ global $bookingultrapro, $bupcomplement;
 
 $preset_categories = $bookingultrapro->get_template_label("category_ids",$template_id);
 $form_type = $bookingultrapro->get_template_label("booking_form_type",$template_id);
-
 if($preset_categories!=''){ $category_ids = $preset_categories;}
 
 $hide_staff= $bookingultrapro->get_template_label("hide_staff",$template_id);
@@ -150,7 +149,7 @@ $show_cart = $bookingultrapro->get_template_label("show_cart",$template_id);
                    
                        <label><?php echo $bookingultrapro->get_template_label("select_location_label",$template_id);?></label>
                    
-                      <?php echo esc_attr($bupcomplement->get_all_locations_front_booking());
+                      <?php echo $bupcomplement->get_all_locations_front_booking();
                      ?>                   
                    
                    </div> 

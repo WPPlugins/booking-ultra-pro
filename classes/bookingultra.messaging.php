@@ -162,7 +162,7 @@ class BookingUltraProMessaging extends BookingUltraCommon
 			//html plain text			
 			$phpmailer->IsHTML(true);	
 			$phpmailer->MsgHTML($message);
-			$phpmailer->SMTPDebug = 2;
+			$phpmailer->SMTPDebug = 0;
 
 			
 			$phpmailer->SetFrom( $bookingultrapro->get_option('messaging_send_from_email') );
@@ -172,7 +172,8 @@ class BookingUltraProMessaging extends BookingUltraCommon
 			if(!$phpmailer->Send()) {
 			  echo "Mailer Error: " . $phpmailer->ErrorInfo;
 			} else {
-			  echo "Message sent!";
+				;
+			  //echo "Message sent!";
 			}
 
 		

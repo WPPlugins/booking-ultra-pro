@@ -154,9 +154,8 @@ jQuery(function ($) {
                 
             var appointment_id =  jQuery(this).attr("appointment-id");
             var appointment_status =  jQuery(this).attr("appointment-status"); 
-            alert(appointment_id);
             
-            jQuery("#bup-spinner").show();                      
+            jQuery("#bup-spinners").show();                      
                 
             jQuery.ajax({
                     type: 'POST',
@@ -169,10 +168,10 @@ jQuery(function ($) {
 
                           },
                     
-                    success: function(data){            
+                    success: function(data){    
                         jQuery("#bup-app-status" ).html( data );
                         jQuery("#bup-td-status" ).html( data );
-                        jQuery("#bup-spinner").hide();  
+                        jQuery("#bup-spinners").hide();  
                         //$fullCalendar.fullCalendar( 'refetchEvents' );
                         calendar.ec.refetchEvents();                
                         jQuery("#bup-appointment-change-status" ).dialog( "close" );                                            

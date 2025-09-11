@@ -206,7 +206,6 @@ if(typeof $ == 'undefined'){
 			var b_location=   jQuery("#bup-filter-id").val();
 			var template_id=   jQuery("#template_id").val();
 			var booking_form_type=   jQuery("#bup_booking_form_type").val();	
-			
 			jQuery("#bup-err-message" ).html( '' );			
 			jQuery("#bup-steps-cont-res").html(bup_pro_front.message_wait_availability);				
 						
@@ -215,8 +214,7 @@ if(typeof $ == 'undefined'){
 					url: ajaxurl,
 					data: {"action": "ubp_book_step_2", "b_category": b_category, "b_date": b_date , "b_staff": b_staff, "b_location": b_location, "template_id": template_id },
 					
-					success: function(data){						
-						
+					success: function(data){		
 						var res =jQuery.parseJSON(data);						
 						if(res.response=='OK')
 						{

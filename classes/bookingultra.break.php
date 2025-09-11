@@ -181,9 +181,10 @@ class BookingUltraBreak
 		$html .= '</div>';
 		
 		$html .='<div id="bup-break-add-break-1" class="bup-add-new-break"></div>';	
+		
 			
 		$html .='<div id="bup-break-adm-cont-id-1" class="bup-breaks-details">';
-		$html .= $this->get_current_staff_breaks($staff_id , 1 );
+		$html .= $this->get_current_staff_breaks($staff_id , 1 , true);
 		$html .= '</div>';
 		
 		$html .='</li>';
@@ -202,7 +203,6 @@ class BookingUltraBreak
 		$html .= $this->get_current_staff_breaks($staff_id , 2 );
 		$html .= '</div>';
 		$html .='</li>';
-		
 		$html .='<li class="left_widget_customizer_li">';
 			
 		$html .='<div class="bup-break-details-header" widget-id="1"><h3> '.__('Wednesday','booking-ultra-pro').'<h3>';
@@ -300,10 +300,13 @@ class BookingUltraBreak
 	
 	public function get_current_staff_breaks($staff_id = null, $day_id = null)
 	{
-		check_ajax_referer('ajax-new_appointment' );
+		// 	check_ajax_referer('ajax-new_appointment' );
+
 		global  $bookingultrapro , $wpdb;
-		
+		if(isset($_POST['action']))
 		$action = esc_attr($_POST['action']);
+	else
+	$action ="";
 		
 		$time_format = $bookingultrapro->service->get_time_format();
 		

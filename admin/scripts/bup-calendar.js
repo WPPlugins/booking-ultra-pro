@@ -331,8 +331,8 @@ jQuery(document).ready(function($) {
 				if(jQuery("#bup-category").val()==''){alert(err_message_service); return;}
 				if(jQuery("#bup-start-date").val()==''){alert(err_message_start_date); return;}
 				if(bup_client_id==''){alert(err_message_client); return;}	
-				if(bup_time_slot==''){alert(err_message_time_slot); return;}					
-				
+				if(bup_time_slot==''){alert(err_message_time_slot); return;}	
+				jQuery("#bup-spinner").show();					
 				jQuery.ajax({
 						type: 'POST',
 						url: ajaxurl,
@@ -351,15 +351,16 @@ jQuery(document).ready(function($) {
 							
 							jQuery("#bup-appointment-new-box" ).html( '' );										
 							jQuery("#bup-appointment-new-box" ).dialog( "close" );
-							
+							jQuery("#bup-spinner").hide();	
+
 							//edit 
-							
 							var res =jQuery.parseJSON(data);				
 							
 							bup_edit_appointment_inline(res.booking_id, res.content, 'yes');
 							
 					
 							}
+
 					});
 					
 					

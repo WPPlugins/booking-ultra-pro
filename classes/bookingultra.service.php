@@ -1280,7 +1280,7 @@ class BookingUltraService
 	public function get_padding_drop_downs($service_id,  $select_name,$actual_value)
 	{
 		global  $bookingultrapro;
-		
+		$selected = '';
 		$html = '';
 		
 		$max_hours = 43200; //12 hours in seconds		
@@ -1667,7 +1667,7 @@ class BookingUltraService
 	public function ubp_book_step_2()
 	{
 		
-		global  $bookingultrapro,$bupcomplement;
+		global  $bookingultrapro,$bupcomplement,$bupultimate;
 		
 		$business_hours = get_option('bup_business_hours');
 		$time_format = $this->get_time_format();
@@ -1683,6 +1683,7 @@ class BookingUltraService
 		$response = array();
 		
 		$time_slots = array();		
+		
 		$b_category = esc_attr($_POST['b_category']);
 		$b_date = esc_attr($_POST['b_date']);		
 		$b_staff = esc_attr($_POST['b_staff']);
@@ -1694,7 +1695,38 @@ class BookingUltraService
 		$date_f = DateTime::createFromFormat($date_format, $b_date);
 						
 		$html = '';
+
+		$show_location= $bookingultrapro->get_template_label("show_location",$template_id);
+
+		if($show_location){
+			if($_POST['b_location']=='')
+			{		
+				$html .='<p>'.__("Please select the <b>Location </b>.",'booking-ultra-pro').'</p>';				
+				$response = array('response' => 'NOOK', 'content' => $html);		
+				echo json_encode($response);
+				die();		
+			}
+              
+		}
+
+		if($_POST['b_date']=='')
+		{		
+			$html .='<p>'.__("Please select <b> a date </b>.",'booking-ultra-pro').'</p>';				
+			$response = array('response' => 'NOOK', 'content' => $html);		
+			echo json_encode($response);
+			die();		
+		}
 		
+		if($_POST['b_category']=='')
+		{		
+			$html .='<p>'.__("Please select <b> a service </b>.",'booking-ultra-pro').'</p>';
+			$response = array('response' => 'NOOK', 'content' => $html);		
+			echo json_encode($response);			
+			die();		
+		}
+		
+
+
 		//get days for this service		
 		$current_date =  date("Y-m-d", strtotime("now")); 
 		$total_days = $this->get_days_limit();
@@ -1724,6 +1756,14 @@ class BookingUltraService
 					
 			$staff_id = $b_staff;					
 		}
+
+		if($staff_id=='')
+		{		
+			$html .='<p>'.__("Please select a provider.",'booking-ultra-pro').'</p>';
+			$response = array('response' => 'NOOK', 'content' => $html);		
+			echo json_encode($response);			
+			die();		
+		}
 		
 		// Schedule.
         $items_schedule = $bookingultrapro->userpanel->get_working_hours($staff_id);
@@ -1734,29 +1774,7 @@ class BookingUltraService
 		$cdiv = 0 ;				
 		$service = $this->get_one_service($b_category);
 		
-		if($_POST['b_date']=='')
-		{		
-			$html .='<p>'.__("Please select a date.",'booking-ultra-pro').'</p>';				
-			$response = array('response' => 'NOOK', 'content' => $html);		
-			echo json_encode($response);
-			die();		
-		}
-		
-		if($_POST['b_category']=='')
-		{		
-			$html .='<p>'.__("Please select a service.",'booking-ultra-pro').'</p>';
-			$response = array('response' => 'NOOK', 'content' => $html);		
-			echo json_encode($response);			
-			die();		
-		}
-		
-		if($staff_id=='')
-		{		
-			$html .='<p>'.__("Please select a provider.",'booking-ultra-pro').'</p>';
-			$response = array('response' => 'NOOK', 'content' => $html);		
-			echo json_encode($response);			
-			die();		
-		}
+	
 		
 		//parse content		
 		$content_text = $bookingultrapro->get_template_label("step2_texts",$template_id);		
@@ -3396,8 +3414,10 @@ class BookingUltraService
 	public function get_business_staff_business_hours($staff_id)
 	{
 		$this->mBusinessHours = get_option('bup_business_hours');
+		$html="";
 		
 		$html .=' <table width="100%" border="0" cellspacing="0" cellpadding="0">
+		
 		  <tr>
 			<td>'.__('Monday','booking-ultra-pro').'</td>
 			<td>'.$this->get_business_hours_drop_down_for_staff(1,'bup-mon-from' ,'bup_select_start', $staff_id). '<span> '.__('to', 'booking-ultra-pro').' </span>' .$this->get_business_hours_drop_down_for_staff(1,'bup-mon-to' ,'bup_select_end', $staff_id).'</td>
@@ -3613,7 +3633,7 @@ class BookingUltraService
 	public function get_business_hours_drop_down_for_staff($day, $cbox_id, $select_start_to_class, $staff_id)
 	{
 		global  $bookingultrapro;
-		
+		$selected = '';
 		//bup_calendar_working_hours_start
 		
 		$hours = 24; //amount of hours working in day		
@@ -3642,7 +3662,9 @@ class BookingUltraService
 		$min_minutes=$min_minutes*60;		
 		
 		
-		$html .= '<select id="'.$cbox_id.'" name="'.$cbox_id.'" class="'.$select_start_to_class.'">';
+		//$html .= '<select id="'.$cbox_id.'" name="'.$cbox_id.'" class="'.$select_start_to_class.'">';
+		$html = '<select id="'.$cbox_id.'" name="'.$cbox_id.'" class="'.$select_start_to_class.'">';
+
 		
 		//get default value for this week's day		
 		if($select_start_to_class=='bup_select_start')

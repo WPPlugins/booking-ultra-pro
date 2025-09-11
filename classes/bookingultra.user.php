@@ -1,4 +1,6 @@
 <?php
+
+use WPForms\Vendor\Stripe\Reporting\ReportRun;
 class BookingUltraUser
 {
 	var $sys_prefix = 'bup';
@@ -1376,13 +1378,11 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
 	function staff_works_in_location( $staff_id, $location_id )
 	{
 		global $wpdb, $bookingultrapro;
-		$staff_id = esc_sql($staff_id);
-		$location_id = esc_sql($location);
+		$staff_id = esc_attr($staff_id);
+		$location_id = esc_attr($location_id);
 
 		$sql = $wpdb->prepare(' SELECT * FROM ' . $wpdb->prefix . 'bup_filter_staff WHERE fstaff_location_id =  %d AND	fstaff_staff_id= %d ',$location_id, $staff_id) ;			
-				
 		$res = $wpdb->get_results($sql);
-		
 		if ( !empty( $res ) )
 		{
 		
@@ -1442,9 +1442,10 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
 					
 				
 			
-			$html .=' <p> <button name="bup-admin-edit-staff-service-save" id="bup-admin-edit-staff-location-save" class="bup-button-submit-changes" ubp-staff-id= "'.esc_attr($staff_id).'">'.__('Save Changes','booking-ultra-pro').'</button>&nbsp; <span id="bup-loading-animation-services">  </span></p>';
+			$html .=' <p> <button name="bup-admin-edit-staff-location-save" id="bup-admin-edit-staff-location-save" class="bup-button-submit-changes" ubp-staff-id= "'.esc_attr($staff_id).'">'.__('Save Changes','booking-ultra-pro').'</button>&nbsp; <span id="bup-loading-animation-servicess">  </span></p>';
+
 			
-			
+
 		}	
 		
 		
@@ -1544,6 +1545,7 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
 			
 			
 			$html .=' <p> <button name="bup-admin-edit-staff-service-save" id="bup-admin-edit-staff-service-save" class="bup-button-submit-changes" ubp-staff-id= "'.esc_attr($staff_id).'">'.__('Save Changes','booking-ultra-pro').'</button>&nbsp; <span id="bup-loading-animation-services">  </span></p>';
+
 			
 			
 		}	
@@ -2241,8 +2243,10 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
 		
 	   // Uploading functionality trigger:
 	  // (Most of the code comes from media.php and handlers.js)
-	      $template_dir = get_template_directory_uri();?>
-		
+	      $template_dir = get_template_directory_uri();
+		  $avatar_is_called ="";
+		 $admin_url = admin_url("admin.php");		?>
+
 		<div id="uploadContainer" style="margin-top: 10px;">
 			
 			
@@ -2294,7 +2298,7 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
                 	<input type="hidden" name="image_to_crop" value="" id="image_to_crop" />
                     <input type="hidden" name="crop_image" value="crop_image" id="crop_image" />
                     
-                    <input type="hidden" name="site_redir" value="<?php echo esc_url($my_account_url."?page=bookingultra-users&ui=".$staff_id."")?>" id="site_redir" />                   
+                    <input type="hidden" name="site_redir" value="<?php echo $admin_url."?page=bookingultra-users"?>" id="site_redir" />                   
                 
                 </form>
 
@@ -2408,11 +2412,8 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
 						
 						var obj = jQuery.parseJSON(response.response);												
 						var img_name = obj.image;							
-						
 						$("#image_to_crop").val(img_name);
 						$("#bup_frm_img_cropper").submit();
-
-						
 						
 						
 						jQuery.ajax({
@@ -2421,7 +2422,6 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
 							data: {"action": "refresh_avatar"},
 							
 							success: function(data){
-								
 								//$( "#uu-upload-avatar-box" ).slideUp("slow");								
 								$("#uu-backend-avatar-section").html(data);
 								
@@ -2432,7 +2432,7 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
 								}
 						});
 						
-						
+
 					
 					});
 					
@@ -2480,7 +2480,6 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
 	//crop avatar image
 	function bup_crop_avatar_user_profile_image()
 	{
-		
 		check_ajax_referer('ajax-new_appointment' );
 		if ( !current_user_can( 'manage_options' ) ) 
 		die();
@@ -2489,17 +2488,15 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
 		
 		require_once(ABSPATH . 'wp-includes/link-template.php');
 		$site_url = site_url()."/";		
-	
 		/// Upload file using Wordpress functions:
-		$x1 = esc_attr($_POST['x1']);
+		$x1 = $_POST['x1'];
+		$x2 = $_POST['x2'];
+		$y2= $_POST['y2'];
+		$w = $_POST['w'];
+		$h = $_POST['h'];	
 		
-		$x2 = esc_attr($_POST['x2']);
-		$y2= esc_attr($_POST['y2']);
-		$w = esc_attr($_POST['w']);
-		$h = esc_attr($_POST['h']);	
-		
-		$image_id =   esc_attr($_POST['image_id']);
-		$user_id =   esc_attr($_POST['user_id']);		
+		$image_id =   $_POST['image_id'];
+		$user_id =   $_POST['user_id'];		
 		
 		if($user_id==''){echo 'error';exit();}
 				
@@ -2509,16 +2506,19 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
 		$upload_dir = wp_upload_dir(); 
 		$path_pics =   $upload_dir['basedir'];		
 		$src = $path_pics.'/'.esc_attr($user_id).'/'.$image_id;
-		
+
 		//new random image and crop procedure				
 		$bookingultrapro->imagecrop->setImage($src);
 		$bookingultrapro->imagecrop->createThumb();		
+
 		$info = pathinfo($src);
         $ext = $info['extension'];
 		$ext=strtolower($ext);		
 		$new_i = time().".". $ext;		
-		$new_name =  $path_pics.'/'.esc_attr($user_id).'/'.$new_i;				
-		$bookingultrapro->imagecrop->renderImage($new_name);
+		$new_name =  $path_pics.'/'.esc_attr($user_id).'/'.$new_i;	
+			
+	    $bookingultrapro->imagecrop->renderImage($new_name);
+
 		//end cropping
 		//check if there is another avatar						
 		$user_pic = get_user_meta($user_id, 'user_pic', true);	
@@ -2577,6 +2577,8 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
 		
 		// Return response and exit:
 		echo json_encode($uploadResponse);
+
+		
 		
 		die();
 		
@@ -2648,6 +2650,7 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
 	    $template_dir = get_template_directory_uri();		  
 				
 		$site_url = site_url()."/";
+		$admin_url= admin_url("admin.php");
 		
 		$html = "";
 		
@@ -2659,7 +2662,7 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
 		if($image!="")
 		{
 			$url_image_to_crop = $upload_dir['baseurl'].'/'.esc_attr($user_id).'/'.$image;			
-			$html_image = '<img src="'.esc_url($url_image_to_crop).'" id="uultra-profile-cover-horizontal" />';					
+			$html_image = '<img src="'.$url_image_to_crop.'" id="uultra-profile-cover-horizontal" />';					
 			
 		}
 		
@@ -2700,7 +2703,7 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
 				<input type="hidden" name="h" value="<?php echo esc_attr($h)?>" id="h" />
                 <input type="hidden" name="image_id" value="<?php echo esc_attr($image)?>" id="image_id" />
                 <input type="hidden" name="user_id" value="<?php echo esc_attr($user_id)?>" id="user_id" />
-                <input type="hidden" name="site_redir" value="<?php echo esc_url($my_account_url."?page=bookingultra-users&ui=".$user_id."")?>" id="site_redir" />
+                <input type="hidden" name="site_redir" value="<?php echo $admin_url."?page=bookingultra-users" ?>" id="site_redir" />
                 
 		
 		<script type="text/javascript">

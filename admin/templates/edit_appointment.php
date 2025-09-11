@@ -101,7 +101,7 @@ $booking_day = date('D, j F, Y', strtotime($booking_time_from));
          
 </div> 
     
-    
+
 
 
 </div>
@@ -110,7 +110,7 @@ $booking_day = date('D, j F, Y', strtotime($booking_time_from));
 
 	<div class="bup-adm-extrainfo-box" id="bup-additioninfo-cont-res" >         
                 
-               <?php echo  $bookingultrapro->appointment->get_appointment_edition_form_fields($appointment_id);?>
+               <?php  echo  $bookingultrapro->appointment->get_appointment_edition_form_fields($appointment_id);?>
                
     </div>
 
@@ -122,8 +122,8 @@ $booking_day = date('D, j F, Y', strtotime($booking_time_from));
 </div>
 <?php if(isset($bupcomplement)){
 	
-	echo $client->payment->get_payments_module();
-	echo $client->note->get_admin_module();
+	echo $bupcomplement->payment->get_payments_module();
+	echo $bupcomplement->note->get_admin_module();
 	?>
 
 

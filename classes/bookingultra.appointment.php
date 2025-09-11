@@ -298,7 +298,8 @@ class BookingUltraAppointment
         ob_start();		
 		include(BOOKINGUP_PATH."admin/templates/edit_appointment.php");
         $content = ob_get_clean();		
-		echo $content ;			
+		echo $content ;	
+		
 		die();
 	}
 	
@@ -347,7 +348,7 @@ class BookingUltraAppointment
 	
 	
 	function get_appointment_edition_form_fields ($booking_id) 
-	{
+	{ 
 		global $wpdb, $bookingultrapro;
 		$custom_form = $this->get_booking_meta($booking_id, 'custom_form');		
 		$form_id = '';
@@ -396,7 +397,6 @@ class BookingUltraAppointment
 				}
 			}
 		}
-
 		/*Display custom profile fields added by the user*/		
 		foreach($array as $key => $field) 
 		{
@@ -432,7 +432,7 @@ class BookingUltraAppointment
                    $display .= '<div class="bup-profile-separator">'.$name.'</div>';
 				   
             }
-					
+
 			//check if display emtpy				
 				
 			if ($type == 'usermeta' &&  isset($array[$key]['show_in_register']) && $array[$key]['show_in_register'] == 1) 
@@ -623,8 +623,7 @@ class BookingUltraAppointment
 			}
 		} //end for each
 		echo $display;
-
-		die();
+		return;
 	}
 	
 	public function ini_module()
@@ -1336,6 +1335,17 @@ $html .= '<p>' . $formatted_cost . '</p>';
 			
 			
 		), $atts ) );
+
+		$staff_id = esc_attr($staff_id);
+		$service_id = esc_attr($service_id);
+		$form_id = esc_attr($form_id);
+		$location_id = esc_attr($location_id);
+		$redirect_url = esc_attr($redirect_url);
+		$field_legends = esc_attr($field_legends);
+		$placeholders = esc_attr($placeholders);
+		$template_id = esc_attr($template_id);
+		$category_ids = esc_attr($category_ids);
+		$auto_display_slots = esc_attr($auto_display_slots);
 		
 		//turn on output buffering to capture script output
         ob_start();		
@@ -1347,6 +1357,7 @@ $html .= '<p>' . $formatted_cost . '</p>';
 			
 			if($wp_head!='0' && $template_id != NULL )	
 			{		
+				
 				if(!is_admin()) {
 					//do_action('wp_head', $arg);	
 					$html = "";
@@ -1718,7 +1729,7 @@ $html .= '<p>' . $formatted_cost . '</p>';
 		
 		if($staff_id!='')	
 		{
-			$sql .= $wpdb->prepare(" AND  booking_staff_id = s ",$staff_id);
+			$sql .= $wpdb->prepare(" AND  booking_staff_id = %s ",$staff_id);
 			
 		}
 			
@@ -1863,10 +1874,12 @@ $html .= '<p>' . $formatted_cost . '</p>';
 	{
 		check_ajax_referer("ajax-bup_calendar");
 		global $wpdb, $bookingultrapro;
-		
+		$url= BOOKINGUP_URL.'admin/images/loaderB16.gif';
+		$waitmessage=__("Please wait ...","bookingup");
 		$html = '';
 		
 		$appointment_id = esc_attr($_POST['appointment_id']);
+		
 		
 		$html .='<div class="bup-appointment-status-update">';
 		$html .='<ul>';
@@ -1880,7 +1893,8 @@ $html .= '<p>' . $formatted_cost . '</p>';
 		
 		$html .='</ul>';
 		$html .='</div>';
-				
+		$html .= '<div id="bup-spinners" class="bup-spinners" style="display:none">
+		<span> <img src="'.$url.'" width="16" height="16" /></span>'.$waitmessage.'</div>';
 				
 		echo $html;
 		die();

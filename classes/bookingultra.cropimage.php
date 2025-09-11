@@ -18,20 +18,20 @@ class BookingUltraCropImage{
 	   $this->x = $x;
 	   $this->y = $y;
 	
-	
-	
 	}
 	
 	function setImage($image)
 	{
-	
+	//echo $image;
 	//Your Image
 	   $this->imgSrc = $image; 
+
 						 
 	//getting the image dimensions
 	   list($width, $height) = getimagesize($this->imgSrc); 
-	   $extorig=substr ($this->imgSrc, -3); 
-	   
+	//    $extorig=substr ($this->imgSrc, -3); 
+	   $extorig = pathinfo($this->imgSrc, PATHINFO_EXTENSION);
+	
 	    $ext=strtolower($extorig);
 		 switch($ext)
 		  {
@@ -43,6 +43,8 @@ class BookingUltraCropImage{
 		   break;
 		   case 'gif' : $this->myImage = imagecreatefromgif($this->imgSrc);
 		   break;
+
+		   
 		  }
 				  
 						 
@@ -66,39 +68,60 @@ class BookingUltraCropImage{
 //	   $this->x = ($width-$this->cropWidth)/2;
 //	   $this->y = ($height-$this->cropHeight)/2;
 
-
-	  
 				 
 	} 
 	
 	function createThumb()
 	{
-						
+/*
 	  $thumbSizeW = $this->cropWidth; // will create a 250 x 250 thumb
 	  $thumbSizeH = $this->cropHeight; // will create a 250 x 250 thumb
+
 	  $this->thumb = imagecreatetruecolor($thumbSizeW, $thumbSizeH); 
-	  
+
 	//  imagesavealpha($dst_img, true);      
 	 // imagealphablending($dst_img, true); 
 	 
-	  /* fix PNG transparency issues */                       
+	  /* fix PNG transparency issues                      
 	 imagefill($this->thumb, 0, 0, IMG_COLOR_TRANSPARENT);         
 	 imagesavealpha($this->thumb, true);      
 	 imagealphablending($this->thumb, true); 
-	
-	  imagecopyresampled($this->thumb, $this->myImage, 0, 0,$this->x, $this->y, $thumbSizeW, $thumbSizeH, $this->cropWidth, $this->cropHeight); 
-	  
-	  
-	  
+	imagecopyresampled($this->thumb, $this->myImage, 0, 0,$this->x, src_y: $this->y, dst_width: $thumbSizeW, dst_height: $thumbSizeH, src_width: $this->cropWidth, src_height: $this->cropHeight); 
+*/
+$thumbSizeW = $this->cropWidth;  // Desired thumbnail width (e.g., 250)
+$thumbSizeH = $this->cropHeight; // Desired thumbnail height (e.g., 250)
+
+// Create the destination thumbnail image
+$this->thumb = imagecreatetruecolor($thumbSizeW, $thumbSizeH);
+
+// Enable transparency for PNGs
+imagealphablending($this->thumb, false); // Important: disable blending before fill
+imagesavealpha($this->thumb, true);      // Preserve alpha channel
+$transparent = imagecolorallocatealpha($this->thumb, 0, 0, 0, 127); // Fully transparent
+imagefill($this->thumb, 0, 0, $transparent); // Fill with transparency
+
+// Copy and resample the source image into the thumbnail
+imagecopyresampled(
+    $this->thumb,         // Destination image
+    $this->myImage,       // Source image
+    0, 0,                 // Destination X, Y
+    $this->x, $this->y,   // Source X, Y (crop start)
+    $thumbSizeW, $thumbSizeH, // Destination width/height
+    $this->cropWidth, $this->cropHeight // Source width/height
+);
+
+
 	} 
 	
 	function renderImage($dest)
 	{
+		
 		$info = pathinfo($dest);
+
         $ext = $info['extension'];
 		$ext=strtolower($ext);
 		
-	   
+
 	 switch($ext)
                   {
                    case 'png' : $img = imagepng($this->thumb ,$dest,9);
