@@ -3073,7 +3073,7 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
 	function get_users_auto_complete()
 	{
 		global $wpdb, $bookingultrapro;
-		
+		check_ajax_referer('ajax-new_appointment' );
 		$term     = sanitize_text_field( $_GET['term'] );
 		$term = esc_sql($term);
 		// Initialise suggestions array

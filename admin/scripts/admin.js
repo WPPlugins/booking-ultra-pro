@@ -48,7 +48,8 @@ jQuery(document).ready(function($) {
 						dataType: "json",
 						data: {
 							action: 'bup_autocomple_clients_tesearch',
-							term: this.term
+							term: this.term,
+							_ajax_nonce: bup_admin_v98.nonce
 						},
 						
 						success: function( data ) {

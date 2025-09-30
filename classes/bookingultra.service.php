@@ -1672,7 +1672,7 @@ class BookingUltraService
 		$business_hours = get_option('bup_business_hours');
 		$time_format = $this->get_time_format();
 		
-		$slot_length= $bookingultrapro->get_option('bup_time_slot_length');
+		$slot_length= $bookingultrapro->get_option( 'bup_time_slot_length');
 		$slot_length_minutes= $slot_length*60;	
 		
 		$display_only_from_hour=  $bookingultrapro->get_option('display_only_from_hour');		
