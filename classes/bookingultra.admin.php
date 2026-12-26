@@ -6,6 +6,16 @@ class BookingUltraAdmin extends BookingUltraCommon
 	var $wp_all_pages = false;
 	var $bup_default_options;
 	var $valid_c;
+	var $tabs;
+	var $default_tab;
+	var $default_tab_membership;
+	var $slug;
+	var $current_tab;
+	var $current_tab_membership;
+	var $current_page;
+	var $include_for_validation;
+	var $common_methods;
+	var $fontawesome ;
 	
 	var $notifications_email = array();
 

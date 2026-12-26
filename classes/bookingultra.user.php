@@ -2004,7 +2004,7 @@ echo '<strong>' . esc_html($translatable_text) . '</strong>';
 		$total_users = $user_count ? count($user_count) : 1;
 		
 		$wp_user_query = new WP_User_Query($query);
-		
+		$arr['paginate'] = '';
 		if (! empty( $wp_user_query->results )) 
 		{
 			$arr['total'] = $total_users;

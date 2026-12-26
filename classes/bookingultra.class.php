@@ -7,6 +7,26 @@ class BookingUltraPro
 	public $fields;
 	public $allowed_inputs;
 	public $use_captcha = "no";
+	public $logged_in_user;
+	public $login_code_count;
+	public $current_page;
+	public $include_for_validation;
+	public $common_methods;
+	public $commmonmethods ;
+	public $shortcode;
+	public $appointment;
+	public $breaks;
+	public $paypal;
+	public $register;
+	public $order;
+	public $service;
+	public $userpanel;
+	public $captchamodule;
+	public $imagecrop;
+	public $messaging;
+	public $adminshortcode;
+	public $buupadmin;
+
 	
 	
 		

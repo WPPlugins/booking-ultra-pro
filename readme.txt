@@ -2,8 +2,8 @@
 Contributors: deetronix
 Tags: appointments, online booking calendar,  scheduling, reservation, group bookings
 Requires at least: 4.0
-Tested up to: 6.8
-Stable tag: 1.1.23
+Tested up to: 7.2
+Stable tag: 1.1.24
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -169,6 +169,8 @@ Initial release.
 
 
 == Changelog ==
+= 1.1.24 (26-12-2026) =
+* Tested up to wordpress version : 7.2
 
 = 1.1.23 (30-09-2025) =
 * Fix - Code updated for secuirty patch 

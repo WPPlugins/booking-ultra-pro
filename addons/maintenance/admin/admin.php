@@ -2,6 +2,12 @@
 class BookingUltraMaintenance {
 
 	var $options;
+	var $tabs;
+	var $default_tab;
+	var $slug;
+	var $subslug;
+	var $version;
+	var $plugin_data;
 
 	function __construct() {
 		
